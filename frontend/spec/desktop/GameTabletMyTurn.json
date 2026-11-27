@@ -1,0 +1,2077 @@
+{
+  "version": "1.0.0",
+  "source": {
+    "fileName": "edin game",
+    "selection": [
+      "1:3619"
+    ],
+    "extractedAt": "2026-11-27T09:07:38.005Z"
+  },
+  "tokens": {
+    "colors": {
+      "color-background": "#FFFFFF",
+      "color-border": "#D4D4D4",
+      "color-text-primary": "#171717",
+      "color-border-strong": "#171717",
+      "color-surface": "#F5F5F5",
+      "color-surface-hover": "#EBEBEB"
+    },
+    "typography": {
+      "edin-heading-m-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 20,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "edin-body-small-regular": {
+        "fontWeight": 400,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "edin-body-small-medium": {
+        "fontWeight": 500,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "edin-caption-regular": {
+        "fontWeight": 400,
+        "fontSize": 12,
+        "lineHeight": 16,
+        "letterSpacing": 0
+      },
+      "edin-body-small-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "edin-caption-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 12,
+        "lineHeight": 16,
+        "letterSpacing": 0
+      }
+    },
+    "spacing": {
+      "spacing-24": 24,
+      "spacing-8": 8,
+      "spacing-12": 12,
+      "spacing-4": 4,
+      "spacing-16": 16
+    },
+    "radius": {
+      "radius-4": 4
+    },
+    "shadows": {}
+  },
+  "components": [
+    {
+      "name": "Menu",
+      "variants": [],
+      "instances": 1
+    }
+  ],
+  "root": {
+    "id": "1:3619",
+    "kind": "screen",
+    "name": "GameTabletMyTurn",
+    "width": 1024,
+    "height": 768,
+    "position": "relational",
+    "layout": {
+      "direction": "vertical"
+    },
+    "style": {
+      "background": "color-background"
+    },
+    "children": [
+      {
+        "id": "1:3620",
+        "kind": "container",
+        "name": "ШапкаИгры",
+        "width": 1024,
+        "height": 72,
+        "position": "relational",
+        "layout": {
+          "direction": "horizontal",
+          "padding": {
+            "top": 0,
+            "right": 32,
+            "bottom": 0,
+            "left": 32
+          },
+          "justifyContent": "space-between",
+          "alignItems": "center"
+        },
+        "style": {
+          "borderColor": "color-border",
+          "borderWidth": {
+            "bottom": 1
+          }
+        },
+        "children": [
+          {
+            "id": "1:3621",
+            "kind": "container",
+            "name": "Партия",
+            "width": 343,
+            "height": 28,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "gap": "spacing-24",
+              "alignItems": "center"
+            },
+            "responsive": {
+              "width": "hug",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "id": "1:3622",
+                "kind": "text",
+                "name": "Название игры",
+                "width": 112,
+                "height": 28,
+                "position": "relational",
+                "text": {
+                  "content": "EDIN GAME",
+                  "typography": "edin-heading-m-semi-bold",
+                  "color": "color-text-primary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3623",
+                "kind": "text",
+                "name": "Название партии",
+                "width": 207,
+                "height": 20,
+                "position": "relational",
+                "text": {
+                  "content": "Вечер единорогов · 6 игроков",
+                  "typography": "edin-body-small-regular",
+                  "color": "color-text-primary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "1:3624",
+            "kind": "container",
+            "name": "УправлениеПартией",
+            "width": 255,
+            "height": 40,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "gap": "spacing-8"
+            },
+            "responsive": {
+              "width": "hug",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "id": "1:3625",
+                "kind": "container",
+                "name": "Кнопка",
+                "width": 156,
+                "height": 40,
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-8",
+                  "padding": {
+                    "top": 0,
+                    "right": 12,
+                    "bottom": 0,
+                    "left": 12
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center"
+                },
+                "responsive": {
+                  "width": "hug"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border-strong",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "1:3626",
+                    "kind": "icon",
+                    "name": "Check",
+                    "width": 18,
+                    "height": 18,
+                    "position": "relational",
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3628",
+                    "kind": "text",
+                    "name": "Надпись",
+                    "width": 106,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Завершить ход",
+                      "typography": "edin-body-small-medium",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3629",
+                "kind": "container",
+                "name": "Кнопка",
+                "width": 91,
+                "height": 40,
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-8",
+                  "padding": {
+                    "top": 0,
+                    "right": 12,
+                    "bottom": 0,
+                    "left": 12
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center"
+                },
+                "responsive": {
+                  "width": "hug"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border-strong",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "1:3630",
+                    "kind": "icon",
+                    "name": "Menu",
+                    "width": 18,
+                    "height": 18,
+                    "component": "Menu",
+                    "position": "relational",
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3632",
+                    "kind": "text",
+                    "name": "Надпись",
+                    "width": 41,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Меню",
+                      "typography": "edin-body-small-medium",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          }
+        ],
+        "semanticRole": "structural",
+        "signals": {
+          "nonInteractive": true
+        },
+        "context": {
+          "zIndex": -1,
+          "hierarchyDepth": 1
+        }
+      },
+      {
+        "id": "1:3633",
+        "kind": "container",
+        "name": "ИгровойСтол",
+        "width": 1024,
+        "height": 416,
+        "position": "relational",
+        "layout": {
+          "direction": "stack"
+        },
+        "style": {
+          "background": "color-background"
+        },
+        "children": [
+          {
+            "id": "1:3647",
+            "kind": "container",
+            "name": "КрайИгрока",
+            "width": 1024,
+            "height": 416,
+            "position": "absolute",
+            "layout": {
+              "direction": "horizontal",
+              "gap": 33
+            },
+            "absolute": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "children": [
+              {
+                "id": "1:3648",
+                "kind": "icon",
+                "name": "МиниатюрыСтойла",
+                "width": 31,
+                "height": 49.05,
+                "position": "relational",
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3650",
+                "kind": "text",
+                "name": "Индикатор игрока",
+                "width": 152,
+                "height": 40,
+                "position": "absolute",
+                "text": {
+                  "content": "Ⓘ Илья\nРука 4 · Стойло 2",
+                  "typography": "edin-body-small-regular",
+                  "textAlign": "left"
+                },
+                "absolute": {
+                  "top": 268,
+                  "left": 654.03,
+                  "right": 217.97,
+                  "bottom": 108
+                },
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true,
+                  "foregroundLayer": true,
+                  "edgeAttached": true
+                },
+                "context": {
+                  "position": "top-left-edge",
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                },
+                "layoutRelationship": {
+                  "edgeAttached": true
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true,
+              "stickyLike": true,
+              "foregroundLayer": true,
+              "edgeAttached": true
+            },
+            "context": {
+              "position": "top-left-edge",
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            },
+            "layoutRelationship": {
+              "edgeAttached": true
+            },
+            "overlaps": [
+              {
+                "target": "Индикатор игрока",
+                "type": "full"
+              }
+            ]
+          },
+          {
+            "id": "1:3651",
+            "kind": "container",
+            "name": "КрайИгрока",
+            "width": 1024,
+            "height": 416,
+            "position": "absolute",
+            "layout": {
+              "direction": "horizontal",
+              "gap": 27
+            },
+            "absolute": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "children": [
+              {
+                "id": "1:3652",
+                "kind": "icon",
+                "name": "МиниатюрыСтойла",
+                "width": 42,
+                "height": 68.11,
+                "position": "relational",
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3654",
+                "kind": "text",
+                "name": "Индикатор игрока",
+                "width": 152,
+                "height": 40,
+                "position": "absolute",
+                "text": {
+                  "content": "Ⓐ Анна\nРука 5 · Стойло 3",
+                  "typography": "edin-body-small-regular",
+                  "textAlign": "left"
+                },
+                "absolute": {
+                  "top": 104,
+                  "left": 654.03,
+                  "right": 217.97,
+                  "bottom": 272
+                },
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true,
+                  "foregroundLayer": true,
+                  "edgeAttached": true
+                },
+                "context": {
+                  "position": "top-left-edge",
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                },
+                "layoutRelationship": {
+                  "edgeAttached": true
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true,
+              "stickyLike": true,
+              "foregroundLayer": true,
+              "edgeAttached": true
+            },
+            "context": {
+              "position": "top-left-edge",
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            },
+            "layoutRelationship": {
+              "edgeAttached": true
+            },
+            "overlaps": [
+              {
+                "target": "Индикатор игрока",
+                "type": "full"
+              }
+            ]
+          },
+          {
+            "id": "1:3655",
+            "kind": "container",
+            "name": "КрайИгрока",
+            "width": 1024,
+            "height": 416,
+            "position": "absolute",
+            "layout": {
+              "direction": "vertical",
+              "gap": 19
+            },
+            "absolute": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "children": [
+              {
+                "id": "1:3658",
+                "kind": "text",
+                "name": "Индикатор игрока",
+                "width": 152,
+                "height": 40,
+                "position": "absolute",
+                "text": {
+                  "content": "Ⓓ Дмитрий\nРука 3 · Стойло 5",
+                  "typography": "edin-body-small-regular",
+                  "textAlign": "left"
+                },
+                "absolute": {
+                  "top": 22,
+                  "left": 429,
+                  "right": 443,
+                  "bottom": 354
+                },
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true,
+                  "foregroundLayer": true,
+                  "edgeAttached": true
+                },
+                "context": {
+                  "position": "top-left-edge",
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                },
+                "layoutRelationship": {
+                  "edgeAttached": true
+                }
+              },
+              {
+                "id": "1:3656",
+                "kind": "icon",
+                "name": "МиниатюрыСтойла",
+                "width": 108,
+                "height": 30,
+                "position": "relational",
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true,
+              "stickyLike": true,
+              "foregroundLayer": true,
+              "edgeAttached": true
+            },
+            "context": {
+              "position": "top-left-edge",
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            },
+            "layoutRelationship": {
+              "edgeAttached": true
+            },
+            "overlaps": [
+              {
+                "target": "Индикатор игрока",
+                "type": "full"
+              }
+            ]
+          },
+          {
+            "id": "1:3659",
+            "kind": "container",
+            "name": "КрайИгрока",
+            "width": 1024,
+            "height": 416,
+            "position": "absolute",
+            "layout": {
+              "direction": "horizontal",
+              "gap": 33
+            },
+            "absolute": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "children": [
+              {
+                "id": "1:3662",
+                "kind": "text",
+                "name": "Индикатор игрока",
+                "width": 152,
+                "height": 40,
+                "position": "absolute",
+                "text": {
+                  "content": "Ⓜ Мария\nРука 6 · Стойло 2",
+                  "typography": "edin-body-small-regular",
+                  "textAlign": "left"
+                },
+                "absolute": {
+                  "top": 104,
+                  "left": 203.97,
+                  "right": 668.03,
+                  "bottom": 272
+                },
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true,
+                  "foregroundLayer": true,
+                  "edgeAttached": true
+                },
+                "context": {
+                  "position": "top-left-edge",
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                },
+                "layoutRelationship": {
+                  "edgeAttached": true
+                }
+              },
+              {
+                "id": "1:3660",
+                "kind": "icon",
+                "name": "МиниатюрыСтойла",
+                "width": 31,
+                "height": 49.05,
+                "position": "relational",
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true,
+              "stickyLike": true,
+              "foregroundLayer": true,
+              "edgeAttached": true
+            },
+            "context": {
+              "position": "top-left-edge",
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            },
+            "layoutRelationship": {
+              "edgeAttached": true
+            },
+            "overlaps": [
+              {
+                "target": "Индикатор игрока",
+                "type": "full"
+              }
+            ]
+          },
+          {
+            "id": "1:3663",
+            "kind": "container",
+            "name": "КрайИгрока",
+            "width": 1024,
+            "height": 416,
+            "position": "absolute",
+            "layout": {
+              "direction": "horizontal",
+              "gap": 22
+            },
+            "absolute": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "children": [
+              {
+                "id": "1:3664",
+                "kind": "icon",
+                "name": "МиниатюрыСтойла",
+                "width": 53,
+                "height": 87.16,
+                "position": "relational",
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3666",
+                "kind": "text",
+                "name": "Индикатор игрока",
+                "width": 152,
+                "height": 40,
+                "position": "absolute",
+                "text": {
+                  "content": "Ⓐ Алексей\nРука 4 · Стойло 4",
+                  "typography": "edin-body-small-regular",
+                  "textAlign": "left"
+                },
+                "absolute": {
+                  "top": 268,
+                  "left": 203.97,
+                  "right": 668.03,
+                  "bottom": 108
+                },
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true,
+                  "foregroundLayer": true,
+                  "edgeAttached": true
+                },
+                "context": {
+                  "position": "top-left-edge",
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                },
+                "layoutRelationship": {
+                  "edgeAttached": true
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true,
+              "stickyLike": true,
+              "foregroundLayer": true,
+              "edgeAttached": true
+            },
+            "context": {
+              "position": "top-left-edge",
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            },
+            "layoutRelationship": {
+              "edgeAttached": true
+            },
+            "overlaps": [
+              {
+                "target": "Индикатор игрока",
+                "type": "full"
+              }
+            ]
+          },
+          {
+            "id": "1:3667",
+            "kind": "container",
+            "name": "КрайИгрока",
+            "width": 1024,
+            "height": 416,
+            "position": "absolute",
+            "layout": {
+              "direction": "stack"
+            },
+            "absolute": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "children": [
+              {
+                "id": "1:3668",
+                "kind": "icon",
+                "name": "МиниатюрыСтойла",
+                "width": 64,
+                "height": 30,
+                "position": "absolute",
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1
+                },
+                "absolute": {
+                  "top": 301,
+                  "left": 480,
+                  "right": 480,
+                  "bottom": 85
+                },
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true,
+                  "foregroundLayer": true,
+                  "edgeAttached": true
+                },
+                "context": {
+                  "position": "top-left-edge",
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                },
+                "layoutRelationship": {
+                  "edgeAttached": true
+                }
+              },
+              {
+                "id": "1:3669",
+                "kind": "container",
+                "name": "ДанныеИгрока",
+                "width": 166,
+                "height": 44,
+                "position": "absolute",
+                "absolute": {
+                  "top": 350,
+                  "left": 429,
+                  "right": 429,
+                  "bottom": 22
+                },
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "children": [
+                  {
+                    "id": "1:3670",
+                    "kind": "text",
+                    "name": "Индикатор игрока",
+                    "width": 152,
+                    "height": 40,
+                    "position": "absolute",
+                    "text": {
+                      "content": "Ⓥ Вы ●\nРука 5 · Стойло 3",
+                      "typography": "edin-body-small-regular",
+                      "textAlign": "left"
+                    },
+                    "absolute": {
+                      "top": 0,
+                      "left": 0,
+                      "right": 14,
+                      "bottom": 4
+                    },
+                    "constraints": {
+                      "horizontal": "left",
+                      "vertical": "top"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true,
+                      "stickyLike": true,
+                      "foregroundLayer": true,
+                      "edgeAttached": true
+                    },
+                    "context": {
+                      "position": "top-left-edge",
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    },
+                    "layoutRelationship": {
+                      "edgeAttached": true
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true,
+                  "foregroundLayer": true,
+                  "edgeAttached": true
+                },
+                "context": {
+                  "position": "top-left-edge",
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                },
+                "layoutRelationship": {
+                  "edgeAttached": true
+                },
+                "overlaps": [
+                  {
+                    "target": "Индикатор игрока",
+                    "type": "edge"
+                  }
+                ]
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true,
+              "stickyLike": true,
+              "foregroundLayer": true,
+              "overlapsMedia": true,
+              "edgeAttached": true
+            },
+            "context": {
+              "position": "top-left-edge",
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            },
+            "layoutRelationship": {
+              "overlapsMedia": true,
+              "edgeAttached": true
+            },
+            "overlaps": [
+              {
+                "target": "МиниатюрыСтойла",
+                "type": "full"
+              },
+              {
+                "target": "ДанныеИгрока",
+                "type": "full"
+              }
+            ]
+          },
+          {
+            "id": "1:3634",
+            "kind": "icon",
+            "name": "МногоугольнаяПоверхность",
+            "width": 295.6,
+            "height": 256,
+            "position": "absolute",
+            "style": {
+              "background": "color-surface",
+              "borderColor": "color-border",
+              "borderWidth": 1
+            },
+            "absolute": {
+              "top": 80,
+              "left": 364.2,
+              "right": 364.2,
+              "bottom": 80
+            },
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "semanticRole": "semantic",
+            "signals": {
+              "nonInteractive": true,
+              "foregroundLayer": true,
+              "edgeAttached": true
+            },
+            "context": {
+              "position": "top-left-edge",
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            },
+            "layoutRelationship": {
+              "edgeAttached": true
+            }
+          },
+          {
+            "id": "1:3635",
+            "kind": "container",
+            "name": "ЦентральныеСтопки",
+            "width": 134,
+            "height": 111,
+            "position": "absolute",
+            "absolute": {
+              "top": 156,
+              "left": 450,
+              "right": 440,
+              "bottom": 149
+            },
+            "constraints": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "children": [
+              {
+                "id": "1:3636",
+                "kind": "container",
+                "name": "ЦентрСтола",
+                "width": 134,
+                "height": 111,
+                "position": "absolute",
+                "layout": {
+                  "direction": "vertical",
+                  "gap": "spacing-8",
+                  "alignItems": "center"
+                },
+                "absolute": {
+                  "top": 0,
+                  "left": 0,
+                  "right": 0,
+                  "bottom": 0
+                },
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "children": [
+                  {
+                    "id": "1:3637",
+                    "kind": "container",
+                    "name": "КолодаИСброс",
+                    "width": 134,
+                    "height": 87,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "horizontal",
+                      "gap": "spacing-24"
+                    },
+                    "responsive": {
+                      "width": "hug",
+                      "height": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "1:3638",
+                        "kind": "container",
+                        "name": "Колода",
+                        "width": 62,
+                        "height": 87,
+                        "position": "relational",
+                        "layout": {
+                          "direction": "vertical",
+                          "gap": "spacing-4",
+                          "alignItems": "center"
+                        },
+                        "responsive": {
+                          "width": "hug",
+                          "height": "hug"
+                        },
+                        "children": [
+                          {
+                            "id": "1:3639",
+                            "kind": "icon",
+                            "name": "Стопка",
+                            "width": 46,
+                            "height": 67,
+                            "position": "relational",
+                            "layout": {
+                              "direction": "stack"
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          },
+                          {
+                            "id": "1:3642",
+                            "kind": "text",
+                            "name": "Остаток колоды",
+                            "width": 62,
+                            "height": 16,
+                            "position": "relational",
+                            "text": {
+                              "content": "Колода 42",
+                              "typography": "edin-caption-regular",
+                              "color": "color-text-primary",
+                              "textAlign": "left"
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          }
+                        ],
+                        "semanticRole": "structural",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "1:3643",
+                        "kind": "container",
+                        "name": "Сброс",
+                        "width": 48,
+                        "height": 83,
+                        "position": "relational",
+                        "layout": {
+                          "direction": "vertical",
+                          "gap": "spacing-4",
+                          "alignItems": "center"
+                        },
+                        "responsive": {
+                          "width": "hug",
+                          "height": "hug"
+                        },
+                        "children": [
+                          {
+                            "id": "1:3644",
+                            "kind": "icon",
+                            "name": "МиниатюраКарты",
+                            "width": 42,
+                            "height": 63,
+                            "position": "relational",
+                            "style": {
+                              "background": "color-background",
+                              "borderColor": "color-border",
+                              "borderWidth": 1
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          },
+                          {
+                            "id": "1:3645",
+                            "kind": "text",
+                            "name": "Количество сброса",
+                            "width": 48,
+                            "height": 16,
+                            "position": "relational",
+                            "text": {
+                              "content": "Сброс 8",
+                              "typography": "edin-caption-regular",
+                              "color": "color-text-primary",
+                              "textAlign": "left"
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          }
+                        ],
+                        "semanticRole": "structural",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3646",
+                    "kind": "text",
+                    "name": "Текущий ход",
+                    "width": 72,
+                    "height": 16,
+                    "position": "relational",
+                    "text": {
+                      "content": "Ваш ход · 12",
+                      "typography": "edin-caption-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true,
+                  "stickyLike": true,
+                  "foregroundLayer": true,
+                  "edgeAttached": true
+                },
+                "context": {
+                  "position": "top-left-edge",
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                },
+                "layoutRelationship": {
+                  "edgeAttached": true
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true,
+              "foregroundLayer": true,
+              "edgeAttached": true
+            },
+            "context": {
+              "position": "top-left-edge",
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            },
+            "layoutRelationship": {
+              "edgeAttached": true
+            },
+            "overlaps": [
+              {
+                "target": "ЦентрСтола",
+                "type": "edge"
+              }
+            ]
+          }
+        ],
+        "semanticRole": "structural",
+        "signals": {
+          "nonInteractive": true
+        },
+        "context": {
+          "zIndex": -1,
+          "hierarchyDepth": 1
+        }
+      },
+      {
+        "id": "1:3671",
+        "kind": "container",
+        "name": "Рука",
+        "width": 1024,
+        "height": 280,
+        "position": "relational",
+        "layout": {
+          "direction": "vertical",
+          "gap": "spacing-12",
+          "padding": {
+            "top": 8,
+            "right": 32,
+            "bottom": 12,
+            "left": 32
+          }
+        },
+        "style": {
+          "background": "color-surface",
+          "borderColor": "color-border",
+          "borderWidth": {
+            "top": 1
+          }
+        },
+        "children": [
+          {
+            "id": "1:3672",
+            "kind": "container",
+            "name": "УправлениеРукой",
+            "width": 960,
+            "height": 40,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center"
+            },
+            "children": [
+              {
+                "id": "1:3673",
+                "kind": "container",
+                "name": "РазмерРуки",
+                "width": 127,
+                "height": 40,
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-8",
+                  "alignItems": "center"
+                },
+                "responsive": {
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "children": [
+                  {
+                    "id": "1:3674",
+                    "kind": "icon",
+                    "name": "Layers",
+                    "width": 18,
+                    "height": 18,
+                    "position": "relational",
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3676",
+                    "kind": "text",
+                    "name": "Количество",
+                    "width": 53,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Рука · 5",
+                      "typography": "edin-body-small-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3677",
+                    "kind": "icon",
+                    "name": "Кнопка",
+                    "width": 40,
+                    "height": 40,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "horizontal",
+                      "padding": {
+                        "top": 0,
+                        "right": 8,
+                        "bottom": 0,
+                        "left": 8
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "style": {
+                      "background": "color-background",
+                      "borderColor": "color-border-strong",
+                      "borderWidth": 1,
+                      "borderRadius": "radius-4"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3680",
+                "kind": "text",
+                "name": "Состояние руки",
+                "width": 160,
+                "height": 16,
+                "position": "relational",
+                "text": {
+                  "content": "Выберите карту",
+                  "typography": "edin-caption-regular",
+                  "color": "color-text-primary",
+                  "textAlign": "right"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "1:3681",
+            "kind": "container",
+            "name": "КартыРуки",
+            "width": 960,
+            "height": 192,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "gap": "spacing-16",
+              "padding": {
+                "top": 12,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "justifyContent": "center",
+              "alignItems": "end"
+            },
+            "responsive": {
+              "width": "hug"
+            },
+            "children": [
+              {
+                "id": "1:3682",
+                "kind": "container",
+                "name": "Карта",
+                "width": 120,
+                "height": 180,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "gap": "spacing-8",
+                  "padding": "spacing-12"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "1:3683",
+                    "kind": "text",
+                    "name": "Название карты",
+                    "width": 96,
+                    "height": 32,
+                    "position": "relational",
+                    "text": {
+                      "content": "Обычный единорог",
+                      "typography": "edin-caption-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3684",
+                    "kind": "rectangle",
+                    "name": "СхематическоеИзображение",
+                    "width": 96,
+                    "height": 38.4,
+                    "position": "relational",
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1
+                    },
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3685",
+                    "kind": "text",
+                    "name": "Описание карты",
+                    "width": 96,
+                    "height": 48,
+                    "position": "relational",
+                    "text": {
+                      "content": "Просто единорог. Считается за единорога",
+                      "typography": "edin-caption-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3686",
+                "kind": "container",
+                "name": "Карта",
+                "width": 120,
+                "height": 180,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "gap": "spacing-8",
+                  "padding": "spacing-12"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "1:3687",
+                    "kind": "text",
+                    "name": "Название карты",
+                    "width": 96,
+                    "height": 32,
+                    "position": "relational",
+                    "text": {
+                      "content": "Малыш-единорог",
+                      "typography": "edin-caption-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3688",
+                    "kind": "rectangle",
+                    "name": "СхематическоеИзображение",
+                    "width": 96,
+                    "height": 38.4,
+                    "position": "relational",
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1
+                    },
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3689",
+                    "kind": "text",
+                    "name": "Описание карты",
+                    "width": 96,
+                    "height": 48,
+                    "position": "relational",
+                    "text": {
+                      "content": "Ещё один единорог для стада",
+                      "typography": "edin-caption-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3690",
+                "kind": "container",
+                "name": "Карта",
+                "width": 120,
+                "height": 180,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "gap": "spacing-8",
+                  "padding": "spacing-12"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "1:3691",
+                    "kind": "text",
+                    "name": "Название карты",
+                    "width": 96,
+                    "height": 16,
+                    "position": "relational",
+                    "text": {
+                      "content": "Единорог-гроза",
+                      "typography": "edin-caption-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3692",
+                    "kind": "rectangle",
+                    "name": "СхематическоеИзображение",
+                    "width": 96,
+                    "height": 38.4,
+                    "position": "relational",
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1
+                    },
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3693",
+                    "kind": "text",
+                    "name": "Описание карты",
+                    "width": 96,
+                    "height": 48,
+                    "position": "relational",
+                    "text": {
+                      "content": "Уничтожает карту в чужом стойле",
+                      "typography": "edin-caption-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3694",
+                "kind": "container",
+                "name": "Карта",
+                "width": 120,
+                "height": 180,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "gap": "spacing-8",
+                  "padding": "spacing-12"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "1:3695",
+                    "kind": "text",
+                    "name": "Название карты",
+                    "width": 96,
+                    "height": 16,
+                    "position": "relational",
+                    "text": {
+                      "content": "Щит стойла",
+                      "typography": "edin-caption-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3696",
+                    "kind": "rectangle",
+                    "name": "СхематическоеИзображение",
+                    "width": 96,
+                    "height": 38.4,
+                    "position": "relational",
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1
+                    },
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3697",
+                    "kind": "text",
+                    "name": "Описание карты",
+                    "width": 96,
+                    "height": 48,
+                    "position": "relational",
+                    "text": {
+                      "content": "Защищает стойло от уничтожения и жертв",
+                      "typography": "edin-caption-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "1:3698",
+                "kind": "container",
+                "name": "Карта",
+                "width": 120,
+                "height": 180,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "gap": "spacing-8",
+                  "padding": "spacing-12"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "1:3699",
+                    "kind": "text",
+                    "name": "Название карты",
+                    "width": 96,
+                    "height": 16,
+                    "position": "relational",
+                    "text": {
+                      "content": "Возврат",
+                      "typography": "edin-caption-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3700",
+                    "kind": "rectangle",
+                    "name": "СхематическоеИзображение",
+                    "width": 96,
+                    "height": 38.4,
+                    "position": "relational",
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1
+                    },
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "1:3701",
+                    "kind": "text",
+                    "name": "Описание карты",
+                    "width": 96,
+                    "height": 48,
+                    "position": "relational",
+                    "text": {
+                      "content": "Достаёт карту из сброса в руку",
+                      "typography": "edin-caption-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          }
+        ],
+        "semanticRole": "structural",
+        "signals": {
+          "nonInteractive": true
+        },
+        "context": {
+          "zIndex": -1,
+          "hierarchyDepth": 1
+        }
+      }
+    ],
+    "semanticRole": "structural",
+    "signals": {
+      "nonInteractive": true
+    },
+    "context": {
+      "zIndex": -1
+    }
+  }
+}

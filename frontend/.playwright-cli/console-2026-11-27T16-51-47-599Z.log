@@ -1,0 +1,9 @@
+[     107ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:15794
+[  119843ms] [ERROR] [vite] SyntaxError: The requested module '/src/features/lobby/model.ts?t=1795798427399' does not provide an export named 'initialGames' @ http://localhost:5173/@vite/client:1011
+[  119844ms] [ERROR] [vite] Failed to reload /src/features/room/index.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:1011
+[  119851ms] [ERROR] [vite] SyntaxError: The requested module '/src/features/game/model.ts?t=1795798427390' does not provide an export named 'initialDiscard' @ http://localhost:5173/@vite/client:1011
+[  119851ms] [ERROR] [vite] Failed to reload /src/features/game/index.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:1011
+[  119867ms] [ERROR] [vite] SyntaxError: The requested module '/src/features/lobby/model.ts?t=1795798427399' does not provide an export named 'initialGames' @ http://localhost:5173/@vite/client:1011
+[  119868ms] [ERROR] [vite] Failed to reload /src/features/room/index.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:1011
+[  119870ms] [ERROR] [vite] SyntaxError: The requested module '/src/features/lobby/model.ts?t=1795798427399' does not provide an export named 'initialGames' @ http://localhost:5173/@vite/client:1011
+[  119870ms] [ERROR] [vite] Failed to reload /src/features/lobby/index.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:1011

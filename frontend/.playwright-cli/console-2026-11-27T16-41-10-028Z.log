@@ -1,0 +1,73 @@
+[     116ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:15794
+[  441796ms] [ERROR] Error handled by React Router default ErrorBoundary: Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.
+    at finishRenderingHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4429:38)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4408:4)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:8671:181)
+    at performSyncWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9832:4) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  441797ms] [ERROR] Error handled by React Router default ErrorBoundary: Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.
+    at finishRenderingHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4429:38)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4408:4)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:8671:181)
+    at performSyncWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9832:4) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  441798ms] [ERROR] Error handled by React Router default ErrorBoundary: Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.
+    at finishRenderingHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4429:38)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4408:4)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:8708:27)
+    at performSyncWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9832:4) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  441798ms] [ERROR] Error handled by React Router default ErrorBoundary: Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.
+    at finishRenderingHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4429:38)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4408:4)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:8708:27)
+    at performSyncWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9832:4) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  441799ms] [ERROR] %o
+
+%s
+
+%s
+ Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.
+    at finishRenderingHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4429:38)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4408:4)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:8708:27)
+    at performSyncWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9832:4) The above error occurred in the <GameFeature> component. React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5464
+[  441800ms] [ERROR] React Router caught the following error during render Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.
+    at finishRenderingHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4429:38)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4408:4)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:8708:27)
+    at performSyncWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9832:4) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5562
+[  441975ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:15794

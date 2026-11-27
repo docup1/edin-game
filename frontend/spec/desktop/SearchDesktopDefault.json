@@ -1,0 +1,2364 @@
+{
+  "version": "1.0.0",
+  "source": {
+    "fileName": "edin game",
+    "selection": [
+      "7:5"
+    ],
+    "extractedAt": "2026-11-27T09:04:23.862Z"
+  },
+  "tokens": {
+    "colors": {
+      "color-background": "#FFFFFF",
+      "color-border": "#D4D4D4",
+      "color-text-primary": "#171717",
+      "color-surface-hover": "#EBEBEB",
+      "color-border-strong": "#171717",
+      "color-inverse": "#FFFFFF",
+      "color-surface": "#F5F5F5",
+      "color-text-secondary": "#737373"
+    },
+    "typography": {
+      "edin-heading-m-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 20,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "edin-body-small-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "edin-heading-xl-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 32,
+        "lineHeight": 40,
+        "letterSpacing": 0
+      },
+      "edin-body-small-medium": {
+        "fontWeight": 500,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "edin-body-small-regular": {
+        "fontWeight": 400,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "edin-caption-regular": {
+        "fontWeight": 400,
+        "fontSize": 12,
+        "lineHeight": 16,
+        "letterSpacing": 0
+      },
+      "edin-body-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 16,
+        "lineHeight": 24,
+        "letterSpacing": 0
+      },
+      "edin-caption-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 12,
+        "lineHeight": 16,
+        "letterSpacing": 0
+      }
+    },
+    "spacing": {
+      "spacing-16": 16,
+      "spacing-24": 24,
+      "spacing-8": 8,
+      "spacing-12": 12,
+      "spacing-4": 4
+    },
+    "radius": {
+      "radius-999": 999,
+      "radius-4": 4
+    },
+    "shadows": {}
+  },
+  "components": [
+    {
+      "name": "GameListItem",
+      "variants": [],
+      "instances": 5
+    },
+    {
+      "name": "Button",
+      "variants": [
+        "State=Selected"
+      ],
+      "instances": 4
+    },
+    {
+      "name": "AppHeader",
+      "variants": [],
+      "instances": 1
+    },
+    {
+      "name": "BackButton",
+      "variants": [],
+      "instances": 1
+    }
+  ],
+  "root": {
+    "id": "7:5",
+    "kind": "screen",
+    "name": "SearchDesktopDefault",
+    "width": 1440,
+    "height": 900,
+    "position": "relational",
+    "layout": {
+      "direction": "vertical"
+    },
+    "style": {
+      "background": "color-background"
+    },
+    "children": [
+      {
+        "id": "7:6",
+        "kind": "container",
+        "name": "AppHeader",
+        "width": 1440,
+        "height": 72,
+        "component": "AppHeader",
+        "position": "relational",
+        "layout": {
+          "direction": "horizontal",
+          "padding": {
+            "top": 0,
+            "right": 32,
+            "bottom": 0,
+            "left": 32
+          },
+          "justifyContent": "space-between",
+          "alignItems": "center"
+        },
+        "style": {
+          "borderColor": "color-border",
+          "borderWidth": {
+            "bottom": 1
+          }
+        },
+        "children": [
+          {
+            "id": "7:7",
+            "kind": "container",
+            "name": "Навигация",
+            "width": 112,
+            "height": 28,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "alignItems": "center"
+            },
+            "responsive": {
+              "width": "hug",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "id": "7:8",
+                "kind": "text",
+                "name": "Логотип",
+                "width": 112,
+                "height": 28,
+                "position": "relational",
+                "text": {
+                  "content": "EDIN GAME",
+                  "typography": "edin-heading-m-semi-bold",
+                  "color": "color-text-primary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "7:11",
+            "kind": "container",
+            "name": "Аватар",
+            "width": 40,
+            "height": 40,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "justifyContent": "center",
+              "alignItems": "center"
+            },
+            "style": {
+              "background": "color-surface-hover",
+              "borderColor": "color-border",
+              "borderWidth": 1,
+              "borderRadius": "radius-999"
+            },
+            "children": [
+              {
+                "id": "7:12",
+                "kind": "text",
+                "name": "Инициалы",
+                "width": 10,
+                "height": 20,
+                "position": "relational",
+                "text": {
+                  "content": "В",
+                  "typography": "edin-body-small-semi-bold",
+                  "color": "color-text-primary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          }
+        ],
+        "semanticRole": "structural",
+        "signals": {
+          "nonInteractive": true
+        },
+        "context": {
+          "zIndex": -1,
+          "hierarchyDepth": 1
+        }
+      },
+      {
+        "id": "7:13",
+        "kind": "container",
+        "name": "СписокПартий",
+        "width": 1200,
+        "height": 724,
+        "position": "absolute",
+        "layout": {
+          "direction": "vertical",
+          "gap": "spacing-16",
+          "padding": {
+            "top": 32,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        "responsive": {
+          "height": "hug"
+        },
+        "absolute": {
+          "top": 72,
+          "left": 120,
+          "right": 120,
+          "bottom": 104
+        },
+        "constraints": {
+          "horizontal": "left",
+          "vertical": "top"
+        },
+        "children": [
+          {
+            "id": "7:14",
+            "kind": "container",
+            "name": "ЗаголовокПоиска",
+            "width": 1200,
+            "height": 40,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center"
+            },
+            "responsive": {
+              "width": "hug"
+            },
+            "children": [
+              {
+                "id": "14:2500",
+                "kind": "component",
+                "name": "BackButton",
+                "width": 112,
+                "height": 40,
+                "component": "BackButton",
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "padding": {
+                    "top": 0,
+                    "right": 16,
+                    "bottom": 0,
+                    "left": 16
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center"
+                },
+                "responsive": {
+                  "width": "hug"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border-strong",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "I14:2500;14:2208",
+                    "kind": "text",
+                    "name": "Надпись",
+                    "width": 80,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "На главную",
+                      "typography": "edin-body-small-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "center"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "insideComponent": true,
+                      "hierarchyDepth": 4
+                    },
+                    "interaction": {
+                      "insideInteractiveComponent": true
+                    }
+                  }
+                ],
+                "semanticRole": "interactive",
+                "signals": {
+                  "interactive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "insideComponent": true,
+                  "interactive": true,
+                  "hierarchyDepth": 3
+                },
+                "interaction": {
+                  "interactive": true,
+                  "insideInteractiveComponent": true
+                }
+              },
+              {
+                "id": "7:15",
+                "kind": "text",
+                "name": "Заголовок",
+                "width": 188,
+                "height": 40,
+                "position": "relational",
+                "text": {
+                  "content": "Поиск игры",
+                  "typography": "edin-heading-xl-semi-bold",
+                  "color": "color-text-primary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "14:2502",
+                "kind": "component",
+                "name": "Button",
+                "width": 126,
+                "height": 40,
+                "component": "Button",
+                "variant": {
+                  "State": "Selected"
+                },
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "padding": {
+                    "top": 0,
+                    "right": 16,
+                    "bottom": 0,
+                    "left": 16
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center"
+                },
+                "responsive": {
+                  "width": "hug"
+                },
+                "style": {
+                  "background": "color-border-strong",
+                  "borderColor": "color-border-strong",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "I14:2502;14:1160",
+                    "kind": "text",
+                    "name": "Надпись",
+                    "width": 94,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Создать игру",
+                      "typography": "edin-body-small-semi-bold",
+                      "color": "color-inverse",
+                      "textAlign": "center"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "insideComponent": true,
+                      "hierarchyDepth": 4
+                    },
+                    "interaction": {
+                      "insideInteractiveComponent": true
+                    }
+                  }
+                ],
+                "semanticRole": "interactive",
+                "signals": {
+                  "interactive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "insideComponent": true,
+                  "interactive": true,
+                  "hierarchyDepth": 3
+                },
+                "interaction": {
+                  "interactive": true,
+                  "insideInteractiveComponent": true
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "7:18",
+            "kind": "container",
+            "name": "GameFilters",
+            "width": 1200,
+            "height": 100,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "gap": "spacing-24",
+              "padding": "spacing-16",
+              "alignItems": "end"
+            },
+            "responsive": {
+              "width": "hug"
+            },
+            "style": {
+              "background": "color-surface",
+              "borderColor": "color-border",
+              "borderWidth": 1
+            },
+            "children": [
+              {
+                "id": "7:19",
+                "kind": "container",
+                "name": "ПоисковыйЗапрос",
+                "width": 734,
+                "height": 68,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical"
+                },
+                "responsive": {
+                  "width": "hug"
+                },
+                "children": [
+                  {
+                    "id": "7:20",
+                    "kind": "container",
+                    "name": "ПолеВвода",
+                    "width": 734,
+                    "height": 68,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "height": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:21",
+                        "kind": "text",
+                        "name": "Подпись",
+                        "width": 43,
+                        "height": 20,
+                        "position": "relational",
+                        "text": {
+                          "content": "Поиск",
+                          "typography": "edin-body-small-medium",
+                          "color": "color-text-primary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:22",
+                        "kind": "container",
+                        "name": "ЗначениеПоля",
+                        "width": 734,
+                        "height": 40,
+                        "position": "relational",
+                        "layout": {
+                          "direction": "horizontal",
+                          "padding": {
+                            "top": 8,
+                            "right": 12,
+                            "bottom": 8,
+                            "left": 12
+                          }
+                        },
+                        "responsive": {
+                          "width": "hug"
+                        },
+                        "style": {
+                          "background": "color-background",
+                          "borderColor": "color-border",
+                          "borderWidth": 1,
+                          "borderRadius": "radius-4"
+                        },
+                        "children": [
+                          {
+                            "id": "7:23",
+                            "kind": "text",
+                            "name": "Введённый текст",
+                            "width": 710,
+                            "height": 20,
+                            "position": "relational",
+                            "text": {
+                              "content": "Название или номер партии",
+                              "typography": "edin-body-small-regular",
+                              "color": "color-text-secondary",
+                              "textAlign": "left"
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          }
+                        ],
+                        "semanticRole": "structural",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "7:24",
+                "kind": "container",
+                "name": "Переключатель",
+                "width": 271,
+                "height": 40,
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-12",
+                  "alignItems": "center"
+                },
+                "responsive": {
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "children": [
+                  {
+                    "id": "7:25",
+                    "kind": "icon",
+                    "name": "Дорожка",
+                    "width": 36,
+                    "height": 22,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "horizontal",
+                      "padding": "spacing-4"
+                    },
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderRadius": "radius-4"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:27",
+                    "kind": "text",
+                    "name": "Надпись",
+                    "width": 223,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Только со свободными местами",
+                      "typography": "edin-body-small-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "7:28",
+                "kind": "container",
+                "name": "Переключатель",
+                "width": 115,
+                "height": 40,
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-12",
+                  "alignItems": "center"
+                },
+                "responsive": {
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "children": [
+                  {
+                    "id": "7:29",
+                    "kind": "icon",
+                    "name": "Дорожка",
+                    "width": 36,
+                    "height": 22,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "horizontal",
+                      "padding": "spacing-4"
+                    },
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderRadius": "radius-4"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:31",
+                    "kind": "text",
+                    "name": "Надпись",
+                    "width": 67,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Мои игры",
+                      "typography": "edin-body-small-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "7:32",
+            "kind": "container",
+            "name": "Результаты",
+            "width": 1200,
+            "height": 16,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "justifyContent": "space-between"
+            },
+            "responsive": {
+              "width": "hug"
+            },
+            "children": [
+              {
+                "id": "7:33",
+                "kind": "text",
+                "name": "Количество",
+                "width": 52,
+                "height": 16,
+                "position": "relational",
+                "text": {
+                  "content": "5 партий",
+                  "typography": "edin-caption-regular",
+                  "color": "color-text-secondary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "7:34",
+                "kind": "text",
+                "name": "Обновление",
+                "width": 116,
+                "height": 16,
+                "position": "relational",
+                "text": {
+                  "content": "Актуальный список",
+                  "typography": "edin-caption-regular",
+                  "color": "color-text-secondary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "7:35",
+            "kind": "container",
+            "name": "Партии",
+            "width": 1200,
+            "height": 488,
+            "position": "relational",
+            "layout": {
+              "direction": "vertical",
+              "gap": "spacing-12"
+            },
+            "responsive": {
+              "height": "hug"
+            },
+            "children": [
+              {
+                "id": "7:36",
+                "kind": "container",
+                "name": "GameListItem",
+                "width": 1200,
+                "height": 88,
+                "component": "GameListItem",
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-24",
+                  "padding": "spacing-16",
+                  "alignItems": "center"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "7:37",
+                    "kind": "container",
+                    "name": "Партия",
+                    "width": 640,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:38",
+                        "kind": "text",
+                        "name": "Название партии",
+                        "width": 640,
+                        "height": 24,
+                        "position": "relational",
+                        "text": {
+                          "content": "Вечер единорогов",
+                          "typography": "edin-body-semi-bold",
+                          "color": "color-text-primary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:39",
+                        "kind": "text",
+                        "name": "Номер и статус",
+                        "width": 640,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "Партия #104",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:40",
+                    "kind": "text",
+                    "name": "Места",
+                    "width": 96,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "3/6 игроков",
+                      "typography": "edin-body-small-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:41",
+                    "kind": "container",
+                    "name": "Доступность",
+                    "width": 176,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:42",
+                        "kind": "container",
+                        "name": "Метка",
+                        "width": 131,
+                        "height": 24,
+                        "position": "relational",
+                        "layout": {
+                          "direction": "horizontal",
+                          "padding": {
+                            "top": 4,
+                            "right": 8,
+                            "bottom": 4,
+                            "left": 8
+                          }
+                        },
+                        "responsive": {
+                          "width": "hug",
+                          "height": "hug"
+                        },
+                        "style": {
+                          "background": "color-surface-hover",
+                          "borderRadius": "radius-4"
+                        },
+                        "children": [
+                          {
+                            "id": "7:43",
+                            "kind": "text",
+                            "name": "Значение",
+                            "width": 115,
+                            "height": 16,
+                            "position": "relational",
+                            "text": {
+                              "content": "Ожидание игроков",
+                              "typography": "edin-caption-semi-bold",
+                              "color": "color-text-secondary",
+                              "textAlign": "left"
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          }
+                        ],
+                        "semanticRole": "structural",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:44",
+                        "kind": "text",
+                        "name": "Защита",
+                        "width": 67,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "Без пароля",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "14:2504",
+                    "kind": "component",
+                    "name": "Button",
+                    "width": 184,
+                    "height": 40,
+                    "component": "Button",
+                    "variant": {
+                      "State": "Selected"
+                    },
+                    "position": "relational",
+                    "layout": {
+                      "direction": "horizontal",
+                      "padding": {
+                        "top": 0,
+                        "right": 16,
+                        "bottom": 0,
+                        "left": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    },
+                    "style": {
+                      "background": "color-border-strong",
+                      "borderColor": "color-border-strong",
+                      "borderWidth": 1,
+                      "borderRadius": "radius-4"
+                    },
+                    "children": [
+                      {
+                        "id": "I14:2504;14:1160",
+                        "kind": "text",
+                        "name": "Надпись",
+                        "width": 119,
+                        "height": 20,
+                        "position": "relational",
+                        "text": {
+                          "content": "Присоединиться",
+                          "typography": "edin-body-small-semi-bold",
+                          "color": "color-inverse",
+                          "textAlign": "center"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "insideComponent": true,
+                          "hierarchyDepth": 5
+                        },
+                        "interaction": {
+                          "insideInteractiveComponent": true
+                        }
+                      }
+                    ],
+                    "semanticRole": "interactive",
+                    "signals": {
+                      "interactive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "insideComponent": true,
+                      "interactive": true,
+                      "hierarchyDepth": 4
+                    },
+                    "interaction": {
+                      "interactive": true,
+                      "insideInteractiveComponent": true
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "7:47",
+                "kind": "container",
+                "name": "GameListItem",
+                "width": 1200,
+                "height": 88,
+                "component": "GameListItem",
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-24",
+                  "padding": "spacing-16",
+                  "alignItems": "center"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "7:48",
+                    "kind": "container",
+                    "name": "Партия",
+                    "width": 640,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:49",
+                        "kind": "text",
+                        "name": "Название партии",
+                        "width": 640,
+                        "height": 24,
+                        "position": "relational",
+                        "text": {
+                          "content": "Закрытая партия",
+                          "typography": "edin-body-semi-bold",
+                          "color": "color-text-primary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:50",
+                        "kind": "text",
+                        "name": "Номер и статус",
+                        "width": 640,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "Партия #105",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:51",
+                    "kind": "text",
+                    "name": "Места",
+                    "width": 96,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "5/6 игроков",
+                      "typography": "edin-body-small-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:52",
+                    "kind": "container",
+                    "name": "Доступность",
+                    "width": 176,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:53",
+                        "kind": "container",
+                        "name": "Метка",
+                        "width": 131,
+                        "height": 24,
+                        "position": "relational",
+                        "layout": {
+                          "direction": "horizontal",
+                          "padding": {
+                            "top": 4,
+                            "right": 8,
+                            "bottom": 4,
+                            "left": 8
+                          }
+                        },
+                        "responsive": {
+                          "width": "hug",
+                          "height": "hug"
+                        },
+                        "style": {
+                          "background": "color-surface-hover",
+                          "borderRadius": "radius-4"
+                        },
+                        "children": [
+                          {
+                            "id": "7:54",
+                            "kind": "text",
+                            "name": "Значение",
+                            "width": 115,
+                            "height": 16,
+                            "position": "relational",
+                            "text": {
+                              "content": "Ожидание игроков",
+                              "typography": "edin-caption-semi-bold",
+                              "color": "color-text-secondary",
+                              "textAlign": "left"
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          }
+                        ],
+                        "semanticRole": "structural",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:55",
+                        "kind": "text",
+                        "name": "Защита",
+                        "width": 81,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "▣  С паролем",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "14:2506",
+                    "kind": "component",
+                    "name": "Button",
+                    "width": 184,
+                    "height": 40,
+                    "component": "Button",
+                    "variant": {
+                      "State": "Selected"
+                    },
+                    "position": "relational",
+                    "layout": {
+                      "direction": "horizontal",
+                      "padding": {
+                        "top": 0,
+                        "right": 16,
+                        "bottom": 0,
+                        "left": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    },
+                    "style": {
+                      "background": "color-border-strong",
+                      "borderColor": "color-border-strong",
+                      "borderWidth": 1,
+                      "borderRadius": "radius-4"
+                    },
+                    "children": [
+                      {
+                        "id": "I14:2506;14:1160",
+                        "kind": "text",
+                        "name": "Надпись",
+                        "width": 119,
+                        "height": 20,
+                        "position": "relational",
+                        "text": {
+                          "content": "Присоединиться",
+                          "typography": "edin-body-small-semi-bold",
+                          "color": "color-inverse",
+                          "textAlign": "center"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "insideComponent": true,
+                          "hierarchyDepth": 5
+                        },
+                        "interaction": {
+                          "insideInteractiveComponent": true
+                        }
+                      }
+                    ],
+                    "semanticRole": "interactive",
+                    "signals": {
+                      "interactive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "insideComponent": true,
+                      "interactive": true,
+                      "hierarchyDepth": 4
+                    },
+                    "interaction": {
+                      "interactive": true,
+                      "insideInteractiveComponent": true
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "7:58",
+                "kind": "container",
+                "name": "GameListItem",
+                "width": 1200,
+                "height": 88,
+                "component": "GameListItem",
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-24",
+                  "padding": "spacing-16",
+                  "alignItems": "center"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "7:59",
+                    "kind": "container",
+                    "name": "Партия",
+                    "width": 640,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:60",
+                        "kind": "text",
+                        "name": "Название партии",
+                        "width": 640,
+                        "height": 24,
+                        "position": "relational",
+                        "text": {
+                          "content": "Большое стадо",
+                          "typography": "edin-body-semi-bold",
+                          "color": "color-text-primary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:61",
+                        "kind": "text",
+                        "name": "Номер и статус",
+                        "width": 640,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "Партия #106",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:62",
+                    "kind": "text",
+                    "name": "Места",
+                    "width": 96,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "6/6 игроков",
+                      "typography": "edin-body-small-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:63",
+                    "kind": "container",
+                    "name": "Доступность",
+                    "width": 176,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:64",
+                        "kind": "container",
+                        "name": "Метка",
+                        "width": 81,
+                        "height": 24,
+                        "position": "relational",
+                        "layout": {
+                          "direction": "horizontal",
+                          "padding": {
+                            "top": 4,
+                            "right": 8,
+                            "bottom": 4,
+                            "left": 8
+                          }
+                        },
+                        "responsive": {
+                          "width": "hug",
+                          "height": "hug"
+                        },
+                        "style": {
+                          "background": "color-surface-hover",
+                          "borderRadius": "radius-4"
+                        },
+                        "children": [
+                          {
+                            "id": "7:65",
+                            "kind": "text",
+                            "name": "Значение",
+                            "width": 65,
+                            "height": 16,
+                            "position": "relational",
+                            "text": {
+                              "content": "Заполнена",
+                              "typography": "edin-caption-semi-bold",
+                              "color": "color-text-secondary",
+                              "textAlign": "left"
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          }
+                        ],
+                        "semanticRole": "structural",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:66",
+                        "kind": "text",
+                        "name": "Защита",
+                        "width": 67,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "Без пароля",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:67",
+                    "kind": "container",
+                    "name": "Кнопка",
+                    "width": 184,
+                    "height": 40,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "horizontal",
+                      "padding": {
+                        "top": 0,
+                        "right": 16,
+                        "bottom": 0,
+                        "left": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    },
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1,
+                      "borderRadius": "radius-4"
+                    },
+                    "children": [
+                      {
+                        "id": "7:68",
+                        "kind": "text",
+                        "name": "Надпись",
+                        "width": 152,
+                        "height": 20,
+                        "position": "relational",
+                        "text": {
+                          "content": "Нет мест",
+                          "typography": "edin-body-small-semi-bold",
+                          "color": "color-text-secondary",
+                          "textAlign": "center"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "7:69",
+                "kind": "container",
+                "name": "GameListItem",
+                "width": 1200,
+                "height": 88,
+                "component": "GameListItem",
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-24",
+                  "padding": "spacing-16",
+                  "alignItems": "center"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "7:70",
+                    "kind": "container",
+                    "name": "Партия",
+                    "width": 640,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:71",
+                        "kind": "text",
+                        "name": "Название партии",
+                        "width": 640,
+                        "height": 24,
+                        "position": "relational",
+                        "text": {
+                          "content": "Наша партия",
+                          "typography": "edin-body-semi-bold",
+                          "color": "color-text-primary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:72",
+                        "kind": "text",
+                        "name": "Номер и статус",
+                        "width": 640,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "Партия #107",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:73",
+                    "kind": "text",
+                    "name": "Места",
+                    "width": 96,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "2/4 игроков",
+                      "typography": "edin-body-small-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:74",
+                    "kind": "container",
+                    "name": "Доступность",
+                    "width": 176,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:75",
+                        "kind": "container",
+                        "name": "Метка",
+                        "width": 105,
+                        "height": 24,
+                        "position": "relational",
+                        "layout": {
+                          "direction": "horizontal",
+                          "padding": {
+                            "top": 4,
+                            "right": 8,
+                            "bottom": 4,
+                            "left": 8
+                          }
+                        },
+                        "responsive": {
+                          "width": "hug",
+                          "height": "hug"
+                        },
+                        "style": {
+                          "background": "color-surface-hover",
+                          "borderRadius": "radius-4"
+                        },
+                        "children": [
+                          {
+                            "id": "7:76",
+                            "kind": "text",
+                            "name": "Значение",
+                            "width": 89,
+                            "height": 16,
+                            "position": "relational",
+                            "text": {
+                              "content": "Вы участвуете",
+                              "typography": "edin-caption-semi-bold",
+                              "color": "color-text-secondary",
+                              "textAlign": "left"
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          }
+                        ],
+                        "semanticRole": "structural",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:77",
+                        "kind": "text",
+                        "name": "Защита",
+                        "width": 67,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "Без пароля",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "14:2508",
+                    "kind": "component",
+                    "name": "Button",
+                    "width": 184,
+                    "height": 40,
+                    "component": "Button",
+                    "variant": {
+                      "State": "Selected"
+                    },
+                    "position": "relational",
+                    "layout": {
+                      "direction": "horizontal",
+                      "padding": {
+                        "top": 0,
+                        "right": 16,
+                        "bottom": 0,
+                        "left": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    },
+                    "style": {
+                      "background": "color-border-strong",
+                      "borderColor": "color-border-strong",
+                      "borderWidth": 1,
+                      "borderRadius": "radius-4"
+                    },
+                    "children": [
+                      {
+                        "id": "I14:2508;14:1160",
+                        "kind": "text",
+                        "name": "Надпись",
+                        "width": 75,
+                        "height": 20,
+                        "position": "relational",
+                        "text": {
+                          "content": "Вернуться",
+                          "typography": "edin-body-small-semi-bold",
+                          "color": "color-inverse",
+                          "textAlign": "center"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "insideComponent": true,
+                          "hierarchyDepth": 5
+                        },
+                        "interaction": {
+                          "insideInteractiveComponent": true
+                        }
+                      }
+                    ],
+                    "semanticRole": "interactive",
+                    "signals": {
+                      "interactive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "insideComponent": true,
+                      "interactive": true,
+                      "hierarchyDepth": 4
+                    },
+                    "interaction": {
+                      "interactive": true,
+                      "insideInteractiveComponent": true
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "7:80",
+                "kind": "container",
+                "name": "GameListItem",
+                "width": 1200,
+                "height": 88,
+                "component": "GameListItem",
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "gap": "spacing-24",
+                  "padding": "spacing-16",
+                  "alignItems": "center"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "7:81",
+                    "kind": "container",
+                    "name": "Партия",
+                    "width": 640,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:82",
+                        "kind": "text",
+                        "name": "Название партии",
+                        "width": 640,
+                        "height": 24,
+                        "position": "relational",
+                        "text": {
+                          "content": "Единороги в деле",
+                          "typography": "edin-body-semi-bold",
+                          "color": "color-text-primary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:83",
+                        "kind": "text",
+                        "name": "Номер и статус",
+                        "width": 640,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "Партия #108",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:84",
+                    "kind": "text",
+                    "name": "Места",
+                    "width": 96,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "4/4 игроков",
+                      "typography": "edin-body-small-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:85",
+                    "kind": "container",
+                    "name": "Доступность",
+                    "width": 176,
+                    "height": 48,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "vertical",
+                      "gap": "spacing-8"
+                    },
+                    "responsive": {
+                      "width": "hug"
+                    },
+                    "children": [
+                      {
+                        "id": "7:86",
+                        "kind": "container",
+                        "name": "Метка",
+                        "width": 104,
+                        "height": 24,
+                        "position": "relational",
+                        "layout": {
+                          "direction": "horizontal",
+                          "padding": {
+                            "top": 4,
+                            "right": 8,
+                            "bottom": 4,
+                            "left": 8
+                          }
+                        },
+                        "responsive": {
+                          "width": "hug",
+                          "height": "hug"
+                        },
+                        "style": {
+                          "background": "color-surface-hover",
+                          "borderRadius": "radius-4"
+                        },
+                        "children": [
+                          {
+                            "id": "7:87",
+                            "kind": "text",
+                            "name": "Значение",
+                            "width": 88,
+                            "height": 16,
+                            "position": "relational",
+                            "text": {
+                              "content": "Игра началась",
+                              "typography": "edin-caption-semi-bold",
+                              "color": "color-text-secondary",
+                              "textAlign": "left"
+                            },
+                            "semanticRole": "semantic",
+                            "signals": {
+                              "nonInteractive": true
+                            },
+                            "context": {
+                              "zIndex": -1,
+                              "hierarchyDepth": 6
+                            }
+                          }
+                        ],
+                        "semanticRole": "structural",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      },
+                      {
+                        "id": "7:88",
+                        "kind": "text",
+                        "name": "Защита",
+                        "width": 67,
+                        "height": 16,
+                        "position": "relational",
+                        "text": {
+                          "content": "Без пароля",
+                          "typography": "edin-caption-regular",
+                          "color": "color-text-secondary",
+                          "textAlign": "left"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "7:89",
+                    "kind": "container",
+                    "name": "Кнопка",
+                    "width": 184,
+                    "height": 40,
+                    "position": "relational",
+                    "layout": {
+                      "direction": "horizontal",
+                      "padding": {
+                        "top": 0,
+                        "right": 16,
+                        "bottom": 0,
+                        "left": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    },
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1,
+                      "borderRadius": "radius-4"
+                    },
+                    "children": [
+                      {
+                        "id": "7:90",
+                        "kind": "text",
+                        "name": "Надпись",
+                        "width": 152,
+                        "height": 20,
+                        "position": "relational",
+                        "text": {
+                          "content": "Игра началась",
+                          "typography": "edin-body-small-semi-bold",
+                          "color": "color-text-secondary",
+                          "textAlign": "center"
+                        },
+                        "semanticRole": "semantic",
+                        "signals": {
+                          "nonInteractive": true
+                        },
+                        "context": {
+                          "zIndex": -1,
+                          "hierarchyDepth": 5
+                        }
+                      }
+                    ],
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          }
+        ],
+        "semanticRole": "structural",
+        "signals": {
+          "nonInteractive": true,
+          "foregroundLayer": true,
+          "edgeAttached": true
+        },
+        "context": {
+          "position": "top-left-edge",
+          "zIndex": -1,
+          "hierarchyDepth": 1
+        },
+        "layoutRelationship": {
+          "edgeAttached": true
+        }
+      }
+    ],
+    "semanticRole": "structural",
+    "signals": {
+      "nonInteractive": true
+    },
+    "context": {
+      "zIndex": -1
+    }
+  }
+}

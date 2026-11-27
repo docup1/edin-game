@@ -1,0 +1,488 @@
+{
+  "version": "1.0.0",
+  "source": {
+    "fileName": "edin game",
+    "selection": [
+      "7:1387"
+    ],
+    "extractedAt": "2026-11-27T09:02:01.510Z"
+  },
+  "tokens": {
+    "colors": {
+      "color-background": "#FFFFFF",
+      "color-border": "#D4D4D4",
+      "color-text-primary": "#171717",
+      "color-border-strong": "#171717",
+      "color-text-secondary": "#737373",
+      "color-inverse": "#FFFFFF"
+    },
+    "typography": {
+      "edin-heading-m-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 20,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "edin-body-small-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "edin-heading-xl-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 32,
+        "lineHeight": 40,
+        "letterSpacing": 0
+      },
+      "edin-body-regular": {
+        "fontWeight": 400,
+        "fontSize": 16,
+        "lineHeight": 24,
+        "letterSpacing": 0
+      },
+      "edin-heading-l-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 24,
+        "lineHeight": 32,
+        "letterSpacing": 0
+      },
+      "edin-body-small-medium": {
+        "fontWeight": 500,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      }
+    },
+    "spacing": {
+      "spacing-16": 16
+    },
+    "radius": {
+      "radius-12": 12,
+      "radius-4": 4
+    },
+    "shadows": {}
+  },
+  "components": [
+    {
+      "name": "MenuDesktopGuest",
+      "variants": [],
+      "instances": 1
+    },
+    {
+      "name": "AppHeader",
+      "variants": [],
+      "instances": 1
+    }
+  ],
+  "root": {
+    "id": "7:1387",
+    "kind": "screen",
+    "name": "MenuDesktopGuest",
+    "width": 1440,
+    "height": 900,
+    "component": "MenuDesktopGuest",
+    "position": "relational",
+    "layout": {
+      "direction": "vertical"
+    },
+    "style": {
+      "background": "color-background",
+      "borderColor": "color-border",
+      "borderWidth": 1,
+      "borderRadius": "radius-12"
+    },
+    "children": [
+      {
+        "id": "7:1388",
+        "kind": "container",
+        "name": "AppHeader",
+        "width": 1440,
+        "height": 72,
+        "component": "AppHeader",
+        "position": "relational",
+        "layout": {
+          "direction": "horizontal",
+          "padding": {
+            "top": 0,
+            "right": 32,
+            "bottom": 0,
+            "left": 32
+          },
+          "justifyContent": "space-between",
+          "alignItems": "center"
+        },
+        "style": {
+          "borderColor": "color-border",
+          "borderWidth": {
+            "bottom": 1
+          }
+        },
+        "children": [
+          {
+            "id": "7:1389",
+            "kind": "text",
+            "name": "Логотип",
+            "width": 112,
+            "height": 28,
+            "position": "relational",
+            "text": {
+              "content": "EDIN GAME",
+              "typography": "edin-heading-m-semi-bold",
+              "color": "color-text-primary",
+              "textAlign": "left"
+            },
+            "semanticRole": "semantic",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "7:1390",
+            "kind": "container",
+            "name": "КнопкаВхода",
+            "width": 74,
+            "height": 40,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "padding": {
+                "top": 0,
+                "right": 16,
+                "bottom": 0,
+                "left": 16
+              },
+              "justifyContent": "center",
+              "alignItems": "center"
+            },
+            "responsive": {
+              "width": "hug"
+            },
+            "style": {
+              "background": "color-background",
+              "borderColor": "color-border-strong",
+              "borderWidth": 1,
+              "borderRadius": "radius-4"
+            },
+            "children": [
+              {
+                "id": "7:1391",
+                "kind": "text",
+                "name": "Надпись",
+                "width": 42,
+                "height": 20,
+                "position": "relational",
+                "text": {
+                  "content": "Войти",
+                  "typography": "edin-body-small-semi-bold",
+                  "color": "color-text-primary",
+                  "textAlign": "center"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          }
+        ],
+        "semanticRole": "structural",
+        "signals": {
+          "nonInteractive": true
+        },
+        "context": {
+          "zIndex": -1,
+          "hierarchyDepth": 1
+        }
+      },
+      {
+        "id": "7:1392",
+        "kind": "container",
+        "name": "ГлавныйБлок",
+        "width": 1440,
+        "height": 828,
+        "position": "relational",
+        "layout": {
+          "direction": "vertical",
+          "gap": "spacing-16",
+          "justifyContent": "center",
+          "alignItems": "center"
+        },
+        "children": [
+          {
+            "id": "7:1393",
+            "kind": "text",
+            "name": "Название игры",
+            "width": 560,
+            "height": 40,
+            "position": "relational",
+            "text": {
+              "content": "EDIN GAME",
+              "typography": "edin-heading-xl-semi-bold",
+              "color": "color-text-primary",
+              "textAlign": "center"
+            },
+            "semanticRole": "semantic",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "7:1394",
+            "kind": "text",
+            "name": "Подзаголовок",
+            "width": 560,
+            "height": 24,
+            "position": "relational",
+            "text": {
+              "content": "Карточная игра про единорогов",
+              "typography": "edin-body-regular",
+              "color": "color-text-secondary",
+              "textAlign": "center"
+            },
+            "semanticRole": "semantic",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "7:1395",
+            "kind": "container",
+            "name": "СтартВЦентреЭкрана",
+            "width": 280,
+            "height": 64,
+            "position": "relational",
+            "layout": {
+              "direction": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center"
+            },
+            "style": {
+              "background": "color-border-strong",
+              "borderRadius": "radius-4"
+            },
+            "children": [
+              {
+                "id": "7:1396",
+                "kind": "text",
+                "name": "Играть",
+                "width": 84,
+                "height": 32,
+                "position": "relational",
+                "text": {
+                  "content": "Играть",
+                  "typography": "edin-heading-l-semi-bold",
+                  "color": "color-inverse",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "14:3611",
+            "kind": "container",
+            "name": "UtilityNavigation",
+            "width": 246,
+            "height": 40,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "gap": "spacing-16",
+              "justifyContent": "center",
+              "alignItems": "center"
+            },
+            "responsive": {
+              "width": "hug",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "id": "14:3612",
+                "kind": "container",
+                "name": "Информация",
+                "width": 122,
+                "height": 40,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "padding": {
+                    "top": 0,
+                    "right": 16,
+                    "bottom": 0,
+                    "left": 16
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center"
+                },
+                "responsive": {
+                  "height": "hug"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "14:3613",
+                    "kind": "text",
+                    "name": "Информация",
+                    "width": 90,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Информация",
+                      "typography": "edin-body-small-medium",
+                      "color": "color-text-primary",
+                      "textAlign": "center"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "14:3614",
+                "kind": "container",
+                "name": "Настройки",
+                "width": 108,
+                "height": 40,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "padding": {
+                    "top": 0,
+                    "right": 16,
+                    "bottom": 0,
+                    "left": 16
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center"
+                },
+                "responsive": {
+                  "height": "hug"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "14:3615",
+                    "kind": "text",
+                    "name": "Настройки",
+                    "width": 76,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Настройки",
+                      "typography": "edin-body-small-medium",
+                      "color": "color-text-primary",
+                      "textAlign": "center"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          }
+        ],
+        "semanticRole": "structural",
+        "signals": {
+          "nonInteractive": true
+        },
+        "context": {
+          "zIndex": -1,
+          "hierarchyDepth": 1
+        }
+      }
+    ],
+    "semanticRole": "structural",
+    "signals": {
+      "nonInteractive": true
+    },
+    "context": {
+      "zIndex": -1
+    }
+  }
+}

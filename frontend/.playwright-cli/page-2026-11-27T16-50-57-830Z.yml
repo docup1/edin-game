@@ -1,0 +1,89 @@
+- generic [ref=e1]:
+  - generic [ref=e4]:
+    - banner [ref=e5]:
+      - generic [ref=e6]:
+        - heading "Вечер единорогов" [level=1] [ref=e7]
+        - paragraph [ref=e8]: "Партия #104 · 3/6 игроков"
+      - generic [ref=e9]:
+        - generic [ref=e10]: ● Подключено
+        - button "Копировать приглашение" [ref=e11]
+        - link "Настройки" [ref=e12] [cursor=pointer]:
+          - /url: /settings
+        - generic [ref=e13]: В
+    - main [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - heading "Участники" [level=2] [ref=e17]
+          - generic [ref=e18]: "Свободных мест: 3"
+        - generic [ref=e19]:
+          - article [ref=e20]:
+            - generic [ref=e21]: В
+            - strong [ref=e22]: Вы
+            - generic [ref=e23]: Хост · Вы
+            - generic [ref=e24]: ● Подключён
+          - article [ref=e25]:
+            - generic [ref=e26]: А
+            - strong [ref=e27]: Алексей
+            - generic [ref=e28]: Участник
+            - generic [ref=e29]: ● Подключён
+          - article [ref=e30]:
+            - generic [ref=e31]: М
+            - strong [ref=e32]: Мария
+            - generic [ref=e33]: Участник
+            - generic [ref=e34]: ● Подключён
+          - article [ref=e35]:
+            - generic [ref=e36]: +
+            - strong [ref=e37]: Ожидаем игрока
+            - generic [ref=e38]: Свободное место
+          - article [ref=e39]:
+            - generic [ref=e40]: +
+            - strong [ref=e41]: Ожидаем игрока
+            - generic [ref=e42]: Свободное место
+          - article [ref=e43]:
+            - generic [ref=e44]: +
+            - strong [ref=e45]: Ожидаем игрока
+            - generic [ref=e46]: Свободное место
+      - complementary [ref=e47]:
+        - generic [ref=e48]:
+          - heading "Параметры партии" [level=2] [ref=e49]
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - term [ref=e52]: Максимум игроков
+              - definition [ref=e53]: "6"
+            - generic [ref=e54]:
+              - term [ref=e55]: Защита паролем
+              - definition [ref=e56]: Отключена
+            - generic [ref=e57]:
+              - term [ref=e58]: Участников
+              - definition [ref=e59]: 3 из 6
+          - generic [ref=e60]:
+            - strong [ref=e61]: Всё готово к игре
+            - paragraph [ref=e62]: Можно начать игру или пригласить других участников.
+          - button "Настройки партии" [ref=e63]
+          - button "Правила игры" [ref=e64]
+        - paragraph [ref=e65]: Игру запускает хост. Настройки доступны до начала партии.
+    - contentinfo [ref=e66]:
+      - generic [ref=e67]:
+        - button "Начать игру" [ref=e68]
+        - button "Отменить игру" [ref=e69]
+      - generic [ref=e70]: Все участники подключены.
+  - dialog "Правила игры" [active] [ref=e72]:
+    - banner [ref=e73]:
+      - heading "Правила игры" [level=2] [ref=e74]
+      - button "Закрыть" [ref=e75]: ×
+    - generic [ref=e76]:
+      - tablist "Разделы правил" [ref=e77]:
+        - tab "Цель игры" [selected] [ref=e78] [cursor=pointer]
+        - tab "Структура хода" [ref=e79] [cursor=pointer]
+        - tab "Типы карт" [ref=e80] [cursor=pointer]
+        - tab "Розыгрыш карт" [ref=e81] [cursor=pointer]
+        - tab "Стойла и эффекты" [ref=e82] [cursor=pointer]
+        - tab "Победа" [ref=e83] [cursor=pointer]
+      - tabpanel "Цель игры" [ref=e84]:
+        - heading "Собирайте стадо единорогов" [level=3] [ref=e85]
+        - paragraph [ref=e86]: "Развивайте своё стойло: играйте карты из руки и используйте их эффекты. Карты в стойлах открыты всем участникам, а карты в руке видны только владельцу."
+        - paragraph [ref=e87]: Условие победы определяется правилами текущей партии.
+    - button "Понятно" [ref=e88]
+  - generic: ✦
+  - generic: ✧
+  - generic: ✦

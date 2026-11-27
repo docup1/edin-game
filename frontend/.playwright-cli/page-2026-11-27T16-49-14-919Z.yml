@@ -1,0 +1,15 @@
+- generic [ref=e4]:
+  - banner [ref=e5]:
+    - strong [ref=e6]: EDIN GAME
+    - button "Войти" [ref=e7]
+  - main [ref=e8]:
+    - generic [ref=e9]: ✦
+    - heading "EDIN GAME" [level=1] [ref=e10]
+    - paragraph [ref=e11]: Карточная игра про единорогов
+    - generic [ref=e12]:
+      - link "Играть" [ref=e13] [cursor=pointer]:
+        - /url: /games
+      - link "Информация" [ref=e14] [cursor=pointer]:
+        - /url: /information
+      - link "Настройки" [ref=e15] [cursor=pointer]:
+        - /url: /settings

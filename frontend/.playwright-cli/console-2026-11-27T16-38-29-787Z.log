@@ -1,0 +1,8 @@
+[     117ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:15794
+[   32616ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:15794
+[   32627ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5173/src/core/assets/fonts/AA-Logotyper.woff2:1
+[  136339ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:15794
+[  136360ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5173/src/core/assets/fonts/AA-Logotyper.woff2:1
+[  136360ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5173/node_modules/@fontsource/onest/files/onest-cyrillic-400-normal.woff2:1
+[  136360ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5173/node_modules/@fontsource/onest/files/onest-latin-400-normal.woff2:1
+[  136360ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5173/node_modules/@fontsource/onest/files/onest-symbols-400-normal.woff2:1

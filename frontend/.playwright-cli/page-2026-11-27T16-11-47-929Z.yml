@@ -1,0 +1,35 @@
+- generic [ref=e2]:
+  - banner [ref=e123]:
+    - link "EDIN GAME" [ref=e124] [cursor=pointer]:
+      - /url: /
+    - generic [ref=e125]: В
+  - main [ref=e126]:
+    - button "← Назад" [ref=e127] [cursor=pointer]
+    - generic [ref=e128]:
+      - heading "Настройки" [level=1] [ref=e129]
+      - paragraph [ref=e130]: Параметры отображения и доступности на этом устройстве.
+    - generic [ref=e131]:
+      - generic [ref=e132]:
+        - heading "Отображение" [level=2] [ref=e133]
+        - generic [ref=e134] [cursor=pointer]:
+          - generic [ref=e135]: Тёмная тема
+          - switch "Тёмная тема" [ref=e136]
+        - generic [ref=e137] [cursor=pointer]:
+          - generic [ref=e138]: Высокая контрастность
+          - switch "Высокая контрастность" [ref=e139]
+      - generic [ref=e140]:
+        - heading "Анимации" [level=2] [ref=e141]
+        - generic [ref=e142] [cursor=pointer]:
+          - generic [ref=e143]: Снижение анимаций
+          - switch "Снижение анимаций" [ref=e144]
+      - generic [ref=e145]:
+        - heading "Доступность" [level=2] [ref=e146]
+        - generic [ref=e147] [cursor=pointer]:
+          - generic [ref=e148]: Большие кнопки
+          - switch "Большие кнопки" [ref=e149]
+        - generic [ref=e150] [cursor=pointer]:
+          - generic [ref=e151]: Увеличить размер текста
+          - switch "Увеличить размер текста" [ref=e152]
+        - generic [ref=e153] [cursor=pointer]:
+          - generic [ref=e154]: Подсветка фокуса
+          - switch "Подсветка фокуса" [checked] [ref=e155]

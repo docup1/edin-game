@@ -1,0 +1,95 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic:
+      - button "Меню игры" [ref=e6] [cursor=pointer]: ☰
+      - button "Завершить ход" [ref=e7] [cursor=pointer]
+    - main [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e12]:
+          - generic [ref=e13]:
+            - 'generic "Колода: 42 карт" [ref=e14]':
+              - generic [ref=e15]: ✦
+              - strong [ref=e16]: "42"
+              - generic [ref=e17]: Колода
+            - button "↶ 3 Сброс" [ref=e18] [cursor=pointer]:
+              - generic [ref=e19]: ↶
+              - strong [ref=e20]: "3"
+              - generic [ref=e21]: Сброс
+          - paragraph [ref=e22]:
+            - strong [ref=e23]: Ваш ход · 12
+            - text: Выберите карту в руке
+        - 'button "Открыть стойло: Вы" [ref=e24] [cursor=pointer]':
+          - generic [ref=e25]:
+            - generic [ref=e26]: В
+            - strong [ref=e27]: Вы
+            - generic "Текущий ход" [ref=e28]
+          - generic [ref=e29]: Рука 6 · Стойло 3
+          - generic [ref=e30]:
+            - generic "Обычный единорог" [ref=e31]: ✦
+            - generic "Малыш-единорог" [ref=e32]: ♡
+            - generic "Волшебный единорог" [ref=e33]: ϟ
+        - 'button "Открыть стойло: Алексей" [ref=e34] [cursor=pointer]':
+          - generic [ref=e35]:
+            - generic [ref=e36]: А
+            - strong [ref=e37]: Алексей
+          - generic [ref=e38]: Рука 4 · Стойло 3
+          - generic [ref=e39]:
+            - generic "Малыш-единорог" [ref=e40]: ♡
+            - generic "Волшебный единорог" [ref=e41]: ϟ
+            - generic "Бонус" [ref=e42]: ⬡
+        - 'button "Открыть стойло: Мария" [ref=e43] [cursor=pointer]':
+          - generic [ref=e44]:
+            - generic [ref=e45]: М
+            - strong [ref=e46]: Мария
+          - generic [ref=e47]: Рука 5 · Стойло 4
+          - generic [ref=e48]:
+            - generic "Волшебный единорог" [ref=e49]: ϟ
+            - generic "Бонус" [ref=e50]: ⬡
+            - generic "Обычный единорог" [ref=e51]: ✦
+            - generic "Малыш-единорог" [ref=e52]: ♡
+    - generic [ref=e53]:
+      - generic [ref=e54]:
+        - button "▤ Рука · 6 ⌄" [expanded] [ref=e55] [cursor=pointer]:
+          - text: ▤ Рука · 6
+          - generic [ref=e56]: ⌄
+        - generic [ref=e57]:
+          - button "Сыграть" [disabled] [ref=e58]
+          - button "Подробнее" [disabled] [ref=e59]
+          - generic [ref=e60]: Выберите карту
+      - generic [ref=e61]:
+        - button "Обычный единорог ✦ Обычный единорог Просто единорог. Считается за единорога." [ref=e62] [cursor=pointer]:
+          - generic [ref=e63]: Обычный единорог
+          - generic [ref=e64]: ✦
+          - strong [ref=e65]: Обычный единорог
+          - generic [ref=e66]: Просто единорог. Считается за единорога.
+        - button "Малыш-единорог ♡ Малыш-единорог Ещё один единорог для стада." [ref=e67] [cursor=pointer]:
+          - generic [ref=e68]: Малыш-единорог
+          - generic [ref=e69]: ♡
+          - strong [ref=e70]: Малыш-единорог
+          - generic [ref=e71]: Ещё один единорог для стада.
+        - button "Волшебный единорог ϟ Единорог-гроза Уничтожает карту в чужом стойле." [ref=e72] [cursor=pointer]:
+          - generic [ref=e73]: Волшебный единорог
+          - generic [ref=e74]: ϟ
+          - strong [ref=e75]: Единорог-гроза
+          - generic [ref=e76]: Уничтожает карту в чужом стойле.
+        - button "Бонус ⬡ Щит стойла Защищает стойло от уничтожения и жертв." [ref=e77] [cursor=pointer]:
+          - generic [ref=e78]: Бонус
+          - generic [ref=e79]: ⬡
+          - strong [ref=e80]: Щит стойла
+          - generic [ref=e81]: Защищает стойло от уничтожения и жертв.
+        - button "Заклинание ↶ Возврат Достаёт выбранную карту из сброса в руку." [ref=e82] [cursor=pointer]:
+          - generic [ref=e83]: Заклинание
+          - generic [ref=e84]: ↶
+          - strong [ref=e85]: Возврат
+          - generic [ref=e86]: Достаёт выбранную карту из сброса в руку.
+        - button "Заклинание ✧ Волшебный добор Возьмите карту из колоды." [ref=e87] [cursor=pointer]:
+          - generic [ref=e88]: Заклинание
+          - generic [ref=e89]: ✧
+          - strong [ref=e90]: Волшебный добор
+          - generic [ref=e91]: Возьмите карту из колоды.
+  - generic "Уведомления":
+    - generic [ref=e92]:
+      - status [ref=e93]:
+        - generic [ref=e94]: i Информация
+        - paragraph [ref=e95]: Ваш ход
+      - button "Закрыть уведомление" [ref=e96] [cursor=pointer]: ×

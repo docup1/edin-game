@@ -1,0 +1,1043 @@
+{
+  "version": "1.0.0",
+  "source": {
+    "fileName": "edin game",
+    "selection": [
+      "14:7032"
+    ],
+    "extractedAt": "2026-11-27T09:07:56.627Z"
+  },
+  "tokens": {
+    "colors": {
+      "color-background": "#FFFFFF",
+      "color-border": "#D4D4D4",
+      "color-border-strong": "#171717",
+      "color-text-primary": "#171717",
+      "color-surface": "#F5F5F5",
+      "color-surface-hover": "#EBEBEB"
+    },
+    "typography": {
+      "edin-body-small-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "edin-body-semi-bold": {
+        "fontWeight": 600,
+        "fontSize": 16,
+        "lineHeight": 24,
+        "letterSpacing": 0
+      },
+      "edin-caption-regular": {
+        "fontWeight": 400,
+        "fontSize": 12,
+        "lineHeight": 16,
+        "letterSpacing": 0
+      },
+      "edin-body-small-regular": {
+        "fontWeight": 400,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "edin-body-small-medium": {
+        "fontWeight": 500,
+        "fontSize": 14,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      }
+    },
+    "spacing": {
+      "spacing-xl": 24,
+      "spacing-2xl": 32,
+      "spacing-16": 16,
+      "spacing-8": 8,
+      "spacing-12": 12
+    },
+    "radius": {
+      "radius-4": 4,
+      "radius-999": 999
+    },
+    "shadows": {}
+  },
+  "components": [
+    {
+      "name": "Button",
+      "variants": [
+        "State=Error"
+      ],
+      "instances": 4
+    },
+    {
+      "name": "GameTabletCardViewer",
+      "variants": [],
+      "instances": 1
+    },
+    {
+      "name": "Avatar",
+      "variants": [],
+      "instances": 1
+    },
+    {
+      "name": "CardActions",
+      "variants": [
+        "State=ViewOnly"
+      ],
+      "instances": 1
+    }
+  ],
+  "root": {
+    "id": "14:7032",
+    "kind": "screen",
+    "name": "GameTabletCardViewer",
+    "width": 1024,
+    "height": 768,
+    "component": "GameTabletCardViewer",
+    "position": "relational",
+    "layout": {
+      "direction": "vertical"
+    },
+    "style": {
+      "background": "color-background"
+    },
+    "children": [
+      {
+        "id": "14:7033",
+        "kind": "container",
+        "name": "ШапкаПросмотра",
+        "width": 1024,
+        "height": 72,
+        "position": "relational",
+        "layout": {
+          "direction": "horizontal",
+          "gap": "spacing-xl",
+          "padding": {
+            "top": 0,
+            "right": 32,
+            "bottom": 0,
+            "left": 32
+          },
+          "alignItems": "center"
+        },
+        "style": {
+          "borderColor": "color-border",
+          "borderWidth": {
+            "bottom": 1
+          }
+        },
+        "children": [
+          {
+            "id": "14:7034",
+            "kind": "component",
+            "name": "Button",
+            "width": 40,
+            "height": 40,
+            "component": "Button",
+            "variant": {
+              "State": "Error"
+            },
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "padding": {
+                "top": 0,
+                "right": 16,
+                "bottom": 0,
+                "left": 16
+              },
+              "justifyContent": "center",
+              "alignItems": "center"
+            },
+            "style": {
+              "background": "color-background",
+              "borderColor": "color-border-strong",
+              "borderWidth": 1,
+              "borderRadius": "radius-4"
+            },
+            "children": [
+              {
+                "id": "I14:7034;14:1169",
+                "kind": "text",
+                "name": "Надпись",
+                "width": 14,
+                "height": 20,
+                "position": "relational",
+                "text": {
+                  "content": "←",
+                  "typography": "edin-body-small-semi-bold",
+                  "color": "color-text-primary",
+                  "textAlign": "center"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "insideComponent": true,
+                  "hierarchyDepth": 3
+                },
+                "interaction": {
+                  "insideInteractiveComponent": true
+                }
+              }
+            ],
+            "semanticRole": "interactive",
+            "signals": {
+              "interactive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "insideComponent": true,
+              "interactive": true,
+              "hierarchyDepth": 2
+            },
+            "interaction": {
+              "interactive": true,
+              "insideInteractiveComponent": true
+            }
+          },
+          {
+            "id": "14:7037",
+            "kind": "component",
+            "name": "Avatar",
+            "width": 40,
+            "height": 40,
+            "component": "Avatar",
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "justifyContent": "center",
+              "alignItems": "center"
+            },
+            "style": {
+              "background": "color-surface",
+              "borderColor": "color-border",
+              "borderWidth": 1,
+              "borderRadius": "radius-999"
+            },
+            "children": [
+              {
+                "id": "I14:7037;14:1691",
+                "kind": "text",
+                "name": "Инициалы",
+                "width": 10,
+                "height": 20,
+                "position": "relational",
+                "text": {
+                  "content": "В",
+                  "typography": "edin-body-small-semi-bold",
+                  "color": "color-text-primary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "insideComponent": true,
+                  "hierarchyDepth": 3
+                },
+                "interaction": {
+                  "insideInteractiveComponent": true
+                }
+              }
+            ],
+            "semanticRole": "interactive",
+            "signals": {
+              "interactive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "insideComponent": true,
+              "interactive": true,
+              "hierarchyDepth": 2
+            },
+            "interaction": {
+              "interactive": true,
+              "insideInteractiveComponent": true
+            }
+          },
+          {
+            "id": "14:7039",
+            "kind": "text",
+            "name": "Владелец и стойло",
+            "width": 768,
+            "height": 24,
+            "position": "relational",
+            "text": {
+              "content": "Вы · Стойло 3",
+              "typography": "edin-body-semi-bold",
+              "color": "color-text-primary",
+              "textAlign": "left"
+            },
+            "semanticRole": "semantic",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "14:7040",
+            "kind": "component",
+            "name": "Button",
+            "width": 40,
+            "height": 40,
+            "component": "Button",
+            "variant": {
+              "State": "Error"
+            },
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "padding": {
+                "top": 0,
+                "right": 16,
+                "bottom": 0,
+                "left": 16
+              },
+              "justifyContent": "center",
+              "alignItems": "center"
+            },
+            "style": {
+              "background": "color-background",
+              "borderColor": "color-border-strong",
+              "borderWidth": 1,
+              "borderRadius": "radius-4"
+            },
+            "children": [
+              {
+                "id": "I14:7040;14:1169",
+                "kind": "text",
+                "name": "Надпись",
+                "width": 10,
+                "height": 20,
+                "position": "relational",
+                "text": {
+                  "content": "×",
+                  "typography": "edin-body-small-semi-bold",
+                  "color": "color-text-primary",
+                  "textAlign": "center"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "insideComponent": true,
+                  "hierarchyDepth": 3
+                },
+                "interaction": {
+                  "insideInteractiveComponent": true
+                }
+              }
+            ],
+            "semanticRole": "interactive",
+            "signals": {
+              "interactive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "insideComponent": true,
+              "interactive": true,
+              "hierarchyDepth": 2
+            },
+            "interaction": {
+              "interactive": true,
+              "insideInteractiveComponent": true
+            }
+          }
+        ],
+        "semanticRole": "structural",
+        "signals": {
+          "nonInteractive": true
+        },
+        "context": {
+          "zIndex": -1,
+          "hierarchyDepth": 1
+        }
+      },
+      {
+        "id": "14:7043",
+        "kind": "container",
+        "name": "СодержимоеПросмотра",
+        "width": 1024,
+        "height": 628,
+        "position": "relational",
+        "layout": {
+          "direction": "vertical",
+          "gap": "spacing-16",
+          "padding": {
+            "top": 24,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "alignItems": "center"
+        },
+        "responsive": {
+          "height": "hug"
+        },
+        "children": [
+          {
+            "id": "14:7044",
+            "kind": "text",
+            "name": "Режим просмотра",
+            "width": 125,
+            "height": 24,
+            "position": "relational",
+            "text": {
+              "content": "Карты в стойле",
+              "typography": "edin-body-semi-bold",
+              "color": "color-text-primary",
+              "textAlign": "left"
+            },
+            "semanticRole": "semantic",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "14:7045",
+            "kind": "container",
+            "name": "КарусельКарт",
+            "width": 1024,
+            "height": 420,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "gap": "spacing-2xl",
+              "justifyContent": "center",
+              "alignItems": "center"
+            },
+            "children": [
+              {
+                "id": "14:7046",
+                "kind": "container",
+                "name": "Карта",
+                "width": 230,
+                "height": 345,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "gap": "spacing-8",
+                  "padding": "spacing-12"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "14:7047",
+                    "kind": "text",
+                    "name": "Название карты",
+                    "width": 206,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Щит стойла",
+                      "typography": "edin-body-small-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "14:7048",
+                    "kind": "rectangle",
+                    "name": "СхематическоеИзображение",
+                    "width": 206,
+                    "height": 138,
+                    "position": "relational",
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1
+                    },
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "14:7049",
+                    "kind": "text",
+                    "name": "Описание карты",
+                    "width": 206,
+                    "height": 32,
+                    "position": "relational",
+                    "text": {
+                      "content": "Защищает стойло от уничтожения и жертв",
+                      "typography": "edin-caption-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "14:7050",
+                "kind": "container",
+                "name": "Карта",
+                "width": 280,
+                "height": 420,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "gap": "spacing-8",
+                  "padding": "spacing-12"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "14:7051",
+                    "kind": "text",
+                    "name": "Название карты",
+                    "width": 256,
+                    "height": 24,
+                    "position": "relational",
+                    "text": {
+                      "content": "Обычный единорог",
+                      "typography": "edin-body-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "14:7052",
+                    "kind": "rectangle",
+                    "name": "СхематическоеИзображение",
+                    "width": 256,
+                    "height": 180,
+                    "position": "relational",
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1
+                    },
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "14:7053",
+                    "kind": "text",
+                    "name": "Описание карты",
+                    "width": 256,
+                    "height": 40,
+                    "position": "relational",
+                    "text": {
+                      "content": "Просто единорог. Считается за единорога",
+                      "typography": "edin-body-small-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "14:7054",
+                "kind": "container",
+                "name": "Карта",
+                "width": 230,
+                "height": 345,
+                "position": "relational",
+                "layout": {
+                  "direction": "vertical",
+                  "gap": "spacing-8",
+                  "padding": "spacing-12"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "14:7055",
+                    "kind": "text",
+                    "name": "Название карты",
+                    "width": 206,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "Малыш-единорог",
+                      "typography": "edin-body-small-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "14:7056",
+                    "kind": "rectangle",
+                    "name": "СхематическоеИзображение",
+                    "width": 206,
+                    "height": 138,
+                    "position": "relational",
+                    "style": {
+                      "background": "color-surface-hover",
+                      "borderColor": "color-border",
+                      "borderWidth": 1
+                    },
+                    "semanticRole": "structural",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  },
+                  {
+                    "id": "14:7057",
+                    "kind": "text",
+                    "name": "Описание карты",
+                    "width": 206,
+                    "height": 16,
+                    "position": "relational",
+                    "text": {
+                      "content": "Ещё один единорог для стада",
+                      "typography": "edin-caption-regular",
+                      "color": "color-text-primary",
+                      "textAlign": "left"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "hierarchyDepth": 4
+                    }
+                  }
+                ],
+                "semanticRole": "structural",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "14:7058",
+            "kind": "container",
+            "name": "НавигацияКарусели",
+            "width": 157,
+            "height": 40,
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "gap": "spacing-xl",
+              "alignItems": "center"
+            },
+            "responsive": {
+              "width": "hug",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "id": "14:7059",
+                "kind": "component",
+                "name": "Button",
+                "width": 40,
+                "height": 40,
+                "component": "Button",
+                "variant": {
+                  "State": "Error"
+                },
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "padding": {
+                    "top": 0,
+                    "right": 16,
+                    "bottom": 0,
+                    "left": 16
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border-strong",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "I14:7059;14:1169",
+                    "kind": "text",
+                    "name": "Надпись",
+                    "width": 6,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "‹",
+                      "typography": "edin-body-small-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "center"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "insideComponent": true,
+                      "hierarchyDepth": 4
+                    },
+                    "interaction": {
+                      "insideInteractiveComponent": true
+                    }
+                  }
+                ],
+                "semanticRole": "interactive",
+                "signals": {
+                  "interactive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "insideComponent": true,
+                  "interactive": true,
+                  "hierarchyDepth": 3
+                },
+                "interaction": {
+                  "interactive": true,
+                  "insideInteractiveComponent": true
+                }
+              },
+              {
+                "id": "14:7062",
+                "kind": "text",
+                "name": "Положение",
+                "width": 29,
+                "height": 20,
+                "position": "relational",
+                "text": {
+                  "content": "1 / 3",
+                  "typography": "edin-body-small-regular",
+                  "color": "color-text-primary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "hierarchyDepth": 3
+                }
+              },
+              {
+                "id": "14:7063",
+                "kind": "component",
+                "name": "Button",
+                "width": 40,
+                "height": 40,
+                "component": "Button",
+                "variant": {
+                  "State": "Error"
+                },
+                "position": "relational",
+                "layout": {
+                  "direction": "horizontal",
+                  "padding": {
+                    "top": 0,
+                    "right": 16,
+                    "bottom": 0,
+                    "left": 16
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center"
+                },
+                "style": {
+                  "background": "color-background",
+                  "borderColor": "color-border-strong",
+                  "borderWidth": 1,
+                  "borderRadius": "radius-4"
+                },
+                "children": [
+                  {
+                    "id": "I14:7063;14:1169",
+                    "kind": "text",
+                    "name": "Надпись",
+                    "width": 6,
+                    "height": 20,
+                    "position": "relational",
+                    "text": {
+                      "content": "›",
+                      "typography": "edin-body-small-semi-bold",
+                      "color": "color-text-primary",
+                      "textAlign": "center"
+                    },
+                    "semanticRole": "semantic",
+                    "signals": {
+                      "nonInteractive": true
+                    },
+                    "context": {
+                      "zIndex": -1,
+                      "insideComponent": true,
+                      "hierarchyDepth": 4
+                    },
+                    "interaction": {
+                      "insideInteractiveComponent": true
+                    }
+                  }
+                ],
+                "semanticRole": "interactive",
+                "signals": {
+                  "interactive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "insideComponent": true,
+                  "interactive": true,
+                  "hierarchyDepth": 3
+                },
+                "interaction": {
+                  "interactive": true,
+                  "insideInteractiveComponent": true
+                }
+              }
+            ],
+            "semanticRole": "structural",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          },
+          {
+            "id": "14:7066",
+            "kind": "component",
+            "name": "CardActions",
+            "width": 128,
+            "height": 40,
+            "component": "CardActions",
+            "variant": {
+              "State": "ViewOnly"
+            },
+            "position": "relational",
+            "layout": {
+              "direction": "horizontal",
+              "gap": "spacing-8",
+              "padding": {
+                "top": 0,
+                "right": 12,
+                "bottom": 0,
+                "left": 12
+              },
+              "justifyContent": "center",
+              "alignItems": "center"
+            },
+            "responsive": {
+              "height": "hug"
+            },
+            "style": {
+              "background": "color-background",
+              "borderColor": "color-border-strong",
+              "borderWidth": 1,
+              "borderRadius": "radius-4"
+            },
+            "children": [
+              {
+                "id": "I14:7066;14:1530",
+                "kind": "icon",
+                "name": "Info",
+                "width": 18,
+                "height": 18,
+                "position": "relational",
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "insideComponent": true,
+                  "hierarchyDepth": 3
+                },
+                "interaction": {
+                  "insideInteractiveComponent": true
+                }
+              },
+              {
+                "id": "I14:7066;14:1532",
+                "kind": "text",
+                "name": "Надпись",
+                "width": 78,
+                "height": 20,
+                "position": "relational",
+                "text": {
+                  "content": "Подробнее",
+                  "typography": "edin-body-small-medium",
+                  "color": "color-text-primary",
+                  "textAlign": "left"
+                },
+                "semanticRole": "semantic",
+                "signals": {
+                  "nonInteractive": true
+                },
+                "context": {
+                  "zIndex": -1,
+                  "insideComponent": true,
+                  "hierarchyDepth": 3
+                },
+                "interaction": {
+                  "insideInteractiveComponent": true
+                }
+              }
+            ],
+            "semanticRole": "interactive",
+            "signals": {
+              "interactive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "insideComponent": true,
+              "interactive": true,
+              "hierarchyDepth": 2
+            },
+            "interaction": {
+              "interactive": true,
+              "insideInteractiveComponent": true
+            }
+          },
+          {
+            "id": "14:7078",
+            "kind": "text",
+            "name": "Примечание",
+            "width": 560,
+            "height": 16,
+            "position": "relational",
+            "text": {
+              "content": "Просмотр закрывает игровое поле и руку. После закрытия сохраняется прежний выбор.",
+              "typography": "edin-caption-regular",
+              "color": "color-text-primary",
+              "textAlign": "center"
+            },
+            "semanticRole": "semantic",
+            "signals": {
+              "nonInteractive": true
+            },
+            "context": {
+              "zIndex": -1,
+              "hierarchyDepth": 2
+            }
+          }
+        ],
+        "semanticRole": "structural",
+        "signals": {
+          "nonInteractive": true
+        },
+        "context": {
+          "zIndex": -1,
+          "hierarchyDepth": 1
+        }
+      }
+    ],
+    "semanticRole": "structural",
+    "signals": {
+      "nonInteractive": true
+    },
+    "context": {
+      "zIndex": -1
+    }
+  }
+}

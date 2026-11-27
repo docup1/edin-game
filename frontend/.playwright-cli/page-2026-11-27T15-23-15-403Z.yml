@@ -1,0 +1,76 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link "EDIN GAME" [ref=e4] [cursor=pointer]:
+      - /url: /
+    - generic [ref=e5]: В
+  - main [ref=e6]:
+    - link "← На главную" [ref=e7] [cursor=pointer]:
+      - /url: /
+    - generic [ref=e8]:
+      - heading "Поиск игры" [level=1] [ref=e9]
+      - link "Создать игру" [ref=e10] [cursor=pointer]:
+        - /url: /lobby/104
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e13]: Поиск
+        - textbox "Поиск" [ref=e14]:
+          - /placeholder: Название или номер партии
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - checkbox "Только со свободными местами" [ref=e17]
+          - text: Только со свободными местами
+        - generic [ref=e18]:
+          - checkbox "Мои игры" [ref=e19]
+          - text: Мои игры
+    - generic [ref=e20]:
+      - strong [ref=e21]: 5 партий
+      - generic [ref=e22]: Актуальный список
+    - generic [ref=e23]:
+      - article [ref=e24]:
+        - generic [ref=e25]:
+          - heading "Вечер единорогов" [level=2] [ref=e26]
+          - paragraph [ref=e27]: "Партия #104"
+        - generic [ref=e28]:
+          - strong [ref=e29]: 3/6 игроков
+          - paragraph [ref=e30]: Ожидание игроков
+        - generic [ref=e31]: Без пароля
+        - link "Присоединиться" [ref=e32] [cursor=pointer]:
+          - /url: /lobby/104
+      - article [ref=e33]:
+        - generic [ref=e34]:
+          - heading "Закрытая партия" [level=2] [ref=e35]
+          - paragraph [ref=e36]: "Партия #105"
+        - generic [ref=e37]:
+          - strong [ref=e38]: 5/6 игроков
+          - paragraph [ref=e39]: Ожидание игроков
+        - generic [ref=e40]: ▣ С паролем
+        - link "Присоединиться" [ref=e41] [cursor=pointer]:
+          - /url: /lobby/105
+      - article [ref=e42]:
+        - generic [ref=e43]:
+          - heading "Большое стадо" [level=2] [ref=e44]
+          - paragraph [ref=e45]: "Партия #106"
+        - generic [ref=e46]:
+          - strong [ref=e47]: 6/6 игроков
+          - paragraph [ref=e48]: Заполнена
+        - generic [ref=e49]: Без пароля
+        - button "Нет мест" [disabled] [ref=e50]
+      - article [ref=e51]:
+        - generic [ref=e52]:
+          - heading "Наша партия" [level=2] [ref=e53]
+          - paragraph [ref=e54]: "Партия #107"
+        - generic [ref=e55]:
+          - strong [ref=e56]: 2/4 игроков
+          - paragraph [ref=e57]: Вы участвуете
+        - generic [ref=e58]: Без пароля
+        - link "Вернуться" [ref=e59] [cursor=pointer]:
+          - /url: /lobby/107
+      - article [ref=e60]:
+        - generic [ref=e61]:
+          - heading "Единороги в деле" [level=2] [ref=e62]
+          - paragraph [ref=e63]: "Партия #108"
+        - generic [ref=e64]:
+          - strong [ref=e65]: 4/4 игроков
+          - paragraph [ref=e66]: Игра началась
+        - generic [ref=e67]: Без пароля
+        - button "Игра началась" [disabled] [ref=e68]

@@ -1,0 +1,151 @@
+- generic [ref=e1]:
+  - generic [ref=e4]:
+    - banner [ref=e5]:
+      - generic [ref=e6]:
+        - strong [ref=e7]: EDIN GAME
+        - generic [ref=e8]: Вечер единорогов · 6 игроков
+      - generic [ref=e9]:
+        - generic [ref=e10]: Ваш ход
+        - button "Завершить ход" [ref=e11] [cursor=pointer]
+        - button "Правила" [ref=e12] [cursor=pointer]
+        - link "Настройки" [ref=e13] [cursor=pointer]:
+          - /url: /settings
+        - link "Меню" [ref=e14] [cursor=pointer]:
+          - /url: /
+    - main [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - 'generic "Колода: 42 карт" [ref=e21]':
+              - generic [ref=e22]: ✦
+              - strong [ref=e23]: "42"
+              - generic [ref=e24]: Колода
+            - button "↶ 3 Сброс" [ref=e25] [cursor=pointer]:
+              - generic [ref=e26]: ↶
+              - strong [ref=e27]: "3"
+              - generic [ref=e28]: Сброс
+          - paragraph [ref=e29]:
+            - strong [ref=e30]: Ваш ход · 12
+            - text: Выберите карту в руке
+        - 'button "Открыть стойло: Вы" [ref=e31] [cursor=pointer]':
+          - generic [ref=e32]:
+            - generic [ref=e33]: В
+            - strong [ref=e34]: Вы
+            - generic "Текущий ход" [ref=e35]
+          - generic [ref=e36]: Рука 6 · Стойло 3
+          - generic [ref=e37]:
+            - generic "Обычный единорог" [ref=e38]: ✦
+            - generic "Малыш-единорог" [ref=e39]: ♡
+            - generic "Бонус" [ref=e40]: ⬡
+        - 'button "Открыть стойло: Илья" [ref=e41] [cursor=pointer]':
+          - generic [ref=e42]:
+            - generic [ref=e43]: И
+            - strong [ref=e44]: Илья
+          - generic [ref=e45]: Рука 3 · Стойло 2
+          - generic [ref=e46]:
+            - generic "Обычный единорог" [ref=e47]: ✦
+            - generic "Малыш-единорог" [ref=e48]: ♡
+        - 'button "Открыть стойло: Анна" [ref=e49] [cursor=pointer]':
+          - generic [ref=e50]:
+            - generic [ref=e51]: А
+            - strong [ref=e52]: Анна
+          - generic [ref=e53]: Рука 4 · Стойло 3
+          - generic [ref=e54]:
+            - generic "Малыш-единорог" [ref=e55]: ♡
+            - generic "Волшебный единорог" [ref=e56]: ϟ
+            - generic "Бонус" [ref=e57]: ⬡
+        - 'button "Открыть стойло: Дмитрий" [ref=e58] [cursor=pointer]':
+          - generic [ref=e59]:
+            - generic [ref=e60]: Д
+            - strong [ref=e61]: Дмитрий
+          - generic [ref=e62]: Рука 5 · Стойло 4
+          - generic [ref=e63]:
+            - generic "Волшебный единорог" [ref=e64]: ϟ
+            - generic "Бонус" [ref=e65]: ⬡
+            - generic "Обычный единорог" [ref=e66]: ✦
+            - generic "Малыш-единорог" [ref=e67]: ♡
+        - 'button "Открыть стойло: Мария" [ref=e68] [cursor=pointer]':
+          - generic [ref=e69]:
+            - generic [ref=e70]: М
+            - strong [ref=e71]: Мария
+          - generic [ref=e72]: Рука 3 · Стойло 5
+          - generic [ref=e73]:
+            - generic "Бонус" [ref=e74]: ⬡
+            - generic "Обычный единорог" [ref=e75]: ✦
+            - generic "Малыш-единорог" [ref=e76]: ♡
+            - generic "Волшебный единорог" [ref=e77]: ϟ
+            - generic "Бонус" [ref=e78]: ⬡
+        - 'button "Открыть стойло: Алексей" [ref=e79] [cursor=pointer]':
+          - generic [ref=e80]:
+            - generic [ref=e81]: А
+            - strong [ref=e82]: Алексей
+          - generic [ref=e83]: Рука 4 · Стойло 2
+          - generic [ref=e84]:
+            - generic "Обычный единорог" [ref=e85]: ✦
+            - generic "Малыш-единорог" [ref=e86]: ♡
+    - generic [ref=e87]:
+      - generic [ref=e88]:
+        - button "▤ Рука · 6 ⌄" [expanded] [ref=e89] [cursor=pointer]:
+          - text: ▤ Рука · 6
+          - generic [ref=e90]: ⌄
+        - generic [ref=e91]:
+          - button "Сыграть" [ref=e92] [cursor=pointer]
+          - button "Подробнее" [active] [ref=e93] [cursor=pointer]
+          - generic [ref=e94]: Карта выбрана
+      - generic [ref=e95]:
+        - button "Обычный единорог ✦ Обычный единорог Просто единорог. Считается за единорога." [ref=e96] [cursor=pointer]:
+          - generic [ref=e97]: Обычный единорог
+          - generic [ref=e98]: ✦
+          - strong [ref=e99]: Обычный единорог
+          - generic [ref=e100]: Просто единорог. Считается за единорога.
+        - button "Малыш-единорог ♡ Малыш-единорог Ещё один единорог для стада." [ref=e101] [cursor=pointer]:
+          - generic [ref=e102]: Малыш-единорог
+          - generic [ref=e103]: ♡
+          - strong [ref=e104]: Малыш-единорог
+          - generic [ref=e105]: Ещё один единорог для стада.
+        - button "Волшебный единорог ϟ Единорог-гроза Уничтожает карту в чужом стойле." [pressed] [ref=e106] [cursor=pointer]:
+          - generic [ref=e107]: Волшебный единорог
+          - generic [ref=e108]: ϟ
+          - strong [ref=e109]: Единорог-гроза
+          - generic [ref=e110]: Уничтожает карту в чужом стойле.
+        - button "Бонус ⬡ Щит стойла Защищает стойло от уничтожения и жертв." [ref=e111] [cursor=pointer]:
+          - generic [ref=e112]: Бонус
+          - generic [ref=e113]: ⬡
+          - strong [ref=e114]: Щит стойла
+          - generic [ref=e115]: Защищает стойло от уничтожения и жертв.
+        - button "Заклинание ↶ Возврат Достаёт выбранную карту из сброса в руку." [ref=e116] [cursor=pointer]:
+          - generic [ref=e117]: Заклинание
+          - generic [ref=e118]: ↶
+          - strong [ref=e119]: Возврат
+          - generic [ref=e120]: Достаёт выбранную карту из сброса в руку.
+        - button "Заклинание ✧ Волшебный добор Возьмите карту из колоды." [ref=e121] [cursor=pointer]:
+          - generic [ref=e122]: Заклинание
+          - generic [ref=e123]: ✧
+          - strong [ref=e124]: Волшебный добор
+          - generic [ref=e125]: Возьмите карту из колоды.
+    - dialog "Выберите карту в чужом стойле" [ref=e174]:
+      - banner [ref=e175]:
+        - generic [ref=e176]:
+          - text: Просмотр карт
+          - heading "Выберите карту в чужом стойле" [level=2] [ref=e177]
+        - button "Закрыть ✕" [ref=e178] [cursor=pointer]
+      - generic [ref=e179]:
+        - generic [ref=e180]:
+          - generic [ref=e181]: Обычный единорог
+          - generic [ref=e182]: ✦
+          - strong [ref=e183]: Обычный единорог
+          - generic [ref=e184]: Илья · Просто единорог. Считается за единорога.
+        - generic [ref=e185]:
+          - generic [ref=e186]: ♡
+          - strong [ref=e187]: Малыш-единорог
+          - generic [ref=e188]: Илья · Ещё один единорог для стада.
+      - generic [ref=e189]:
+        - button "Предыдущая карта" [disabled] [ref=e190]: ←
+        - strong [ref=e191]: 1 / 16
+        - button "Следующая карта" [ref=e192] [cursor=pointer]: →
+      - generic [ref=e193]:
+        - button "Подробнее" [ref=e194] [cursor=pointer]
+        - button "Выбрать карту" [ref=e195] [cursor=pointer]
+  - generic: ✦
+  - generic: ✧
+  - generic: ✦
