@@ -2024,7 +2024,8 @@ html[data-pref-dark] .game-menu-panel .game-leave {
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
-  touch-action: pan-x;
+  touch-action: pan-y;
+  user-select: none;
   cursor: grab;
   padding: 12px calc(50% - var(--carousel-height) / 3);
   scrollbar-width: thin;
