@@ -400,11 +400,6 @@
 .discard-pile {
   background: var(--background);
 }
-.turn-caption {
-  margin-top: 36px;
-  font-size: 13px;
-  white-space: nowrap;
-}
 .hand-drawer {
   background: white;
   border-top: 2px solid #000;
@@ -780,12 +775,6 @@
     top: 75px;
     font-size: 10px;
   }
-  .turn-caption {
-    margin-top: 28px;
-    font-size: 10px;
-    white-space: normal;
-    width: 130px;
-  }
   .hand-card {
     font-size: 12px;
     gap: 4px;
@@ -865,13 +854,6 @@
   top: calc(100% + min(1cqw, 5px));
   font-size: min(2.4cqw, 12px);
   white-space: nowrap;
-}
-.table-wrap .turn-caption {
-  width: 28cqw;
-  max-width: 180px;
-  margin-top: min(7cqw, 36px);
-  font-size: min(2.6cqw, 13px);
-  white-space: normal;
 }
 /* Room */
 .room-page {
@@ -1482,8 +1464,7 @@ html[data-pref-largebuttons] .seat {
 html[data-pref-largetext] {
   font-size: 115%;
 }
-html[data-pref-largetext]
-  :is(.seat-count, .turn-caption, .room-player-status, .room-sidebar > p, .room-header p) {
+html[data-pref-largetext] :is(.seat-count, .room-player-status, .room-sidebar > p, .room-header p) {
   font-size: max(1rem, 12px);
 }
 html[data-pref-largetext] :is(.game-page, .room-page) {

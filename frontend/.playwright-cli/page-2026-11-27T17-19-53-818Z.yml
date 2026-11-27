@@ -1,0 +1,76 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic:
+      - button "Меню игры" [ref=e6] [cursor=pointer]: ☰
+      - button "Завершить ход" [ref=e7] [cursor=pointer]
+    - main [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e12]:
+          - generic [ref=e13]:
+            - 'generic "Колода: 42 карт" [ref=e14]':
+              - generic [ref=e15]: ✦
+              - strong [ref=e16]: "42"
+              - generic [ref=e17]: Колода
+            - button "↶ 3 Сброс" [ref=e18] [cursor=pointer]:
+              - generic [ref=e19]: ↶
+              - strong [ref=e20]: "3"
+              - generic [ref=e21]: Сброс
+          - paragraph [ref=e22]:
+            - strong [ref=e23]: Ваш ход · 12
+            - text: Выберите карту в руке
+        - 'button "Открыть стойло: Вы" [ref=e24] [cursor=pointer]':
+          - generic [ref=e25]:
+            - generic [ref=e26]: В
+            - strong [ref=e27]: Вы
+            - generic "Текущий ход" [ref=e28]
+          - generic [ref=e29]: Рука 6 · Стойло 3
+          - generic [ref=e30]:
+            - generic "Обычный единорог" [ref=e31]: ✦
+            - generic "Малыш-единорог" [ref=e34]: ♡
+            - generic "Волшебный единорог" [ref=e37]: ϟ
+        - 'button "Открыть стойло: Алексей" [ref=e40] [cursor=pointer]':
+          - generic [ref=e41]:
+            - generic [ref=e42]: А
+            - strong [ref=e43]: Алексей
+          - generic [ref=e44]: Рука 4 · Стойло 3
+          - generic [ref=e45]:
+            - generic "Малыш-единорог" [ref=e46]: ♡
+            - generic "Волшебный единорог" [ref=e49]: ϟ
+            - generic "Бонус" [ref=e52]: ⬡
+        - 'button "Открыть стойло: Мария" [ref=e55] [cursor=pointer]':
+          - generic [ref=e56]:
+            - generic [ref=e57]: М
+            - strong [ref=e58]: Мария
+          - generic [ref=e59]: Рука 5 · Стойло 4
+          - generic [ref=e60]:
+            - generic "Волшебный единорог" [ref=e61]: ϟ
+            - generic "Бонус" [ref=e64]: ⬡
+            - generic "Обычный единорог" [ref=e67]: ✦
+            - generic "Малыш-единорог" [ref=e70]: ♡
+    - generic [ref=e73]:
+      - generic [ref=e74]:
+        - button "▤ Рука · 6 ⌄" [expanded] [ref=e75] [cursor=pointer]:
+          - text: ▤ Рука · 6
+          - generic [ref=e76]: ⌄
+        - generic [ref=e77]:
+          - button "Подробнее" [disabled] [ref=e78]
+          - button "Сыграть" [disabled] [ref=e79]
+      - generic [ref=e80]:
+        - button "Обычный единорог · Обычный единорог" [ref=e81] [cursor=pointer]:
+          - generic [ref=e83]: ✦
+        - button "Малыш-единорог · Малыш-единорог" [ref=e84] [cursor=pointer]:
+          - generic [ref=e86]: ♡
+        - button "Единорог-гроза · Волшебный единорог" [ref=e87] [cursor=pointer]:
+          - generic [ref=e89]: ϟ
+        - button "Щит стойла · Бонус" [ref=e90] [cursor=pointer]:
+          - generic [ref=e92]: ⬡
+        - button "Возврат · Заклинание" [ref=e93] [cursor=pointer]:
+          - generic [ref=e95]: ↶
+        - button "Волшебный добор · Заклинание" [ref=e96] [cursor=pointer]:
+          - generic [ref=e98]: ✧
+  - generic "Уведомления":
+    - generic [ref=e99]:
+      - status [ref=e100]:
+        - generic [ref=e101]: i Информация
+        - paragraph [ref=e102]: Ваш ход
+      - button "Закрыть уведомление" [ref=e103] [cursor=pointer]: ×

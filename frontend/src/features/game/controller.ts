@@ -6,25 +6,29 @@ import type { Card } from './model';
 type Viewer = { title: string; cards: Card[]; mode: 'view' | 'attack' | 'return' };
 export function useGameController(id: string) {
   const actionLock = useRef(false);
-  const notifiedTurn = useRef(false);
+  const announcedTurn = useRef<string | null>(null);
   const notify = useNotifications();
   const navigate = useNavigate();
   const snapshot = useApiSnapshot();
   const game = snapshot.games[id];
   const myTurn = game.currentPlayerId === game.selfPlayerId;
-  const currentPlayer = game.players.find((player) => player.id === game.currentPlayerId);
+  const currentPlayerName =
+    game.players.find((player) => player.id === game.currentPlayerId)?.name ?? '';
   const [selected, setSelected] = useState<string | null>(null);
   const [handOpen, setHandOpen] = useState(true);
   const [viewer, setViewer] = useState<Viewer | null>(null);
   const [index, setIndex] = useState(0);
-  const [message, setMessage] = useState('Выберите карту в руке');
   useEffect(() => {
-    if (myTurn && !notifiedTurn.current) {
-      notify('info', 'Ваш ход');
-      notifiedTurn.current = true;
-    }
-    if (!myTurn) notifiedTurn.current = false;
-  }, [myTurn, notify]);
+    const turnKey = `${game.turn}:${game.currentPlayerId}`;
+    if (announcedTurn.current === turnKey) return;
+    announcedTurn.current = turnKey;
+    notify(
+      'info',
+      myTurn
+        ? 'Ваш ход'
+        : `Сейчас ходит ${currentPlayerName} · ${game.turn}. Ожидаем действия игрока`,
+    );
+  }, [game.turn, game.currentPlayerId, currentPlayerName, myTurn, notify]);
   function open(title: string, cards: Card[], mode: Viewer['mode'] = 'view') {
     setViewer({ title, cards, mode });
     setIndex(0);
@@ -44,7 +48,6 @@ export function useGameController(id: string) {
     if (appApi.playCard(id, card.id, target?.id)) {
       setSelected(null);
       setViewer(null);
-      setMessage(`Сыграна карта «${card.name}»`);
       notify('success', `Карта «${card.name}» разыграна`);
     } else {
       notify('error', 'Не удалось разыграть карту');
@@ -80,8 +83,6 @@ export function useGameController(id: string) {
   function endTurn() {
     if (appApi.endTurn(id)) {
       setSelected(null);
-      setMessage('Ожидаем действия игрока');
-      notify('success', 'Ход завершён');
     } else {
       notify('error', 'Не удалось завершить ход');
     }
@@ -100,7 +101,6 @@ export function useGameController(id: string) {
     discard: game.discard,
     deck: game.deck,
     turn: game.turn,
-    currentPlayerName: currentPlayer?.name ?? '',
     selfPlayerId: game.selfPlayerId,
     currentPlayerId: game.currentPlayerId,
     myTurn,
@@ -112,7 +112,6 @@ export function useGameController(id: string) {
     setViewer,
     index,
     setIndex,
-    message,
     open,
     play,
     confirmTarget,

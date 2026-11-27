@@ -1,0 +1,235 @@
+[     117ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:15794
+[  154718ms] [ERROR] React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ GameContent 1. useRef                     useRef
+2. useRef                     useRef
+3. useContext                 useContext
+4. useContext                 useContext
+5. useContext                 useContext
+6. useContext                 useContext
+7. useRef                     useRef
+8. useLayoutEffect            useLayoutEffect
+9. useCallback                useCallback
+10. useSyncExternalStore      useSyncExternalStore
+11. useState                  useState
+12. useState                  useState
+13. useState                  useState
+14. useState                  useState
+15. useState                  useEffect
+ @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4364
+[  154724ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800148222:108:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800148222:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  154729ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800148222:108:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800148222:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  154733ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800148222:108:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800148222:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  154733ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800148222:108:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800148222:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  154738ms] [ERROR] %o
+
+%s
+
+%s
+ ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800148222:108:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800148222:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) The above error occurred in the <GameContent> component. React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5464
+[  154739ms] [ERROR] React Router caught the following error during render ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800148222:108:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800148222:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5562
+[  158439ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800151992:107:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800151992:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  158440ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800151992:107:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800151992:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  158441ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800151992:107:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800151992:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  158441ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800151992:107:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800151992:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  158444ms] [ERROR] %o
+
+%s
+
+%s
+ ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800151992:107:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800151992:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) The above error occurred in the <GameContent> component. React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5464
+[  158445ms] [ERROR] React Router caught the following error during render ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800151992:107:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800151992:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5562
+[  163960ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800157515:105:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800157515:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  163961ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800157515:105:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800157515:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  163964ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800157515:105:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800157515:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  163965ms] [ERROR] Error handled by React Router default ErrorBoundary: ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800157515:105:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800157515:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5530
+[  163966ms] [ERROR] %o
+
+%s
+
+%s
+ ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800157515:105:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800157515:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) The above error occurred in the <GameContent> component. React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5464
+[  163966ms] [ERROR] React Router caught the following error during render ReferenceError: currentPlayer is not defined
+    at useGameController (http://localhost:5173/src/features/game/controller.ts?t=1795800157515:105:22)
+    at GameContent (http://localhost:5173/src/features/game/index.tsx?t=1795800157515:12:48)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:14132:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:4397:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:5768:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:6384:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:941:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9141:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9037:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=517022e3:9021:6) @ http://localhost:5173/node_modules/.vite/deps/react-router.js?v=0337f5aa:5562

@@ -94,18 +94,6 @@ export function GameView(c: ReturnType<typeof useGameController>) {
                 <small>Сброс</small>
               </button>
             </div>
-            <motion.p
-              key={c.turn}
-              initial={quiet ? false : { opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="turn-caption"
-            >
-              <strong>
-                {c.myTurn ? 'Ваш ход' : `Сейчас ходит ${c.currentPlayerName}`} · {c.turn}
-              </strong>
-              <br />
-              {c.message}
-            </motion.p>
           </div>
           {c.players.map((p, i) => (
             <button
