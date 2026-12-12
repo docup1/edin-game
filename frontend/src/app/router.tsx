@@ -4,7 +4,7 @@ import { InformationFeature } from '../features/information';
 import { SettingsFeature } from '../features/settings';
 import { AppShell } from './AppShell';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { LobbyFeature } from '../features/lobby';
+import { GamesPage } from './pages/GamesPage';
 import { MenuFeature } from '../features/menu';
 import { RoomFeature } from '../features/room';
 import { GameFeature } from '../features/game';
@@ -16,7 +16,7 @@ export const appRouter = createBrowserRouter([
       {
         element: <AppShell />,
         children: [
-          { path: '/games', element: <LobbyFeature /> },
+          { path: '/games', element: <GamesPage /> },
           { path: '/settings', element: <SettingsFeature /> },
           { path: '/information', element: <InformationFeature /> },
           { path: '*', element: <NotFoundPage /> },

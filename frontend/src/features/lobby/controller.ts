@@ -1,23 +1,125 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { appApi, useApiSnapshot } from '../../core/api';
+import { apiClient } from '../../core/api/httpClient';
+import { appEnv } from '../../core/config/env';
+import type { LobbyGame } from '../../core/api/types';
+
+type GameListResponse = { items: LobbyGame[] };
+type CreateResponse = { data: { game_id: number } };
+
+const errorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : 'Не удалось выполнить запрос.';
+
 export function useLobbyController() {
   const [search, setSearch] = useState('');
   const [slots, setSlots] = useState(false);
   const [mine, setMine] = useState(false);
+  const [games, setGames] = useState<LobbyGame[] | null>(null);
+  const [mineIds, setMineIds] = useState<Set<string>>(new Set());
+  const [passwords, setPasswords] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
   const navigate = useNavigate();
-  const snapshot = useApiSnapshot();
-  const games = Object.values(snapshot.rooms)
-    .map((room) => room.game)
-    .filter(
-      (g) =>
-        `${g.name} ${g.id}`.toLowerCase().includes(search.toLowerCase().trim()) &&
-        (!slots || g.occupied < g.seats) &&
-        (!mine || g.mine),
-    );
-  function createGame() {
-    const room = appApi.createRoom();
-    navigate(`/lobby/${room.game.id}`);
+
+  useEffect(() => {
+    const stream = new EventSource(`${appEnv.apiBaseUrl}/api/streams/games`, {
+      withCredentials: true,
+    });
+    const update = (event: MessageEvent<string>) => {
+      try {
+        const rows = JSON.parse(event.data) as GameListResponse[];
+        if (Array.isArray(rows[0]?.items)) {
+          setGames(rows[0].items);
+          setError('');
+        }
+      } catch {
+        setError('Не удалось прочитать список партий.');
+      }
+    };
+    stream.addEventListener('snapshot', update as EventListener);
+    stream.onerror = () => setError('Соединение прервано. Переподключаемся…');
+    return () => {
+      stream.removeEventListener('snapshot', update as EventListener);
+      stream.close();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!games) return;
+    let active = true;
+    void apiClient
+      .get<GameListResponse>('/api/games?has_slot=0&mine=1')
+      .then((result) => {
+        if (active) setMineIds(new Set(result.items.map((game) => String(game.id))));
+      })
+      .catch((cause: unknown) => {
+        if (active) setNotice(errorMessage(cause));
+      });
+    return () => {
+      active = false;
+    };
+  }, [games]);
+
+  const visibleGames = useMemo(
+    () =>
+      (games ?? [])
+        .map((game) => ({ ...game, mine: mineIds.has(String(game.id)) }))
+        .filter(
+          (game) =>
+            `${game.name} ${game.id}`.toLowerCase().includes(search.toLowerCase().trim()) &&
+            (!slots || game.occupied < game.seats) &&
+            (!mine || game.mine),
+        ),
+    [games, mineIds, mine, search, slots],
+  );
+
+  async function createGame() {
+    setBusy(true);
+    setNotice('');
+    try {
+      const result = await apiClient.post<CreateResponse>('/api/games', {
+        max_players: 4,
+        password: null,
+      });
+      navigate(`/lobby/${result.data.game_id}`);
+    } catch (cause) {
+      setNotice(errorMessage(cause));
+    } finally {
+      setBusy(false);
+    }
   }
-  return { search, setSearch, slots, setSlots, mine, setMine, games, createGame };
+
+  async function joinGame(game: LobbyGame) {
+    setBusy(true);
+    setNotice('');
+    try {
+      await apiClient.post(`/api/games/${game.id}/join`, {
+        password: passwords[String(game.id)] || null,
+      });
+      navigate(game.started ? `/game/${game.id}` : `/lobby/${game.id}`);
+    } catch (cause) {
+      setNotice(errorMessage(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return {
+    search,
+    setSearch,
+    slots,
+    setSlots,
+    mine,
+    setMine,
+    games: visibleGames,
+    loading: games === null,
+    busy,
+    notice,
+    error,
+    passwords,
+    setPasswords,
+    createGame,
+    joinGame,
+  };
 }

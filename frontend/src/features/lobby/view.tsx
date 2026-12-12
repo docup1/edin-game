@@ -10,7 +10,14 @@ export function LobbyView({
   mine,
   setMine,
   games,
+  loading,
+  busy,
+  notice,
+  error,
+  passwords,
+  setPasswords,
   createGame,
+  joinGame,
 }: ReturnType<typeof useLobbyController>) {
   return (
     <main className="page">
@@ -19,7 +26,9 @@ export function LobbyView({
       </Link>
       <div className="page-heading">
         <h1>Поиск игры</h1>
-        <Button onClick={createGame}>Создать игру</Button>
+        <Button disabled={busy} onClick={() => void createGame()}>
+          Создать игру
+        </Button>
       </div>
       <div className="neo-panel filters">
         <TextField
@@ -39,48 +48,73 @@ export function LobbyView({
           </label>
         </div>
       </div>
+      {(notice || error) && <p role="alert">{notice || error}</p>}
       <div className="list-heading">
         <strong>{games.length} партий</strong>
         <span>Актуальный список</span>
       </div>
-      <div className="game-list">
-        {games.map((g) => (
-          <article className="neo-panel game-row" key={g.id}>
-            <div>
-              <h2>{g.name}</h2>
-              <p>Партия #{g.id}</p>
-            </div>
-            <div>
-              <strong>
-                {g.occupied}/{g.seats} игроков
-              </strong>
-              <p>
-                {g.mine
-                  ? 'Вы участвуете'
-                  : g.started
-                    ? 'Игра началась'
-                    : g.occupied === g.seats
-                      ? 'Заполнена'
-                      : 'Ожидание игроков'}
-              </p>
-            </div>
-            <span>{g.needs_password ? '▣ С паролем' : 'Без пароля'}</span>
-            {(g.started || g.occupied === g.seats) && !g.mine ? (
-              <Button disabled variant="neutral">
-                {g.started ? 'Игра началась' : 'Нет мест'}
-              </Button>
-            ) : (
-              <Link
-                className="neo-button primary"
-                to={g.started && g.mine ? `/game/${g.id}` : `/lobby/${g.id}`}
-              >
-                {g.mine ? 'Вернуться' : 'Присоединиться'}
-              </Link>
-            )}
-          </article>
-        ))}
-        {games.length === 0 && <div className="neo-panel">Подходящих партий пока нет.</div>}
-      </div>
+      {loading ? (
+        <p role="status">Загружаем партии…</p>
+      ) : (
+        <div className="game-list">
+          {games.map((g) => (
+            <article className="neo-panel game-row" key={g.id}>
+              <div>
+                <h2>{g.name}</h2>
+                <p>Партия #{g.id}</p>
+              </div>
+              <div>
+                <strong>
+                  {g.occupied}/{g.seats} игроков
+                </strong>
+                <p>
+                  {g.mine
+                    ? 'Вы участвуете'
+                    : g.started
+                      ? 'Игра началась'
+                      : g.occupied === g.seats
+                        ? 'Заполнена'
+                        : 'Ожидание игроков'}
+                </p>
+              </div>
+              <span>{g.needs_password ? '▣ С паролем' : 'Без пароля'}</span>
+              {g.needs_password && !g.mine && !g.started && g.occupied < g.seats && (
+                <label>
+                  Пароль{' '}
+                  <input
+                    type="password"
+                    value={passwords[String(g.id)] ?? ''}
+                    onChange={(event) =>
+                      setPasswords({ ...passwords, [String(g.id)]: event.target.value })
+                    }
+                  />
+                </label>
+              )}
+              {(g.started || g.occupied === g.seats) && !g.mine ? (
+                <Button disabled variant="neutral">
+                  {g.started ? 'Игра началась' : 'Нет мест'}
+                </Button>
+              ) : g.mine ? (
+                <Link
+                  className="neo-button primary"
+                  to={g.started ? `/game/${g.id}` : `/lobby/${g.id}`}
+                >
+                  Вернуться
+                </Link>
+              ) : (
+                <button
+                  className="neo-button primary"
+                  disabled={busy}
+                  onClick={() => void joinGame(g)}
+                >
+                  Присоединиться
+                </button>
+              )}
+            </article>
+          ))}
+          {games.length === 0 && <div className="neo-panel">Подходящих партий пока нет.</div>}
+        </div>
+      )}
     </main>
   );
 }
