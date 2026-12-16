@@ -1,97 +1,74 @@
-import { useEffect } from 'react';
-import type { Card } from '../api/types';
-export function useCardEffects(quiet: boolean) {
+import { useEffect, type RefObject } from 'react';
+import type { TableActivity } from '../../features/game/table-activity';
+
+export function useCardEffects(
+  root: RefObject<HTMLDivElement | null>,
+  activity: TableActivity[] | undefined,
+  selfPlayerId: string,
+  quiet: boolean,
+) {
   useEffect(() => {
-    if (quiet) return;
-    const timeouts = new Set<number>();
-    const animations = new Set<Animation>();
-    const handler = (event: Event) => {
-      const { card, target } = (event as CustomEvent<{ card: Card; target?: Card }>).detail;
-      const source = document.querySelector<HTMLElement>(`[data-hand-card="${card.id}"]`);
-      const destination = document.querySelector<HTMLElement>(
-        card.kind === 'stable' ? '.seat-0' : '.discard-pile',
-      );
-      const fly = (from: HTMLElement | null, to: HTMLElement | null, symbol: string) => {
-        if (!from || !to) return;
-        const a = from.getBoundingClientRect(),
-          b = to.getBoundingClientRect();
-        if (!a.width || !b.width) return;
-        const ghost = document.createElement('div');
-        ghost.className = 'motion-flight game-card';
-        const artwork = from.matches('[data-hand-card]') ? from.querySelector('.card-art') : null;
+    const table = root.current;
+    if (!table || !activity || quiet) return;
+    const animations: Animation[] = [];
+    const seat = (playerId: number) => table.querySelector(`[data-seat-player="${playerId}"]`);
+
+    activity.forEach((action, index) => {
+      const own = String(action.playerId) === selfPlayerId;
+      const destination =
+        action.kind === 'discard'
+          ? table.querySelector('.discard-pile')
+          : action.kind === 'draw' && own
+            ? table.querySelector('.hand-toggle')
+            : seat(action.playerId);
+      const source =
+        action.kind === 'draw'
+          ? table.querySelector('.deck-pile')
+          : (action.kind === 'play' || action.kind === 'discard') && own
+            ? table.querySelector('.hand-toggle')
+            : seat(action.fromPlayerId);
+      if (!source || !destination) return;
+
+      const from = source.getBoundingClientRect();
+      const to = destination.getBoundingClientRect();
+      const ghost = document.createElement('div');
+      ghost.className = 'motion-flight game-card table-card-flight';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.textContent = action.kind === 'draw' ? '✦' : action.card.name;
+      ghost.style.left = `${from.left + from.width / 2}px`;
+      ghost.style.top = `${from.top + from.height / 2}px`;
+      if (action.kind === 'draw') {
+        ghost.classList.add('table-card-back');
+      } else {
+        const face = table.querySelector(`[data-stable-card="${action.card.card_id}"]`);
+        const artwork = face?.querySelector('.card-art');
         if (artwork) {
-          ghost.dataset.cardType = card.type;
-          ghost.appendChild(artwork.cloneNode(true));
-        } else {
-          ghost.textContent = symbol;
+          ghost.dataset.cardType = (face as HTMLElement).dataset.cardType;
+          ghost.replaceChildren(artwork.cloneNode(true));
         }
-        Object.assign(ghost.style, {
-          left: `${a.left}px`,
-          top: `${a.top}px`,
-          width: `${a.width}px`,
-          height: `${a.height}px`,
-          minHeight: '0',
-          display: 'grid',
-          placeItems: 'center',
-          fontSize: '32px',
-          background: '#fff',
-        });
-        document.body.appendChild(ghost);
-        const animation = ghost.animate(
-          [
-            { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1 },
-            {
-              transform: `translate(${b.left - a.left}px,${b.top - a.top}px) rotate(14deg) scale(.38)`,
-              opacity: 0.2,
-            },
-          ],
-          { duration: 600, easing: 'cubic-bezier(.2,.75,.3,1)', fill: 'forwards' },
-        );
-        animations.add(animation);
-        animation.onfinish = () => {
-          ghost.remove();
-          animations.delete(animation);
-        };
-        animation.oncancel = () => {
-          ghost.remove();
-          animations.delete(animation);
-        };
-      };
-      fly(source, destination, card.icon);
-      if (card.kind === 'draw')
-        fly(document.querySelector('.deck-pile'), document.querySelector('.hand-toggle'), '✦');
-      if (card.kind === 'return' && target)
-        fly(
-          document.querySelector('.discard-pile'),
-          document.querySelector('.hand-toggle'),
-          target.icon,
-        );
-      if (destination) {
-        const r = destination.getBoundingClientRect();
-        ['✦', '✧', '★', '✦', '✧'].forEach((symbol, i) => {
-          const spark = document.createElement('span');
-          spark.className = 'motion-spark';
-          spark.textContent = symbol;
-          spark.style.left = `${r.left + r.width / 2}px`;
-          spark.style.top = `${r.top + r.height / 2}px`;
-          spark.style.color = ['#f2639d', '#7b78cd', '#f9a900', '#00a8d4', '#7acb54'][i];
-          spark.style.setProperty('--spark-x', `${(i - 2) * 22}px`);
-          spark.style.setProperty('--spark-y', `${-32 - Math.abs(i - 2) * 8}px`);
-          document.body.appendChild(spark);
-          const timer = window.setTimeout(() => {
-            spark.remove();
-            timeouts.delete(timer);
-          }, 600);
-          timeouts.add(timer);
-        });
       }
-    };
-    window.addEventListener('edin-card-play', handler);
-    return () => {
-      window.removeEventListener('edin-card-play', handler);
-      animations.forEach((a) => a.cancel());
-      timeouts.forEach(clearTimeout);
-      document.querySelectorAll('.motion-spark').forEach((e) => e.remove());
-    };
-  }, [quiet]);
+      document.body.appendChild(ghost);
+      const dx = to.left + to.width / 2 - from.left - from.width / 2;
+      const dy = to.top + to.height / 2 - from.top - from.height / 2;
+      const animation = ghost.animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(.7)', opacity: 0.9 },
+          {
+            transform: `translate(calc(-50% + ${dx / 2}px), calc(-50% + ${dy / 2 - 60}px)) scale(1)`,
+            opacity: 1,
+          },
+          {
+            transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.65)`,
+            opacity: 0,
+          },
+        ],
+        { duration: 480, delay: index * 100, easing: 'ease-out', fill: 'backwards' },
+      );
+      animation.onfinish = () => ghost.remove();
+      animation.oncancel = () => ghost.remove();
+      animations.push(animation);
+    });
+
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [root, activity, selfPlayerId, quiet]);
 }

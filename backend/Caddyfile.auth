@@ -1,0 +1,57 @@
+https://localhost:8443 {
+	tls internal
+	route /favicon.ico {
+		header Cache-Control "public, max-age=86400"
+		respond 204
+	}
+	import /etc/caddy/Caddyfile.zitadel
+	route /auth/oauth2/zitadel/logout {
+		redir "https://localhost:8443/oidc/v1/end_session?client_id={env.OIDC_CLIENT_ID}&post_logout_redirect_uri=https%3A%2F%2Flocalhost%3A8443%2Fauth%2Fsigned-out" 302
+	}
+	route /auth/signed-out {
+		header Cache-Control "no-store"
+		redir https://localhost:8443/?signed_out=1 303
+	}
+	route /auth/* {
+		authenticate with login
+	}
+	route /api/admin/* {
+		authorize with admins
+		@unsafe {
+			method POST PUT PATCH DELETE
+			not header Origin https://localhost:8443
+		}
+		respond @unsafe `{"error":"forbidden","message":"Запрос отклонён проверкой источника"}` 403
+		reverse_proxy 127.0.0.1:8080 {
+			header_up Host localhost
+			header_up X-Auth-Subject {http.auth.user.sub}
+		}
+	}
+	route /api/* {
+		authorize with api_users
+		@unsafe {
+			method POST PUT PATCH DELETE
+			not header Origin https://localhost:8443
+		}
+		respond @unsafe `{"error":"forbidden","message":"Запрос отклонён проверкой источника"}` 403
+		@api_docs path /api/openapi.yaml /api/docs /api/docs/
+		handle @api_docs {
+			reverse_proxy 127.0.0.1:8080 {
+				header_up Host localhost
+				header_up X-Auth-Subject {http.auth.user.sub}
+			}
+		}
+		handle {
+			reverse_proxy 127.0.0.1:8080 {
+				header_up Host localhost
+				header_up X-Auth-Subject {http.auth.user.sub}
+			}
+		}
+	}
+	route {
+		authorize with users
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

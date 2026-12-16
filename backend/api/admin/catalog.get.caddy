@@ -1,0 +1,17 @@
+	@catalog_cards {
+		method GET
+		path /api/catalog
+	}
+	handle @catalog_cards {
+		route {
+			sql_query catalog_cards {
+				database primary
+				query "SELECT fn_list_card_templates(NULL) AS data"
+				result row
+				model snapshot
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			respond "{http.vars.sql.catalog_cards.json}"
+		}
+	}

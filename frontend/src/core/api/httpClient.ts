@@ -36,6 +36,26 @@ function isApiErrorPayload(value: unknown): value is ApiErrorPayload {
   return typeof value === 'object' && value !== null;
 }
 
+let sessionCheck: Promise<void> | undefined;
+
+export function recoverExpiredSession() {
+  sessionCheck ??= fetch('/auth/whoami', {
+    headers: { Accept: 'application/json' },
+    redirect: 'manual',
+    cache: 'no-store',
+  })
+    .then((response) => {
+      if (response.status === 401 || response.type === 'opaqueredirect') window.location.reload();
+    })
+    .catch(() => {
+      // A network outage is handled by EventSource's reconnect.
+    })
+    .finally(() => {
+      sessionCheck = undefined;
+    });
+  return sessionCheck;
+}
+
 async function request<TResponse>(
   path: string,
   options: ApiRequestOptions = {},
@@ -48,12 +68,22 @@ async function request<TResponse>(
     headers.set('Content-Type', 'application/json');
   }
 
-  const response = await fetch(resolveUrl(path), {
+  const url = resolveUrl(path);
+  const sameOriginApi =
+    path.startsWith('/api/') &&
+    new URL(url, window.location.origin).origin === window.location.origin;
+  const response = await fetch(url, {
     ...requestOptions,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
     credentials: 'include',
+    redirect: sameOriginApi ? 'manual' : requestOptions.redirect,
   });
+
+  if (sameOriginApi && (response.type === 'opaqueredirect' || response.status === 401)) {
+    window.location.reload();
+    throw new ApiError('Сессия истекла. Переходим ко входу…', 401);
+  }
 
   const responseText = await response.text();
   let payload: unknown;

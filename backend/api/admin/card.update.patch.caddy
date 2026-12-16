@@ -1,0 +1,52 @@
+	@admin_update_template {
+		method PATCH
+		path_regexp admin_update_template ^/api/admin/cards/([0-9]+)$
+	}
+
+	handle @admin_update_template {
+		route {
+			sql_input id {
+				model game_id
+				bind id {http.regexp.admin_update_template.1}
+			}
+			sql_input card {
+				model admin_card_patch
+				bind name body.name
+				bind description body.description
+				bind img_link body.img_link
+			}
+			sql_query saved {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_admin_patch_card_template(:id, :name, :description, :img_link) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind id input.id.id
+				bind name input.card.name
+				bind description input.card.description
+				bind img_link input.card.img_link
+				result row
+				model operation_result
+				expose error
+				invalidate lobby all
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			@duplicate expression `{http.vars.sql.saved.field.error} == "duplicate_img_link"`
+			handle @duplicate {
+				respond `{"error":"duplicate_img_link","message":"Ссылка на изображение уже используется"}` 409
+			}
+			@unsupported expression `{http.vars.sql.saved.field.error} == "unsupported_mechanics"`
+			handle @unsupported {
+				respond `{"error":"unsupported_mechanics","message":"Механика не поддерживается игровым движком"}` 422
+			}
+			@missing expression `{http.vars.sql.saved.field.error} == "not_found"`
+			handle @missing {
+				respond `{"error":"not_found","message":"Карта не найдена"}` 404
+			}
+			@invalid expression `{http.vars.sql.saved.field.error} != ""`
+			handle @invalid {
+				respond `{"error":"{http.vars.sql.saved.field.error}","message":"Недопустимые данные карты"}` 422
+			}
+			handle {
+				respond "{http.vars.sql.saved.json}"
+			}
+		}
+	}

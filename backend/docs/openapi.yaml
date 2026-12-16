@@ -1,0 +1,1071 @@
+openapi: 3.0.3
+info:
+  title: Edin Game API
+  version: "1.0.0"
+  description: |
+    HTTP API игрового сервера Edin Game. Сервер реализован как Caddy с Reactive SQL Gateway и PostgreSQL.
+    Канонический origin: `https://localhost:8443`.
+
+    Аутентификация выполняется через `caddy-security` и cookie-сессию (`AUTHP_SESSION_ID`, `AUTHP_ACCESS_TOKEN`).
+    Для изменяющих запросов (`POST`, `PUT`, `PATCH`, `DELETE`) требуется заголовок `Origin: https://localhost:8443`.
+servers:
+  - url: https://localhost:8443
+    description: Локальный канонический origin
+tags:
+  - name: profile
+    description: Профиль игрока и история партий
+  - name: lobby
+    description: Лобби и управление партиями
+  - name: game
+    description: Состояние партии и игровые действия
+  - name: catalog
+    description: Каталог карт и механик
+  - name: admin
+    description: Администрирование каталога и партий
+  - name: system
+    description: Служебные проверки
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: AUTHP_SESSION_ID
+      description: Сессионная cookie, устанавливаемая caddy-security после OIDC-входа.
+  parameters:
+    GameId:
+      name: id
+      in: path
+      required: true
+      description: Идентификатор партии
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    OriginHeader:
+      name: Origin
+      in: header
+      required: true
+      description: Проверка источника для изменяющих запросов
+      schema:
+        type: string
+        enum: ["https://localhost:8443"]
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error, message]
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+    GameListItem:
+      type: object
+      additionalProperties: false
+      required: [id, name, seats, started, occupied, needs_password]
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        seats:
+          type: integer
+        started:
+          type: boolean
+        occupied:
+          type: integer
+        needs_password:
+          type: boolean
+    GameListResponse:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/GameListItem'
+    CreateGameRequest:
+      type: object
+      additionalProperties: false
+      required: [max_players]
+      properties:
+        max_players:
+          type: integer
+          minimum: 2
+          maximum: 6
+        password:
+          type: string
+          nullable: true
+          maxLength: 72
+    CreateGameData:
+      type: object
+      additionalProperties: false
+      required: [game_id, player_id, is_host]
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        player_id:
+          type: integer
+          format: int64
+        is_host:
+          type: boolean
+    CreateGameResponse:
+      type: object
+      additionalProperties: false
+      required: [error, data]
+      properties:
+        error:
+          type: string
+        data:
+          $ref: '#/components/schemas/CreateGameData'
+    UpdateGameRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        max_players:
+          type: integer
+          minimum: 2
+          maximum: 6
+          nullable: true
+        password_set:
+          type: boolean
+        password:
+          type: string
+          nullable: true
+          maxLength: 72
+    GenericDataResponse:
+      type: object
+      additionalProperties: false
+      required: [error, data]
+      properties:
+        error:
+          type: string
+        data:
+          type: object
+          additionalProperties: true
+    PasswordRequest:
+      type: object
+      additionalProperties: false
+      required: [password]
+      properties:
+        password:
+          type: string
+          nullable: true
+          maxLength: 72
+    JoinGameRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        password:
+          type: string
+          nullable: true
+          maxLength: 72
+    JoinGameData:
+      type: object
+      additionalProperties: false
+      required: [player_id, is_host, hand]
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        is_host:
+          type: boolean
+        hand:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+    JoinGameResponse:
+      type: object
+      additionalProperties: false
+      required: [error, data]
+      properties:
+        error:
+          type: string
+        data:
+          $ref: '#/components/schemas/JoinGameData'
+    StartGameData:
+      type: object
+      additionalProperties: false
+      required: [game_id, first]
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        first:
+          type: integer
+          format: int64
+    StartGameResponse:
+      type: object
+      additionalProperties: false
+      required: [error, data]
+      properties:
+        error:
+          type: string
+        data:
+          $ref: '#/components/schemas/StartGameData'
+    GameEventRequest:
+      type: object
+      additionalProperties: false
+      required: [turn, request_id]
+      properties:
+        turn:
+          type: integer
+          format: int64
+          minimum: 1
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        card_id:
+          type: integer
+          format: int64
+          nullable: true
+        target_id:
+          type: integer
+          format: int64
+          nullable: true
+    CatalogResponse:
+      type: object
+      additionalProperties: false
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+    SnapshotResponse:
+      type: object
+      additionalProperties: false
+      required: [data]
+      properties:
+        data:
+          type: object
+          additionalProperties: true
+    AdminCardRequest:
+      type: object
+      additionalProperties: false
+      required: [name, description, img_link, mechanics]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description:
+          type: string
+          maxLength: 4000
+        img_link:
+          type: string
+          maxLength: 512
+        mechanics:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+    AdminCardPatchRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          nullable: true
+          maxLength: 128
+        description:
+          type: string
+          nullable: true
+          maxLength: 4000
+        img_link:
+          type: string
+          nullable: true
+          maxLength: 512
+    AdminMechanicsRequest:
+      type: object
+      additionalProperties: false
+      required: [mechanics]
+      properties:
+        mechanics:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+    AdminGameCardsRequest:
+      type: object
+      additionalProperties: false
+      required: [template_id, count]
+      properties:
+        template_id:
+          type: integer
+          format: int64
+          minimum: 1
+        count:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 1000
+paths:
+  /api/profile/games:
+    get:
+      tags: [profile]
+      summary: Активные и завершённые партии игрока
+      description: |
+        Возвращает комнаты ожидания и незавершённые партии, в которых участвует
+        текущий игрок, а также его результаты. Партии, в которых игрок
+        дисквалифицирован, попадают в completed сразу; остальные игроки могут
+        продолжать партию. Даты для старых записей могут быть null.
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Игры профиля
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [active, completed]
+                properties:
+                  active:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, status, started, occupied, seats]
+                      properties:
+                        id:
+                          type: integer
+                          format: int64
+                        name:
+                          type: string
+                        status:
+                          type: string
+                          enum: [waiting, playing]
+                        started:
+                          type: boolean
+                        occupied:
+                          type: integer
+                        seats:
+                          type: integer
+                        created_at:
+                          type: string
+                          format: date-time
+                          nullable: true
+                        started_at:
+                          type: string
+                          format: date-time
+                          nullable: true
+                  completed:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, result, status]
+                      properties:
+                        id:
+                          type: integer
+                          format: int64
+                        name:
+                          type: string
+                        result:
+                          type: string
+                          enum: [win, loss, disqualified]
+                        status:
+                          type: string
+                          enum: [playing, completed]
+                        started_at:
+                          type: string
+                          format: date-time
+                          nullable: true
+                        disqualified_at:
+                          type: string
+                          format: date-time
+                          nullable: true
+                        finished_at:
+                          type: string
+                          format: date-time
+                          nullable: true
+        '401':
+          description: Требуется вход
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /health/live:
+    get:
+      tags: [system]
+      summary: Проверка процесса
+      security: []
+      responses:
+        '204':
+          description: Процесс жив
+
+  /health/ready:
+    get:
+      tags: [system]
+      summary: Проверка готовности
+      description: Проверяет подключение к PostgreSQL.
+      security: []
+      responses:
+        '204':
+          description: Сервис готов
+        '503':
+          description: Сервис не готов
+
+  /api/games:
+    get:
+      tags: [lobby]
+      summary: Список партий
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: has_slot
+          in: query
+          required: false
+          schema:
+            type: string
+            default: "1"
+          description: "'0' — показывать и заполненные партии"
+        - name: mine
+          in: query
+          required: false
+          schema:
+            type: string
+            default: "0"
+          description: "'1' — только партии текущего игрока"
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 128
+          description: Поиск по номеру/имени партии
+      responses:
+        '200':
+          description: Список партий
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameListResponse'
+    post:
+      tags: [lobby]
+      summary: Создать партию
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/OriginHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateGameRequest'
+      responses:
+        '201':
+          description: Партия создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateGameResponse'
+        '409':
+          description: Конфликт состояния (например, каталог не готов)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Недопустимые данные
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/games/{id}:
+    parameters:
+      - $ref: '#/components/parameters/GameId'
+    get:
+      tags: [game]
+      summary: Получить снимок партии
+      description: Снимок включает `actions_used`, `actions_allowed` и `actions_remaining` для текущего хода. `available` пуст, когда новых розыгрышей не осталось.
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Снимок состояния партии
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericDataResponse'
+        '403':
+          description: Нет доступа к партии
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Партия не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      tags: [lobby]
+      summary: Изменить настройки партии (только хост, до старта)
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/OriginHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateGameRequest'
+      responses:
+        '200':
+          description: Настройки обновлены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericDataResponse'
+        '403':
+          description: Нет прав
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Партия не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Партия уже началась
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Недопустимые настройки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags: [lobby]
+      summary: Отменить партию (только хост, до старта)
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/OriginHeader'
+      responses:
+        '204':
+          description: Партия отменена
+        '403':
+          description: Нет прав
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Партия не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Партия уже началась
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/games/{id}/password:
+    post:
+      tags: [lobby]
+      summary: Установить или снять пароль партии
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+        - $ref: '#/components/parameters/OriginHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordRequest'
+      responses:
+        '204':
+          description: Пароль обновлён
+        '403':
+          description: Нет прав
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Партия не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Партия уже началась
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Недопустимый пароль
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/games/{id}/join:
+    post:
+      tags: [lobby]
+      summary: Присоединиться к партии
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+        - $ref: '#/components/parameters/OriginHeader'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JoinGameRequest'
+      responses:
+        '200':
+          description: Игрок присоединён или возвращён на место
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinGameResponse'
+        '403':
+          description: Неверный пароль
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Партия не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Не удалось присоединиться (партия началась, мест нет и т.п.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/games/{id}/start:
+    post:
+      tags: [lobby]
+      summary: Начать партию (только хост)
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+        - $ref: '#/components/parameters/OriginHeader'
+      responses:
+        '200':
+          description: Партия начата
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartGameResponse'
+        '403':
+          description: Нет прав
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Партия не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Не удалось начать игру
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/games/{id}/leave:
+    post:
+      tags: [lobby]
+      summary: Покинуть партию
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+        - $ref: '#/components/parameters/OriginHeader'
+      responses:
+        '204':
+          description: Игрок вышел
+        '403':
+          description: Нет прав
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Партия не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Выход недоступен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/games/{id}/event:
+    post:
+      tags: [game]
+      summary: Выполнить игровое действие
+      description: |
+        Действие передаётся через query-параметр `do`.
+        Тело содержит номер хода, request_id и опциональные идентификаторы карты/цели.
+        Один успешный розыгрыш расходует действие. Механика EXTRA_ACTION в стойле
+        увеличивает лимит. После исчерпания лимита сервер автоматически завершает ход.
+        На весь ход даётся 5 минут от его начала; поздний запрос возвращает `turn_expired`,
+        дисквалифицированный игрок получает `disqualified`.
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+        - $ref: '#/components/parameters/OriginHeader'
+        - name: do
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [play, discard, end]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GameEventRequest'
+      responses:
+        '204':
+          description: Действие принято
+        '403':
+          description: Нет прав
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Партия не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Действие сейчас недоступно (не ваш ход, устаревший turn, исчерпан лимит, тайм-аут или дисквалификация)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Действие отклонено правилами
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/games/{id}/stream:
+    get:
+      tags: [game]
+      summary: SSE-поток состояния партии
+      description: |
+        Поток Server-Sent Events. Каждое сообщение имеет event `snapshot` и data — JSON-массив со снимком.
+        История не поддерживается, `Last-Event-ID` не используется.
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+      responses:
+        '200':
+          description: Поток снимков партии
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        '403':
+          description: Нет доступа к партии
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Партия не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/streams/games:
+    get:
+      tags: [lobby]
+      summary: SSE-поток лобби
+      description: Поток Server-Sent Events со снимками списка партий.
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Поток снимков лобби
+          content:
+            text/event-stream:
+              schema:
+                type: string
+
+  /api/catalog:
+    get:
+      tags: [catalog]
+      summary: Каталог шаблонов карт
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Список шаблонов карт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+
+  /api/mechanics:
+    get:
+      tags: [catalog]
+      summary: Список механик
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Список механик
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogResponse'
+
+  /api/admin/cards:
+    get:
+      tags: [admin]
+      summary: Список шаблонов карт (админ)
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 128
+      responses:
+        '200':
+          description: Список шаблонов
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SnapshotResponse'
+        '403':
+          description: Нет прав администратора
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags: [admin]
+      summary: Создать шаблон карты
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/OriginHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCardRequest'
+      responses:
+        '201':
+          description: Шаблон создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericDataResponse'
+        '409':
+          description: Конфликт (duplicate_img_link)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Недопустимые данные
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/admin/cards/{id}:
+    parameters:
+      - $ref: '#/components/parameters/GameId'
+    get:
+      tags: [admin]
+      summary: Получить шаблон карты
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Шаблон карты
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericDataResponse'
+        '404':
+          description: Карта не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      tags: [admin]
+      summary: Обновить шаблон карты
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/OriginHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCardPatchRequest'
+      responses:
+        '200':
+          description: Шаблон обновлён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericDataResponse'
+        '404':
+          description: Карта не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Конфликт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Недопустимые данные
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/admin/cards/{id}/mechanics:
+    put:
+      tags: [admin]
+      summary: Заменить механики карты
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+        - $ref: '#/components/parameters/OriginHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminMechanicsRequest'
+      responses:
+        '200':
+          description: Механики обновлены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericDataResponse'
+        '404':
+          description: Карта не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Недопустимые механики
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/admin/mechanics:
+    get:
+      tags: [admin]
+      summary: Список механик (админ)
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Список механик
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SnapshotResponse'
+
+  /api/admin/games/{id}/cards:
+    post:
+      tags: [admin]
+      summary: Добавить карты в партию
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/GameId'
+        - $ref: '#/components/parameters/OriginHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminGameCardsRequest'
+      responses:
+        '200':
+          description: Карты добавлены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericDataResponse'
+        '404':
+          description: Партия или шаблон не найдены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Партия уже началась
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Не удалось добавить карты
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'

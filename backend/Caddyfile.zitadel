@@ -1,0 +1,11 @@
+@auth_ui path /id /id/* /ui/v2/login /ui/v2/login/*
+route @auth_ui {
+	reverse_proxy auth-ui:3000 {
+		header_up -X-Zitadel-Forward-Host
+	}
+}
+
+@zitadel path /.well-known/* /oauth/v2/* /oidc/v1/* /ui/console* /ui/login* /assets/v1/* /auth/v1/* /admin/v1/* /management/v1/* /system/v1/* /v2/* /zitadel.* /saml/v2/*
+route @zitadel {
+	reverse_proxy h2c://zitadel:8081
+}

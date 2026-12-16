@@ -1,0 +1,45 @@
+	@admin_create_template {
+		method POST
+		path /api/admin/cards
+	}
+
+	handle @admin_create_template {
+		route {
+			sql_input card {
+				model admin_card
+				bind name body.name
+				bind description body.description
+				bind img_link body.img_link
+				bind mechanics body.mechanics
+			}
+			sql_query saved {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_admin_upsert_card_template(NULL, :name, :description, :img_link, CAST(:mechanics AS jsonb)) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind name input.card.name
+				bind description input.card.description
+				bind img_link input.card.img_link
+				bind mechanics input.card.mechanics
+				result row
+				model operation_result
+				expose error
+				invalidate lobby all
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			@duplicate expression `{http.vars.sql.saved.field.error} == "duplicate_img_link"`
+			handle @duplicate {
+				respond `{"error":"duplicate_img_link","message":"Ссылка на изображение уже используется"}` 409
+			}
+			@unsupported expression `{http.vars.sql.saved.field.error} == "unsupported_mechanics"`
+			handle @unsupported {
+				respond `{"error":"unsupported_mechanics","message":"Механика не поддерживается игровым движком"}` 422
+			}
+			@invalid expression `{http.vars.sql.saved.field.error} != ""`
+			handle @invalid {
+				respond `{"error":"{http.vars.sql.saved.field.error}","message":"Недопустимые данные карты"}` 422
+			}
+			handle {
+				respond "{http.vars.sql.saved.json}" 201
+			}
+		}
+	}

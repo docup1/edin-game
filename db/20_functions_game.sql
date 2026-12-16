@@ -77,15 +77,13 @@ $$ LANGUAGE sql STABLE;
 -- Рука игрока как jsonb-массив карт (card_id, template_id, имя).
 CREATE OR REPLACE FUNCTION _hand(p_id_player bigint) RETURNS jsonb AS $$
     SELECT COALESCE(jsonb_agg(jsonb_build_object(
-        'card_id',     c.id_card,
-        'template_id', c.id_card_template,
-        'name',        ct.card_name) ORDER BY pc.id_card), '[]'::jsonb)
-    FROM player_cards pc
-    JOIN cards c ON c.id_card = pc.id_card
+        'card_id', c.id_card, 'template_id', c.id_card_template,
+        'name', ct.card_name, 'description', ct.card_description, 'img_link', ct.img_link
+    ) ORDER BY pc.id_card), '[]'::jsonb)
+    FROM player_cards pc JOIN cards c ON c.id_card = pc.id_card
     JOIN card_templates ct ON ct.id_card_template = c.id_card_template
-    WHERE pc.id_player = p_id_player AND pc.is_public = FALSE;
+    WHERE pc.id_player = p_id_player AND NOT pc.is_public;
 $$ LANGUAGE sql STABLE;
-
 
 -- [4] _game_summary
 -- Одна карточка партии для лобби и ответов на настройки.

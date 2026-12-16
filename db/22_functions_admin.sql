@@ -9,7 +9,6 @@
 --  админа и допустимость действий проверяет сервер.
 -- =============================================================================
 
-
 -- [1] fn_list_mechanics
 -- Справочник механик (id, код, тип, описание).
 CREATE OR REPLACE FUNCTION fn_list_mechanics() RETURNS jsonb AS $$
@@ -18,6 +17,9 @@ CREATE OR REPLACE FUNCTION fn_list_mechanics() RETURNS jsonb AS $$
         'code',        mechanic_name::text,
         'name',        mechanic_name::text,
         'type',        mechanic_type::text,
+        'supported',   mechanic_name IN ('COUNT_AS_UNICORN', 'DRAW_FROM_DECK',
+                                          'PROTECT_STABLE', 'STEAL_FROM_STABLE',
+                                          'EXTRA_ACTION'),
         'description', CASE mechanic_name
             WHEN 'MOVE_TO_DECK'            THEN 'Положить карту в колоду с указанием позиции'
             WHEN 'MOVE_TO_HAND'            THEN 'Передать карту в руку игрока'
@@ -33,12 +35,13 @@ CREATE OR REPLACE FUNCTION fn_list_mechanics() RETURNS jsonb AS $$
             WHEN 'SEARCH_IN_DISCARD'       THEN 'Найти карту в сбросе по условию'
             WHEN 'SHUFFLE_DECK'            THEN 'Перемешать колоду'
             WHEN 'SKIP_PLAYER_TURN'        THEN 'Следующий ход игрока пропускается'
-            WHEN 'PROTECT_STABLE'          THEN 'Запрет на DESTROY/SACRIFICE для стойла'
+            WHEN 'PROTECT_STABLE'          THEN 'Защищает стойло от кражи карт'
             WHEN 'RESTRICT_CARD_PLAY'      THEN 'Запрет игроку играть карты'
             WHEN 'TRIGGER_ON_TURN_START'   THEN 'Запуск сценария в начале хода'
             WHEN 'TRIGGER_ON_ENTER_STABLE' THEN 'Запуск сценария при входе в стойло'
             WHEN 'TRIGGER_ON_LEAVE_STABLE' THEN 'Запуск сценария при выходе из стойла'
             WHEN 'COUNT_AS_UNICORN'        THEN 'Учитывается как единорог для победы'
+            WHEN 'EXTRA_ACTION'            THEN 'Даёт владельцу стойла одно дополнительное действие за ход'
         END
     ) ORDER BY id_mechanic), '[]'::jsonb)
     FROM mechanics;

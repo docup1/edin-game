@@ -1,0 +1,59 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
+
+export function AuthPage({ title, description, children }: {
+  title: string; description?: string; children: ReactNode;
+}) {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    try {
+      const preferences = JSON.parse(localStorage.getItem('edin-game-preferences') ?? '{}');
+      const value = preferences.dark === true;
+      setDark(value);
+      document.documentElement.classList.toggle('dark', value);
+    } catch { /* Storage may be unavailable. */ }
+  }, []);
+  function toggleTheme() {
+    const value = !dark;
+    setDark(value);
+    document.documentElement.classList.toggle('dark', value);
+    try {
+      const preferences = JSON.parse(localStorage.getItem('edin-game-preferences') ?? '{}');
+      localStorage.setItem('edin-game-preferences', JSON.stringify({ ...preferences, dark: value }));
+    } catch { /* The theme still works for this page. */ }
+  }
+  return <div className="edin-auth">
+    <header className="edin-header">
+      <a className="edin-brand" href="/">EDIN GAME</a>
+      <button className="edin-theme" type="button" onClick={toggleTheme} aria-label="Сменить тему">
+        {dark ? '☀' : '☾'}
+      </button>
+    </header>
+    <main className="edin-main">
+      <section className="edin-card">
+        <div className="edin-mark" aria-hidden="true">✦</div>
+        <h1>{title}</h1>
+        {description && <p className="edin-description">{description}</p>}
+        {children}
+      </section>
+    </main>
+  </div>;
+}
+
+export function ContextFields({ csrf, requestId, organization }: {
+  csrf: string; requestId?: string; organization?: string;
+}) {
+  return <>
+    <input type="hidden" name="csrf" value={csrf} />
+    {requestId && <input type="hidden" name="requestId" value={requestId} />}
+    {organization && <input type="hidden" name="organization" value={organization} />}
+  </>;
+}
+
+export function AuthError({ children }: { children: ReactNode }) {
+  return <p className="edin-error" role="alert">{children}</p>;
+}
+
+export function AuthLink({ to, children }: { to: string; children: ReactNode }) {
+  return <Link className="edin-link" to={to}>{children}</Link>;
+}

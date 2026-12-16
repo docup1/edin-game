@@ -1,0 +1,49 @@
+	@stream {
+		method GET
+		path_regexp stream ^/api/games/([0-9]+)/stream$
+	}
+
+	handle @stream {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input game_id {
+				model game_id
+				bind id {http.regexp.stream.1}
+			}
+			sql_query access {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_get_game_state(api_identity_uuid(:issuer, :subject), :game) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind game input.game_id.id
+				result row
+				model operation_result
+				expose error
+			}
+			@stream_missing expression `{http.vars.sql.access.field.error} == "not_found"`
+			handle @stream_missing {
+				respond `{"error":"not_found","message":"Партия не найдена"}` 404
+			}
+			@denied expression `{http.vars.sql.access.field.error} != ""`
+			handle @denied {
+				respond `{"error":"forbidden","message":"Нет доступа к партии"}` 403
+			}
+			handle {
+				sql_sse {
+					database primary
+					resource game
+					key id {http.regexp.stream.1}
+					query "SELECT api_get_game_state(api_identity_uuid(:issuer, :subject), :game) AS data"
+					bind issuer {env.OIDC_ISSUER} text
+					bind subject header.X-Auth-Subject text
+					bind game {http.regexp.stream.1} int64
+					model snapshot
+					scope private
+				}
+			}
+		}
+	}

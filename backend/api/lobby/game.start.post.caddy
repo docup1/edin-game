@@ -1,0 +1,47 @@
+	@start {
+		method POST
+		path_regexp start ^/api/games/([0-9]+)/start$
+	}
+
+	handle @start {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input game_id {
+				model game_id
+				bind id {http.regexp.start.1}
+			}
+			sql_query started {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_start_game(api_identity_uuid(:issuer, :subject), :game) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind game input.game_id.id
+				result row
+				model operation_result
+				expose error
+				invalidate lobby all
+				invalidate game id input.game_id.id
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			@forbidden_start expression `{http.vars.sql.started.field.error} == "forbidden"`
+			handle @forbidden_start {
+				respond `{"error":"forbidden","message":"Нет прав"}` 403
+			}
+			@missing_start expression `{http.vars.sql.started.field.error} == "not_found"`
+			handle @missing_start {
+				respond `{"error":"not_found","message":"Партия не найдена"}` 404
+			}
+			@start_failed expression `{http.vars.sql.started.field.error} != ""`
+			handle @start_failed {
+				respond `{"error":"{http.vars.sql.started.field.error}","message":"Не удалось начать игру"}` 409
+			}
+			handle {
+				respond "{http.vars.sql.started.json}"
+			}
+		}
+	}

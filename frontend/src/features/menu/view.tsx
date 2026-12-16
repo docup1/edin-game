@@ -1,3 +1,4 @@
+import { AccountButton } from '../../app/Account';
 import { Link } from 'react-router';
 import { Button } from '../../core/ui/Button';
 import { menuTitle } from './model';
@@ -7,9 +8,7 @@ export function MenuView({ panel, setPanel }: ReturnType<typeof useMenuControlle
     <div className="menu-page">
       <header className="topbar">
         <strong>EDIN GAME</strong>
-        <Button variant="neutral" onClick={() => setPanel('info')}>
-          Войти
-        </Button>
+        <AccountButton />
       </header>
       <main className="menu-content">
         <div className="menu-mark">✦</div>

@@ -1,0 +1,62 @@
+	@event {
+		method POST
+		path_regexp event ^/api/games/([0-9]+)/event$
+	}
+
+	handle @event {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input event {
+				model game_event
+				bind id {http.regexp.event.1}
+				bind turn body.turn
+				bind request_id body.request_id
+				bind action query.do
+				bind card_id body.card_id
+				bind target_id body.target_id
+			}
+			sql_query event_result {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_game_event(api_identity_uuid(:issuer, :subject), :game, :action, :turn, :card, :target) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind game input.event.id
+				bind action input.event.action
+				bind turn input.event.turn
+				bind card input.event.card_id
+				bind target input.event.target_id
+				result row
+				model operation_result
+				expose error
+				invalidate game id input.event.id
+			}
+			header Cache-Control no-store
+			@event_missing expression `{http.vars.sql.event_result.field.error} == "not_found"`
+			handle @event_missing {
+				header Content-Type application/json
+				respond `{"error":"not_found","message":"Партия не найдена"}` 404
+			}
+			@event_forbidden expression `{http.vars.sql.event_result.field.error} == "forbidden"`
+			handle @event_forbidden {
+				header Content-Type application/json
+				respond `{"error":"forbidden","message":"Нет прав"}` 403
+			}
+			@event_conflict expression `{http.vars.sql.event_result.field.error} == "game_not_started" || {http.vars.sql.event_result.field.error} == "game_finished" || {http.vars.sql.event_result.field.error} == "stale_turn" || {http.vars.sql.event_result.field.error} == "not_your_turn" || {http.vars.sql.event_result.field.error} == "action_limit" || {http.vars.sql.event_result.field.error} == "turn_expired" || {http.vars.sql.event_result.field.error} == "disqualified"`
+			handle @event_conflict {
+				header Content-Type application/json
+				respond `{"error":"{http.vars.sql.event_result.field.error}","message":"Действие сейчас недоступно"}` 409
+			}
+			@event_failed expression `{http.vars.sql.event_result.field.error} != ""`
+			handle @event_failed {
+				header Content-Type application/json
+				respond `{"error":"{http.vars.sql.event_result.field.error}","message":"Действие отклонено правилами"}` 422
+			}
+			handle {
+				respond 204
+			}
+		}
+	}

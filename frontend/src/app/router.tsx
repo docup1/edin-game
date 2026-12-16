@@ -3,16 +3,17 @@ import { MotionRoot } from '../core/motion';
 import { InformationFeature } from '../features/information';
 import { SettingsFeature } from '../features/settings';
 import { AppShell } from './AppShell';
+import { AccountPage } from './Account';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { LiveGame } from '../features/live';
 import { GamesPage } from './pages/GamesPage';
 import { MenuFeature } from '../features/menu';
-import { RoomFeature } from '../features/room';
-import { GameFeature } from '../features/game';
 export const appRouter = createBrowserRouter([
   {
     element: <MotionRoot />,
     children: [
       { path: '/', element: <MenuFeature /> },
+      { path: '/profile', element: <AccountPage /> },
       {
         element: <AppShell />,
         children: [
@@ -22,8 +23,8 @@ export const appRouter = createBrowserRouter([
           { path: '*', element: <NotFoundPage /> },
         ],
       },
-      { path: '/lobby/:id', element: <RoomFeature /> },
-      { path: '/game/:id', element: <GameFeature /> },
+      { path: '/lobby/:id', element: <LiveGame /> },
+      { path: '/game/:id', element: <LiveGame /> },
     ],
   },
 ]);

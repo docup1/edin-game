@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Прогон SQL-тестов против контейнера с PostgreSQL.
 #   ./tests/run.sh          - поднять БД и прогнать тесты
-#   ./tests/run.sh reset    - сначала снести volume (пересоздать схему/функции)
+#   ./tests/run.sh reset    - пересоздать отдельный тестовый volume
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-DB_USER="${POSTGRES_USER:-edin}"
-DB_NAME="${POSTGRES_DB:-edin}"
+export COMPOSE_PROJECT_NAME=edin-game-sql-test
+export POSTGRES_PORT="${TEST_POSTGRES_PORT:-15433}"
 
 if [[ "${1:-}" == "reset" ]]; then
-    echo ">> reset volume"
+    echo ">> reset isolated test project"
     docker compose down -v
 fi
 
@@ -34,7 +34,7 @@ for _ in $(seq 1 90); do
     fi
     prev=$cnt
     if [[ "$stable" -ge 2 ]] && \
-       docker compose exec -T db psql -qtAX -U "$DB_USER" -d "$DB_NAME" -c 'SELECT 1' >/dev/null 2>&1; then
+       docker compose exec -T db sh -ec 'psql -qtAX -U "$GAME_DB_USER" -d "$GAME_DB_NAME" -c "SELECT 1"' >/dev/null 2>&1; then
         ready=1
         break
     fi
@@ -49,8 +49,7 @@ fail=0
 for f in tests/*.sql; do
     [[ -e "$f" ]] || continue
     echo ">> $f"
-    if ! docker compose exec -T db psql -v ON_ERROR_STOP=1 -q \
-            -U "$DB_USER" -d "$DB_NAME" < "$f"; then
+    if ! docker compose exec -T db sh -ec 'psql -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USER" -d "$GAME_DB_NAME"' < "$f"; then
         echo "!! FAILED: $f"
         fail=1
     fi

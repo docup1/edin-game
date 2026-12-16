@@ -1,0 +1,11 @@
+	@api_docs {
+		method GET
+		path /api/docs /api/docs/
+	}
+
+	handle @api_docs {
+		header Cache-Control no-store
+		root * /etc/caddy/docs
+		rewrite * /index.html
+		file_server
+	}

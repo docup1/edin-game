@@ -1,4 +1,5 @@
 import { Link, Outlet } from 'react-router';
+import { AccountButton } from './Account';
 export function AppShell() {
   return (
     <>
@@ -6,7 +7,7 @@ export function AppShell() {
         <Link className="brand" to="/">
           EDIN GAME
         </Link>
-        <span className="avatar">В</span>
+        <AccountButton />
       </header>
       <Outlet />
     </>

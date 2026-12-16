@@ -1,0 +1,25 @@
+	@profile_games {
+		method GET
+		path /api/profile/games
+	}
+
+	handle @profile_games {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_query profile_games {
+				database primary
+				query "SELECT data->'active' AS active, data->'completed' AS completed FROM (SELECT fn_get_profile_games(api_identity_uuid(:issuer, :subject)) AS data) profile"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				result row
+				model profile_games
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			respond "{http.vars.sql.profile_games.json}"
+		}
+	}

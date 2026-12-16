@@ -1,0 +1,44 @@
+	@admin_set_mechanics {
+		method PUT
+		path_regexp admin_set_mechanics ^/api/admin/cards/([0-9]+)/mechanics$
+	}
+
+	handle @admin_set_mechanics {
+		route {
+			sql_input id {
+				model game_id
+				bind id {http.regexp.admin_set_mechanics.1}
+			}
+			sql_input mechanics {
+				model admin_mechanics
+				bind mechanics body.mechanics
+			}
+			sql_query saved {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_admin_set_card_mechanics(:id, CAST(:mechanics AS jsonb)) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind id input.id.id
+				bind mechanics input.mechanics.mechanics
+				result row
+				model operation_result
+				expose error
+				invalidate lobby all
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			@missing expression `{http.vars.sql.saved.field.error} == "not_found"`
+			handle @missing {
+				respond `{"error":"not_found","message":"Карта не найдена"}` 404
+			}
+			@unsupported expression `{http.vars.sql.saved.field.error} == "unsupported_mechanics"`
+			handle @unsupported {
+				respond `{"error":"unsupported_mechanics","message":"Механика не поддерживается игровым движком"}` 422
+			}
+			@invalid expression `{http.vars.sql.saved.field.error} != ""`
+			handle @invalid {
+				respond `{"error":"{http.vars.sql.saved.field.error}","message":"Недопустимые механики"}` 422
+			}
+			handle {
+				respond "{http.vars.sql.saved.json}"
+			}
+		}
+	}

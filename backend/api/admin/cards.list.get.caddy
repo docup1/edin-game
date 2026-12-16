@@ -1,0 +1,23 @@
+	@admin_catalog {
+		method GET
+		path /api/admin/cards
+	}
+
+	handle @admin_catalog {
+		route {
+			sql_input search {
+				model catalog_search
+				bind q query.search
+			}
+			sql_query catalog {
+				database primary
+				query "SELECT fn_list_card_templates(:q) AS data"
+				bind q input.search.q
+				result row
+				model snapshot
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			respond "{http.vars.sql.catalog.json}"
+		}
+	}

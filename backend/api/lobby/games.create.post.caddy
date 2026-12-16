@@ -1,0 +1,44 @@
+	@create {
+		method POST
+		path /api/games
+	}
+
+	handle @create {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input create_game {
+				model create_game
+				bind max_players body.max_players
+				bind password body.password
+			}
+			sql_query created {
+				database primary
+				query "WITH result AS MATERIALIZED (SELECT api_create_game(api_identity_uuid(:issuer, :subject), CAST(:seats AS integer), :password) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM result"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind seats input.create_game.max_players
+				bind password input.create_game.password
+				result row
+				model operation_result
+				expose error
+				invalidate lobby all
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			@deck_incomplete expression `{http.vars.sql.created.field.error} == "deck_incomplete"`
+			handle @deck_incomplete {
+				respond `{"error":"deck_incomplete","message":"Каталог карт не готов"}` 409
+			}
+			@rejected expression `{http.vars.sql.created.field.error} != ""`
+			handle @rejected {
+				respond `{"error":"{http.vars.sql.created.field.error}","message":"Не удалось создать партию"}` 422
+			}
+			handle {
+				respond "{http.vars.sql.created.json}" 201
+			}
+		}
+	}

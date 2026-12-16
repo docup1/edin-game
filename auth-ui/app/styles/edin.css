@@ -1,0 +1,55 @@
+@font-face { font-family: Onest; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/onest-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: Onest; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/onest-cyrillic-ext-400-normal.woff2') format('woff2'); unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F; }
+@font-face { font-family: Onest; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/onest-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: Onest; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/onest-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face {
+  font-family: 'AA Logotyper';
+  src: url('./fonts/AA-Logotyper.woff2') format('woff2');
+  font-display: swap;
+}
+.edin-auth {
+  --bg: #fff; --surface: #fff; --text: #000; --line: #000; --accent: #2eb8e5;
+  --muted: #414141; --error: #ae1717;
+  min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--text);
+  font-family: Onest, system-ui, sans-serif;
+}
+.dark .edin-auth {
+  --bg: #151b2a; --surface: #263044; --text: #fff; --line: #fff; --accent: #83dcf4;
+  --muted: #d1d8e6; --error: #ff9a9a;
+}
+.edin-header {
+  min-height: 72px; display: flex; justify-content: space-between; align-items: center;
+  padding: 12px clamp(20px, 5vw, 72px); border-bottom: 2px solid var(--line);
+}
+.edin-brand, .edin-mark {
+  font-family: 'AA Logotyper', system-ui, sans-serif; font-weight: 400;
+}
+.edin-brand { color: var(--text); font-size: 24px; text-decoration: none; }
+.edin-main { display: grid; place-items: center; padding: 36px 20px 56px; min-height: calc(100dvh - 72px); }
+.edin-card {
+  width: min(100%, 440px); border: 2px solid var(--line); border-radius: 5px;
+  box-shadow: 4px 4px 0 var(--line); background: var(--surface);
+  padding: clamp(24px, 5vw, 38px);
+}
+.edin-mark { color: var(--accent); font-size: 35px; line-height: 1; margin-bottom: 14px; }
+.edin-card h1 { margin: 0 0 12px; font-size: clamp(26px, 5vw, 34px); line-height: 1.15; font-weight: 750; }
+.edin-description { color: var(--muted); line-height: 1.5; margin: 0 0 24px; }
+.edin-card form { display: grid; gap: 16px; }
+.edin-card label { display: grid; gap: 6px; font-weight: 650; }
+.edin-card input:not([type=hidden]) {
+  width: 100%; min-height: 46px; padding: 10px 12px; border: 2px solid var(--line);
+  border-radius: 5px; background: var(--surface); color: var(--text); font: inherit;
+}
+.edin-card button[type=submit], .edin-theme {
+  border: 2px solid var(--line); border-radius: 5px; box-shadow: 4px 4px 0 var(--line);
+  font: inherit; font-weight: 700; cursor: pointer; color: #000; background: var(--accent);
+}
+.edin-card button[type=submit] { min-height: 46px; padding: 10px 16px; }
+.edin-theme { width: 40px; height: 40px; font-size: 22px; background: var(--surface); color: var(--text); box-shadow: 2px 2px 0 var(--line); }
+.edin-card button:disabled { opacity: .65; cursor: wait; }
+.edin-card :focus-visible, .edin-header :focus-visible { outline: 3px solid #2eb8e5; outline-offset: 3px; }
+.edin-links { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 22px; }
+.edin-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.edin-error { color: var(--error); margin: 0; font-weight: 600; }
+.edin-help { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0; }
+@media (max-width: 480px) { .edin-main { align-items: start; padding-top: 24px; } }

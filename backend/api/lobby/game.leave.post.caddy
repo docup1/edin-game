@@ -1,0 +1,48 @@
+	@leave {
+		method POST
+		path_regexp leave ^/api/games/([0-9]+)/leave$
+	}
+
+	handle @leave {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input game_id {
+				model game_id
+				bind id {http.regexp.leave.1}
+			}
+			sql_query left {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_leave_game(api_identity_uuid(:issuer, :subject), :game) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind game input.game_id.id
+				result row
+				model operation_result
+				expose error
+				invalidate lobby all
+				invalidate game id input.game_id.id
+			}
+			@leave_missing expression `{http.vars.sql.left.field.error} == "not_found"`
+			handle @leave_missing {
+				header Content-Type application/json
+				respond `{"error":"not_found","message":"Партия не найдена"}` 404
+			}
+			@leave_forbidden expression `{http.vars.sql.left.field.error} == "forbidden"`
+			handle @leave_forbidden {
+				header Content-Type application/json
+				respond `{"error":"forbidden","message":"Нет прав"}` 403
+			}
+			@leave_failed expression `{http.vars.sql.left.field.error} != ""`
+			handle @leave_failed {
+				header Content-Type application/json
+				respond `{"error":"{http.vars.sql.left.field.error}","message":"Выход недоступен"}` 409
+			}
+			handle {
+				respond 204
+			}
+		}
+	}

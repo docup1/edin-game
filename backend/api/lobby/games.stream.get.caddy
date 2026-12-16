@@ -1,0 +1,17 @@
+	@lobby_stream {
+		method GET
+		path /api/streams/games
+	}
+
+	handle @lobby_stream {
+		sql_sse {
+			database primary
+			resource lobby
+			key id literal.1
+			query "SELECT fn_list_open_games(false, false, api_identity_uuid(:issuer, :subject), NULL) AS items"
+			bind issuer {env.OIDC_ISSUER} text
+			bind subject header.X-Auth-Subject text
+			model game_list
+			scope private
+		}
+	}

@@ -7,7 +7,29 @@ export interface LobbyGame {
   mine?: boolean;
   started?: boolean;
 }
-export type RoomPlayer = { id: string; name: string; host: boolean };
+export interface ProfileActiveGame {
+  id: number;
+  name: string;
+  status: 'waiting' | 'playing';
+  started: boolean;
+  occupied: number;
+  seats: number;
+  created_at: string | null;
+  started_at: string | null;
+}
+export interface ProfileCompletedGame {
+  id: number;
+  name: string;
+  result: 'win' | 'loss' | 'disqualified';
+  status: 'playing' | 'completed';
+  started_at: string | null;
+  disqualified_at: string | null;
+  finished_at: string | null;
+}
+export interface ProfileGamesResponse {
+  active: ProfileActiveGame[];
+  completed: ProfileCompletedGame[];
+}
 export type CardType =
   | 'baby_unicorn'
   | 'basic_unicorn'
@@ -25,23 +47,10 @@ export type Card = {
   icon: string;
   img_link?: string | null;
 };
-export type Player = { id: string; name: string; handCount: number; stable: Card[] };
-export interface GameState {
+export type Player = {
   id: string;
   name: string;
-  players: Player[];
-  hand: Card[];
-  discard: Card[];
-  deck: number;
-  turn: number;
-  currentPlayerId: string;
-  selfPlayerId: string;
-}
-export interface RoomState {
-  game: LobbyGame;
-  players: RoomPlayer[];
-}
-export interface MockSnapshot {
-  rooms: Record<string, RoomState>;
-  games: Record<string, GameState>;
-}
+  handCount: number;
+  stable: Card[];
+  disqualified?: boolean;
+};

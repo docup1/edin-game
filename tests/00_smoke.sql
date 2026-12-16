@@ -38,7 +38,8 @@ BEGIN
     END LOOP;
 
     -- справочник и каталог отвечают непустыми массивами
-    ASSERT jsonb_array_length(fn_list_mechanics()) = 20, 'должно быть 20 механик';
+    ASSERT jsonb_array_length(fn_list_mechanics()) = cardinality(enum_range(NULL::mechanic_name_enum)),
+        'справочник должен содержать все механики enum';
     ASSERT jsonb_array_length(fn_list_card_templates()) >= 12, 'каталог пуст';
     ASSERT (SELECT count(*) FROM jsonb_array_elements(fn_list_card_templates()) e
             WHERE e->>'img_link' LIKE 'demo://%') >= 12, 'демо-шаблоны не загрузились';

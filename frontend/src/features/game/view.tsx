@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { AccountButton } from '../../app/Account';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { useQuietMotion } from '../../core/motion';
@@ -9,12 +10,48 @@ import { CardDetails } from './components/CardDetails';
 import { CardCarousel } from './components/CardCarousel';
 import { cardTypeLabels } from './model';
 import type { Card } from './model';
-import type { useGameController } from './controller';
-export function GameView(c: ReturnType<typeof useGameController>) {
+import type { Player } from '../../core/api/types';
+import type { TableActivity } from './table-activity';
+import { getHandActionState } from './hand-action-policy.mjs';
+import { formatTurnCountdown, secondsUntil } from './turn-clock.mjs';
+type GameViewer = { title: string; cards: Card[]; mode: 'view' | 'attack' | 'return' };
+export interface GameViewController {
+  activity?: TableActivity[];
+  targetHint?: string;
+  players: Player[];
+  hand: Card[];
+  discard: Card[];
+  deck: number;
+  currentPlayerId: string;
+  selfPlayerId: string;
+  myTurn: boolean;
+  actionsRemaining: number;
+  gameFinished: boolean;
+  turnDeadlineAt: string | null;
+  selfDisqualified: boolean;
+  busy: boolean;
+  selected: string | null;
+  setSelected: (id: string | null) => void;
+  handOpen: boolean;
+  setHandOpen: (open: boolean) => void;
+  viewer: GameViewer | null;
+  setViewer: (viewer: GameViewer | null) => void;
+  index: number;
+  setIndex: (index: number) => void;
+  open: (title: string, cards: Card[], mode?: GameViewer['mode']) => void;
+  play: (id?: string) => void;
+  discardCard: (id: string) => void;
+  confirmTarget: () => void;
+  endTurn: () => void;
+  leaveGame: () => void;
+}
+export function GameView(c: GameViewController) {
   const quiet = useQuietMotion();
-  useCardEffects(quiet);
+  const table = useRef<HTMLDivElement>(null);
+  useCardEffects(table, c.activity, c.selfPlayerId, quiet);
   const [dragging, setDragging] = useState(false);
   const [detailsSource, setDetailsSource] = useState<'hand' | 'viewer' | null>(null);
+  const [turnSeconds, setTurnSeconds] = useState(() => secondsUntil(c.turnDeadlineAt));
   const [dragCard, setDragCard] = useState<{
     card: Card;
     left: number;
@@ -25,7 +62,19 @@ export function GameView(c: ReturnType<typeof useGameController>) {
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
   const dragged = useRef(false);
+  useEffect(() => {
+    const update = () => setTurnSeconds(secondsUntil(c.turnDeadlineAt));
+    update();
+    if (!c.turnDeadlineAt || c.gameFinished) return;
+    const timer = window.setInterval(update, 1000);
+    return () => window.clearInterval(timer);
+  }, [c.turnDeadlineAt, c.gameFinished]);
   const count = c.players.length;
+  const selfIndex = c.players.findIndex((player) => player.id === c.selfPlayerId);
+  const playersInView =
+    selfIndex < 0 ? c.players : [...c.players.slice(selfIndex), ...c.players.slice(0, selfIndex)];
+  const canPlay = c.myTurn && c.actionsRemaining > 0 && !c.busy && !c.selfDisqualified;
+  const handActions = getHandActionState(c.hand.length, Boolean(c.selected), c.myTurn, c.busy);
   const sides = count === 2 ? 4 : count;
   const points =
     count === 2
@@ -50,6 +99,20 @@ export function GameView(c: ReturnType<typeof useGameController>) {
           const edgeDistance = Math.max(43, 48 * Math.cos(Math.PI / count) + 1.5);
           return [50 + edgeDistance * Math.cos(a), 50 + edgeDistance * Math.sin(a)];
         });
+  const drawnIds = new Set(
+    c.activity?.flatMap((action) => (action.kind === 'draw' ? action.cardIds.map(String) : [])),
+  );
+  const activityText = c.activity?.map((action) => {
+    const own = String(action.playerId) === c.selfPlayerId;
+    const actor = own ? 'Вы' : `Игрок #${action.playerId}`;
+    if (action.kind === 'draw') {
+      const count = action.count === 1 ? 'карту' : `карт из колоды: ${action.count}`;
+      return `${actor} ${own ? 'взяли' : 'взял'} ${count}`;
+    }
+    if (action.kind === 'discard') return `В сбросе «${action.card.name}»`;
+    const verb = action.kind === 'steal' ? (own ? 'украли' : 'украл') : own ? 'сыграли' : 'сыграл';
+    return `${actor} ${verb} «${action.card.name}»`;
+  });
   const active = c.viewer?.cards[c.index];
   const detailsCard =
     detailsSource === 'hand'
@@ -58,15 +121,52 @@ export function GameView(c: ReturnType<typeof useGameController>) {
         ? active
         : undefined;
   return (
-    <div className="game-page">
+    <div
+      className="game-page"
+      ref={table}
+      inert={c.gameFinished}
+      aria-hidden={c.gameFinished || undefined}
+    >
       <div className="game-toolbar">
         <GameMenu onLeave={c.leaveGame} />
-        {c.myTurn && (
-          <button className="neo-button primary" onClick={c.endTurn}>
-            Завершить ход
-          </button>
-        )}
+        <div className="game-toolbar-actions">
+          {c.turnDeadlineAt && !c.gameFinished && (
+            <time
+              className={`game-turn-clock${turnSeconds !== null && turnSeconds <= 60 ? ' is-warning' : ''}`}
+              dateTime={c.turnDeadlineAt}
+              aria-label={`До автоматического исключения осталось ${formatTurnCountdown(turnSeconds)}`}
+            >
+              Ход: {formatTurnCountdown(turnSeconds)}
+            </time>
+          )}
+          {c.myTurn && c.actionsRemaining > 0 && (
+            <span className="game-action-count" role="status">
+              Действий осталось: {c.actionsRemaining}
+            </span>
+          )}
+          {handActions.overLimit && c.myTurn && (
+            <span id="game-hand-limit-notice" className="game-hand-limit" role="status">
+              Сбросьте карты до 7, чтобы завершить ход.
+            </span>
+          )}
+          {c.myTurn && (
+            <button
+              className="neo-button primary"
+              disabled={!handActions.canEndTurn}
+              aria-describedby={handActions.overLimit ? 'game-hand-limit-notice' : undefined}
+              onClick={c.endTurn}
+            >
+              Завершить ход
+            </button>
+          )}
+          <AccountButton />
+        </div>
       </div>
+      {c.selfDisqualified && (
+        <div className="game-disqualified-banner" role="status">
+          Вас исключили из партии за бездействие. Вы можете наблюдать до её завершения.
+        </div>
+      )}
       <main className={`game-layout ${dragging ? 'is-drop-target' : ''}`}>
         <motion.div
           layout={!quiet}
@@ -94,18 +194,30 @@ export function GameView(c: ReturnType<typeof useGameController>) {
                 <small>Сброс</small>
               </button>
             </div>
+            <p className="table-activity" role="status">
+              {c.targetHint ||
+                activityText?.join('. ') ||
+                (c.myTurn
+                  ? c.deck > 0
+                    ? 'Ваш ход. Выберите карту.'
+                    : 'Ваш ход. Колода пуста.'
+                  : '')}
+            </p>
           </div>
-          {c.players.map((p, i) => (
+          {playersInView.map((p, i) => (
             <button
               key={p.id}
-              className={`seat seat-${i}`}
+              className={`seat seat-${i}${p.disqualified ? ' is-disqualified' : ''}`}
+              data-seat-player={p.id}
+              data-disqualified={p.disqualified || undefined}
               style={{ left: `${positions[i][0]}%`, top: `${positions[i][1]}%` }}
               onClick={() => c.open(`${p.name} · Стойло`, p.stable)}
-              aria-label={`Открыть стойло: ${p.name}`}
+              aria-label={`${p.disqualified ? 'Дисквалифицирован. ' : ''}Открыть стойло: ${p.name}`}
             >
               <span className="seat-name">
                 <b className="seat-avatar">{p.name[0]}</b>
                 <strong>{p.name}</strong>
+                {p.disqualified && <small>Дисквалифицирован</small>}
                 {p.id === c.currentPlayerId && <i aria-label="Текущий ход" />}
               </span>
               <span className="seat-count">
@@ -116,6 +228,7 @@ export function GameView(c: ReturnType<typeof useGameController>) {
                 {p.stable.slice(0, 6).map((card) => (
                   <span
                     key={card.id}
+                    data-stable-card={card.id}
                     data-card-type={card.type}
                     aria-label={cardTypeLabels[card.type]}
                   >
@@ -139,14 +252,23 @@ export function GameView(c: ReturnType<typeof useGameController>) {
           <div className="hand-actions">
             <button
               className="neo-button"
-              disabled={!c.selected}
+              disabled={!c.selected || c.busy}
               onClick={() => setDetailsSource('hand')}
             >
               Подробнее
             </button>
+            {handActions.overLimit && c.myTurn && (
+              <button
+                className="neo-button"
+                disabled={!handActions.canDiscardSelected}
+                onClick={() => c.selected && c.discardCard(c.selected)}
+              >
+                Сбросить
+              </button>
+            )}
             <button
               className="neo-button primary"
-              disabled={!c.myTurn || !c.selected}
+              disabled={!canPlay || !c.selected}
               onClick={() => c.play()}
             >
               Сыграть
@@ -169,9 +291,10 @@ export function GameView(c: ReturnType<typeof useGameController>) {
                     key={card.id}
                     data-hand-card={card.id}
                     data-card-type={card.type}
+                    data-just-drawn={drawnIds.has(card.id) || undefined}
                     className={`game-card hand-card ${c.selected === card.id ? 'selected' : ''}`}
                     style={{ opacity: dragCard?.card.id === card.id ? 0 : 1 }}
-                    drag={c.myTurn}
+                    drag={canPlay}
                     dragSnapToOrigin
                     dragMomentum={false}
                     onDragStart={(_, info) => {
@@ -263,7 +386,7 @@ export function GameView(c: ReturnType<typeof useGameController>) {
           >
             <header className="viewer-header">
               <div>
-                <small>Просмотр карт</small>
+                <small>{c.viewer.mode === 'view' ? 'Просмотр карт' : 'Выбор цели'}</small>
                 <h2>{c.viewer.title}</h2>
               </div>
               <button className="neo-button" onClick={() => c.setViewer(null)}>
@@ -278,7 +401,11 @@ export function GameView(c: ReturnType<typeof useGameController>) {
                     Подробнее
                   </button>
                   {c.viewer.mode !== 'view' && (
-                    <button className="neo-button primary" onClick={c.confirmTarget}>
+                    <button
+                      className="neo-button primary"
+                      disabled={c.busy}
+                      onClick={c.confirmTarget}
+                    >
                       Выбрать карту
                     </button>
                   )}
@@ -294,7 +421,7 @@ export function GameView(c: ReturnType<typeof useGameController>) {
         card={detailsCard ?? null}
         onClose={() => setDetailsSource(null)}
         onPlay={
-          detailsSource === 'hand' && c.myTurn && detailsCard
+          detailsSource === 'hand' && canPlay && detailsCard
             ? () => {
                 const id = detailsCard.id;
                 setDetailsSource(null);

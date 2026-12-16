@@ -2,6 +2,8 @@
 -- ENUMS
 -- =========================================================
 
+CREATE EXTENSION pgcrypto;
+
 CREATE TYPE mechanic_name_enum AS ENUM (
     'MOVE_TO_DECK',
     'MOVE_TO_HAND',
@@ -22,7 +24,8 @@ CREATE TYPE mechanic_name_enum AS ENUM (
     'TRIGGER_ON_TURN_START',
     'TRIGGER_ON_ENTER_STABLE',
     'TRIGGER_ON_LEAVE_STABLE',
-    'COUNT_AS_UNICORN'
+    'COUNT_AS_UNICORN',
+    'EXTRA_ACTION'
     );
 
 CREATE TYPE mechanic_type_enum AS ENUM (
@@ -36,7 +39,11 @@ CREATE TYPE mechanic_type_enum AS ENUM (
 CREATE TABLE games (
     id_game           BIGSERIAL PRIMARY KEY,
     move_status       BOOLEAN NOT NULL,
-    number_of_players INT NOT NULL CHECK (number_of_players BETWEEN 0 AND 6)
+    number_of_players INT NOT NULL CHECK (number_of_players BETWEEN 0 AND 6),
+    created_at        TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+    started_at        TIMESTAMPTZ,
+    finished_at       TIMESTAMPTZ,
+    winner_id         BIGINT
 );
 
 -- =========================================================
@@ -48,6 +55,13 @@ CREATE TABLE players (
     move_order  INT NOT NULL,
     user_id     UUID NOT NULL,
     is_admin    BOOLEAN NOT NULL,
+    disqualified_at TIMESTAMPTZ,
+    disqualification_reason TEXT,
+    CONSTRAINT ck_player_disqualification CHECK (
+        (disqualified_at IS NULL AND disqualification_reason IS NULL)
+        OR (disqualified_at IS NOT NULL AND disqualification_reason IS NOT NULL
+            AND disqualification_reason = 'turn_timeout')
+    ),
 
     CONSTRAINT fk_players_game
     FOREIGN KEY (id_game)
@@ -203,4 +217,13 @@ CREATE TABLE player_cards (
     FOREIGN KEY (id_card)
     REFERENCES cards(id_card)
     ON DELETE CASCADE
+);
+
+-- Authoritative turn state and game history.
+CREATE TABLE game_turn_action_state (
+    id_game BIGINT PRIMARY KEY REFERENCES games(id_game) ON DELETE CASCADE,
+    id_player BIGINT NOT NULL REFERENCES players(id_player) ON DELETE CASCADE,
+    turn_number BIGINT NOT NULL CHECK (turn_number > 0),
+    actions_used INTEGER NOT NULL DEFAULT 0 CHECK (actions_used >= 0),
+    turn_started_at TIMESTAMPTZ
 );

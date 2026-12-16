@@ -5,8 +5,6 @@ import type { useLobbyController } from './controller';
 export function LobbyView({
   search,
   setSearch,
-  slots,
-  setSlots,
   mine,
   setMine,
   games,
@@ -38,10 +36,6 @@ export function LobbyView({
           onChange={(e) => setSearch(e.target.value)}
         />
         <div className="filter-row">
-          <label>
-            <input type="checkbox" checked={slots} onChange={(e) => setSlots(e.target.checked)} />{' '}
-            Только со свободными местами
-          </label>
           <label>
             <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> Мои
             игры
@@ -94,12 +88,12 @@ export function LobbyView({
                 <Button disabled variant="neutral">
                   {g.started ? 'Игра началась' : 'Нет мест'}
                 </Button>
-              ) : g.mine ? (
+              ) : g.mine && g.started ? (
                 <Link
                   className="neo-button primary"
-                  to={g.started ? `/game/${g.id}` : `/lobby/${g.id}`}
+                  to={`/game/${g.id}`}
                 >
-                  Вернуться
+                  Вернуться в игру
                 </Link>
               ) : (
                 <button

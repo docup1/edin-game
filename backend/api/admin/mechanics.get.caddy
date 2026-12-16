@@ -1,0 +1,17 @@
+	@catalog_mechanics {
+		method GET
+		path /api/mechanics
+	}
+	handle @catalog_mechanics {
+		route {
+			sql_query catalog_mechanics {
+				database primary
+				query "SELECT fn_list_mechanics() AS data"
+				result row
+				model snapshot
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			respond "{http.vars.sql.catalog_mechanics.json}"
+		}
+	}

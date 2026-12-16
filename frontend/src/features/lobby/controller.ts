@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { apiClient } from '../../core/api/httpClient';
+import { apiClient, recoverExpiredSession } from '../../core/api/httpClient';
 import { appEnv } from '../../core/config/env';
 import type { LobbyGame } from '../../core/api/types';
 
@@ -12,7 +12,6 @@ const errorMessage = (error: unknown) =>
 
 export function useLobbyController() {
   const [search, setSearch] = useState('');
-  const [slots, setSlots] = useState(false);
   const [mine, setMine] = useState(false);
   const [games, setGames] = useState<LobbyGame[] | null>(null);
   const [mineIds, setMineIds] = useState<Set<string>>(new Set());
@@ -38,7 +37,10 @@ export function useLobbyController() {
       }
     };
     stream.addEventListener('snapshot', update as EventListener);
-    stream.onerror = () => setError('Соединение прервано. Переподключаемся…');
+    stream.onerror = () => {
+      setError('Соединение прервано. Переподключаемся…');
+      void recoverExpiredSession();
+    };
     return () => {
       stream.removeEventListener('snapshot', update as EventListener);
       stream.close();
@@ -67,11 +69,12 @@ export function useLobbyController() {
         .map((game) => ({ ...game, mine: mineIds.has(String(game.id)) }))
         .filter(
           (game) =>
+            !game.started &&
+            (game.mine || game.occupied < game.seats) &&
             `${game.name} ${game.id}`.toLowerCase().includes(search.toLowerCase().trim()) &&
-            (!slots || game.occupied < game.seats) &&
             (!mine || game.mine),
         ),
-    [games, mineIds, mine, search, slots],
+    [games, mineIds, mine, search],
   );
 
   async function createGame() {
@@ -108,8 +111,6 @@ export function useLobbyController() {
   return {
     search,
     setSearch,
-    slots,
-    setSlots,
     mine,
     setMine,
     games: visibleGames,

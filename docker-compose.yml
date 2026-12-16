@@ -1,27 +1,292 @@
 services:
-  db:
-    image: postgres:16-alpine
-    container_name: edin-db
+  caddy-build:
+    image: caddy:2.11.9-builder-alpine
+    # Keep temporary compilation files out of the Docker disk image on local builds.
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-edin}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-edin}
-      POSTGRES_DB: ${POSTGRES_DB:-edin}
-    ports:
-      - "${POSTGRES_PORT:-5433}:5432"
+      GOMAXPROCS: "2"
+      GOFLAGS: "-p=2"
+    tmpfs:
+      - /tmp:size=1536m
+      - /root/.cache/go-build:size=1536m
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        sql_version=f62a6adb4105bf2e1e84112130c0bbaea8128dee
+        auth_version=v1.8.1
+        if [ -x /release/caddy ] && grep -q 'reactive_sql .*f62a6adb4105' /release/modules && grep -q "security $$auth_version" /release/modules; then exit 0; fi
+        xcaddy build v2.11.9 \
+          --with github.com/docup1/caddy-reactive-sql/caddy@$$sql_version \
+          --with github.com/greenpau/caddy-security@$$auth_version \
+          --output /release/caddy-next
+        /release/caddy-next list-modules --versions > /release/modules-next
+        grep -q 'reactive_sql .*f62a6adb4105' /release/modules-next
+        grep -q "security $$auth_version" /release/modules-next
+        mv -f /release/caddy-next /release/caddy
+        mv -f /release/modules-next /release/modules
     volumes:
-      - ./init.sql:/docker-entrypoint-initdb.d/00_init.sql:ro
-      - ./db/10_mechanic_seed.sql:/docker-entrypoint-initdb.d/10_mechanic_seed.sql:ro
-      - ./db/20_functions_game.sql:/docker-entrypoint-initdb.d/20_functions_game.sql:ro
-      - ./db/21_functions_lobby.sql:/docker-entrypoint-initdb.d/21_functions_lobby.sql:ro
-      - ./db/22_functions_admin.sql:/docker-entrypoint-initdb.d/22_functions_admin.sql:ro
-      - ./db/90_demo_seed.sql:/docker-entrypoint-initdb.d/90_demo_seed.sql:ro
-      - ./tests:/tests:ro
-      - edin_pgdata:/var/lib/postgresql/data
+      - caddy_binary:/release
+    profiles: [app]
+
+  db-update:
+    image: postgres:17-alpine
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        for file in /updates/11_starter_catalog.sql /updates/22_functions_admin.sql /updates/23_gateway_lobby.sql /updates/24_gateway_game.sql /updates/25_gateway_admin.sql /updates/26_game_turn_timeout.sql /updates/27_profile_games.sql; do
+          psql -h db -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -v ON_ERROR_STOP=1 -f "$$file"
+        done
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-edin}
+      POSTGRES_USER: ${POSTGRES_USER:-edin}
+      POSTGRES_DB: ${POSTGRES_DB:-edin}
+    volumes:
+      - ./db:/updates:ro
+    networks: [private]
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: [app]
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    labels:
+      io.edin-game.reactive-sql-revision: f62a6adb4105bf2e1e84112130c0bbaea8128dee
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export OIDC_CLIENT_ID="$$(cat /credentials/client-id)"
+        export OIDC_CLIENT_SECRET="$$(cat /credentials/client-secret)"
+        test -n "$$OIDC_CLIENT_ID" && test -n "$$OIDC_CLIENT_SECRET" && test -n "$$CADDY_AUTH_SECRET"
+        exec /release/caddy run --config /etc/caddy/Caddyfile
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-edin}:${POSTGRES_PASSWORD:-edin}@db:5432/${POSTGRES_DB:-edin}?sslmode=disable
+      OIDC_ISSUER: https://localhost:8443
+      # The OIDC token request goes through the same local TLS listener.
+      SSL_CERT_FILE: /data/caddy/pki/authorities/local/root.crt
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      CADDY_AUTH_SECRET: ${CADDY_AUTH_SECRET:-}
+    volumes:
+      - ./backend:/etc/caddy:ro
+      - frontend_dist:/srv:ro
+      - caddy_data:/data
+      - oidc_credentials:/credentials:ro
+      - caddy_binary:/release:ro
+    ports:
+      - "8443:8443"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-edin} -d ${POSTGRES_DB:-edin}"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/health/ready >/dev/null"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+    networks:
+      default: {}
+      private: {}
+    depends_on:
+      db-update:
+        condition: service_completed_successfully
+      caddy-build:
+        condition: service_completed_successfully
+      frontend-build:
+        condition: service_completed_successfully
+      zitadel-setup:
+        condition: service_completed_successfully
+      zitadel-jwks:
+        condition: service_completed_successfully
+      auth-ui:
+        condition: service_healthy
+    profiles: [app]
+
+  frontend-build:
+    image: node:22-alpine
+    working_dir: /app
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        npm ci
+        npm run build
+        mkdir -p /dist
+        rm -rf /dist/*
+        cp -R dist/. /dist/
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+      - frontend_dist:/dist
+    profiles: [app]
+
+  zitadel:
+    image: ghcr.io/zitadel/zitadel:v4.22.0@sha256:03f2e7d52ca60eee277cc8938b2fe65c4d72c19fe86fa9bfc43710e92939d322
+    user: "0"
+    command: start-from-init --masterkey "${ZITADEL_MASTERKEY:-}"
+    environment:
+      ZITADEL_PORT: 8081
+      ZITADEL_EXTERNALDOMAIN: localhost
+      ZITADEL_EXTERNALPORT: 8443
+      ZITADEL_EXTERNALSECURE: "true"
+      ZITADEL_TLS_ENABLED: "false"
+      ZITADEL_DATABASE_POSTGRES_DSN: postgresql://zitadel:${ZITADEL_DB_PASSWORD:-}@db:5432/zitadel?sslmode=disable
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORD: ${ZITADEL_ADMIN_PASSWORD:-}
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORDCHANGEREQUIRED: "false"
+      ZITADEL_FIRSTINSTANCE_LOGINCLIENTPATPATH: /zitadel/bootstrap/login-client.pat
+      ZITADEL_FIRSTINSTANCE_PATPATH: /zitadel/bootstrap/admin.pat
+      ZITADEL_FIRSTINSTANCE_ORG_MACHINE_MACHINE_USERNAME: edin-bootstrap
+      ZITADEL_FIRSTINSTANCE_ORG_MACHINE_MACHINE_NAME: Edin Bootstrap
+      ZITADEL_FIRSTINSTANCE_ORG_MACHINE_PAT_EXPIRATIONDATE: "2099-01-01T00:00:00Z"
+      ZITADEL_FIRSTINSTANCE_ORG_LOGINCLIENT_MACHINE_USERNAME: login-client
+      ZITADEL_FIRSTINSTANCE_ORG_LOGINCLIENT_MACHINE_NAME: Login Client
+      ZITADEL_FIRSTINSTANCE_ORG_LOGINCLIENT_PAT_EXPIRATIONDATE: "2099-01-01T00:00:00Z"
+      ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_REQUIRED: "true"
+      ZITADEL_DEFAULTINSTANCE_LOGINPOLICY_ALLOWREGISTER: "true"
+      ZITADEL_DEFAULTINSTANCE_SMTPCONFIGURATION_SMTP_HOST: mailpit:1025
+      ZITADEL_DEFAULTINSTANCE_SMTPCONFIGURATION_TLS: "false"
+      ZITADEL_DEFAULTINSTANCE_SMTPCONFIGURATION_FROM: edin@localhost
+      ZITADEL_DEFAULTINSTANCE_SMTPCONFIGURATION_FROMNAME: Edin Game
+      ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_BASEURI: https://localhost:8443/id/
+      ZITADEL_OIDC_DEFAULTLOGINURLV2: https://localhost:8443/id/login?authRequest=
+      ZITADEL_OIDC_DEFAULTLOGOUTURLV2: https://localhost:8443/id/logout?post_logout_redirect=
+      # Allow reserved test addresses only through the local Mailpit provider.
+      ZITADEL_NOTIFICATIONS_SMTPRULES: '[{"Match":{"Hosts":["mailpit"]},"SuppressReservedRecipientDomains":false}]'
+    volumes:
+      - zitadel_bootstrap:/zitadel/bootstrap
+    networks:
+      default: {}
+      private: {}
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "/app/zitadel", "ready"]
+      interval: 10s
+      timeout: 30s
+      retries: 20
+      start_period: 30s
+    profiles: [app]
+
+  auth-ui-credentials:
+    image: node:22-alpine
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        test -s /bootstrap/login-client.pat
+        cp /bootstrap/login-client.pat /credentials/login-client.pat
+        chown 1001:1001 /credentials/login-client.pat
+        chmod 0400 /credentials/login-client.pat
+    volumes:
+      - zitadel_bootstrap:/bootstrap:ro
+      - auth_ui_credentials:/credentials
+    depends_on:
+      zitadel:
+        condition: service_healthy
+    profiles: [app]
+
+  auth-ui:
+    image: edin-game-auth-ui:1.7.0-edin.1
+    build: ./auth-ui
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export ZITADEL_SERVICE_USER_TOKEN="$$(cat /credentials/login-client.pat)"
+        test -n "$$ZITADEL_SERVICE_USER_TOKEN" && test -n "$$SESSION_SECRET"
+        exec node ./build/server/index.js
+    environment:
+      NODE_ENV: production
+      AUTH_PROVIDER: zitadel
+      ZITADEL_API_URL: http://zitadel:8081
+      ZITADEL_CUSTOM_REQUEST_HEADERS: Host:localhost:8443,x-zitadel-public-host:localhost:8443,x-zitadel-public-proto:https
+      PUBLIC_ORIGIN: https://localhost:8443
+      SESSION_SECRET: ${AUTH_UI_SESSION_SECRET:-}
+      AUTH_EMAIL_DELIVERY_ENABLED: "true"
+      AUTH_EMAIL_VERIFICATION_REQUIRED: "true"
+      POST_LOGOUT_ALLOWLIST: https://localhost:8443
+      DEFAULT_APP_URL: https://localhost:8443/
+    volumes:
+      - auth_ui_credentials:/credentials:ro
+    healthcheck:
+      # /readyz alone does not check the login UI's ZITADEL instance routing.
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/id/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    depends_on:
+      auth-ui-credentials:
+        condition: service_completed_successfully
+    profiles: [app]
+
+  mailpit:
+    image: axllent/mailpit:v1.24
+    ports:
+      - "127.0.0.1:8025:8025"
+    profiles: [app]
+
+  zitadel-setup:
+    image: node:22-alpine
+    command: node /setup/setup-zitadel.mjs
+    environment:
+      ZITADEL_ENDPOINT: http://zitadel:8081
+    volumes:
+      - ./ops/setup-zitadel.mjs:/setup/setup-zitadel.mjs:ro
+      - ./ops/zitadel-setup-http.mjs:/setup/zitadel-setup-http.mjs:ro
+      - zitadel_bootstrap:/bootstrap:ro
+      - oidc_credentials:/credentials
+    depends_on:
+      zitadel:
+        condition: service_healthy
+    profiles: [app]
+
+  zitadel-jwks:
+    image: node:22-alpine
+    command: node /setup/prepare-zitadel-jwks.mjs
+    environment:
+      ZITADEL_ENDPOINT: http://zitadel:8081
+      ZITADEL_PUBLIC_HOST: localhost:8443
+      OIDC_CREDENTIALS_DIR: /credentials
+    volumes:
+      - ./ops/prepare-zitadel-jwks.mjs:/setup/prepare-zitadel-jwks.mjs:ro
+      - oidc_credentials:/credentials
+    networks: [default]
+    depends_on:
+      zitadel:
+        condition: service_healthy
+    profiles: [app]
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: zitadel
+      POSTGRES_PASSWORD: ${ZITADEL_DB_PASSWORD:?Set ZITADEL_DB_PASSWORD in .env}
+      POSTGRES_DB: zitadel
+      GAME_DB_USER: ${POSTGRES_USER:-edin}
+      GAME_DB_PASSWORD: ${POSTGRES_PASSWORD:-edin}
+      GAME_DB_NAME: ${POSTGRES_DB:-edin}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    networks: [private]
+    volumes:
+      - ./ops/init-shared-postgres.sh:/docker-entrypoint-initdb.d/10-game.sh:ro
+      - ./ops/create-game-database.sh:/opt/edin/create-game-database.sh:ro
+      - ./init.sql:/opt/edin/init.sql:ro
+      - ./db:/opt/edin/db:ro
+      - zitadel_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U zitadel -d zitadel"]
       interval: 2s
       timeout: 3s
       retries: 30
 
 volumes:
-  edin_pgdata:
+  zitadel_pgdata:
+  zitadel_bootstrap:
+  auth_ui_credentials:
+  caddy_data:
+  frontend_node_modules:
+  frontend_dist:
+  oidc_credentials:
+  caddy_binary:
+
+networks:
+  private:
+    internal: true

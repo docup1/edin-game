@@ -1,1 +1,1 @@
-export { menuTitle } from '../../core/api';
+export const menuTitle = 'Карточная игра про единорогов';

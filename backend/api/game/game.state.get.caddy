@@ -1,0 +1,41 @@
+	@state {
+		method GET
+		path_regexp state ^/api/games/([0-9]+)$
+	}
+
+	handle @state {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input game_id {
+				model game_id
+				bind id {http.regexp.state.1}
+			}
+			sql_query state {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_get_game_state(api_identity_uuid(:issuer, :subject), :game) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind game input.game_id.id
+				result row
+				model operation_result
+				expose error
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			@state_forbidden expression `{http.vars.sql.state.field.error} == "forbidden"`
+			handle @state_forbidden {
+				respond `{"error":"forbidden","message":"Нет прав"}` 403
+			}
+			@state_missing expression `{http.vars.sql.state.field.error} == "not_found"`
+			handle @state_missing {
+				respond `{"error":"not_found","message":"Партия не найдена"}` 404
+			}
+			handle {
+				respond "{http.vars.sql.state.json}"
+			}
+		}
+	}

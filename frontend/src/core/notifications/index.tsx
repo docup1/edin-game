@@ -3,16 +3,8 @@ import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { useQuietMotion } from '../motion';
-type ToastKind = 'info' | 'success' | 'warning' | 'error';
-type Toast = { id: number; kind: ToastKind; message: string; expiresAt: number };
-type Notify = (kind: ToastKind, message: string) => void;
-const labels: Record<ToastKind, string> = {
-  info: 'Информация',
-  success: 'Успех',
-  warning: 'Внимание',
-  error: 'Ошибка',
-};
-const icons: Record<ToastKind, string> = { info: 'i', success: '✓', warning: '!', error: '!' };
+type Toast = { id: number; message: string; expiresAt: number };
+type Notify = (message: string) => void;
 const Context = createContext<Notify | null>(null);
 export function NotificationsProvider({ children }: { children: ReactNode }) {
   const quiet = useQuietMotion();
@@ -21,10 +13,10 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
   const remove = useCallback((id: number) => {
     setItems((current) => current.filter((item) => item.id !== id));
   }, []);
-  const notify = useCallback<Notify>((kind, message) => {
+  const notify = useCallback<Notify>((message) => {
     const id = ++next.current;
     const expiresAt = Date.now() + 4500;
-    setItems((current) => [...current, { id, kind, message, expiresAt }].slice(-3));
+    setItems((current) => [...current, { id, message, expiresAt }].slice(-3));
   }, []);
   useEffect(() => {
     const timers = items.map((item) =>
@@ -42,14 +34,14 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
               <motion.div
                 layout={!quiet}
                 key={item.id}
-                className={`toast toast-${item.kind}`}
+                className="toast toast-error"
                 initial={quiet ? false : { opacity: 0, y: -12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={quiet ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -8 }}
               >
-                <div role={item.kind === 'error' ? 'alert' : 'status'}>
+                <div role="alert">
                   <span className="toast-label">
-                    <b aria-hidden="true">{icons[item.kind]}</b> {labels[item.kind]}
+                    <b aria-hidden="true">!</b> Ошибка
                   </span>
                   <p>{item.message}</p>
                 </div>

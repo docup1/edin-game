@@ -1,0 +1,49 @@
+	@join {
+		method POST
+		path_regexp join ^/api/games/([0-9]+)/join$
+	}
+
+	handle @join {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input join_game {
+				model join_game
+				bind game_id {http.regexp.join.1}
+				bind password body.password
+			}
+			sql_query joined {
+				database primary
+				query "WITH result AS MATERIALIZED (SELECT api_join_game(api_identity_uuid(:issuer, :subject), :game, :password) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM result"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind game input.join_game.game_id
+				bind password input.join_game.password
+				result row
+				model operation_result
+				expose error
+				invalidate lobby all
+				invalidate game id input.join_game.game_id
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			@bad_password expression `{http.vars.sql.joined.field.error} == "invalid_password"`
+			handle @bad_password {
+				respond `{"error":"invalid_password","message":"Неверный пароль"}` 403
+			}
+			@not_found expression `{http.vars.sql.joined.field.error} == "not_found"`
+			handle @not_found {
+				respond `{"error":"not_found","message":"Партия не найдена"}` 404
+			}
+			@join_error expression `{http.vars.sql.joined.field.error} != ""`
+			handle @join_error {
+				respond `{"error":"game_unavailable","message":"Не удалось присоединиться"}` 409
+			}
+			handle {
+				respond "{http.vars.sql.joined.json}"
+			}
+		}
+	}

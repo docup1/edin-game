@@ -1,0 +1,56 @@
+	@update {
+		method PATCH
+		path_regexp update ^/api/games/([0-9]+)$
+	}
+
+	handle @update {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input update {
+				model update_game
+				bind id {http.regexp.update.1}
+				bind max_players body.max_players
+				bind password_set body.password_set
+				bind password body.password
+			}
+			sql_query updated {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_update_game(api_identity_uuid(:issuer, :subject), :game, CAST(:seats AS integer), :password_set, :password) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind game input.update.id
+				bind seats input.update.max_players
+				bind password_set input.update.password_set
+				bind password input.update.password
+				result row
+				model operation_result
+				expose error
+				invalidate lobby all
+				invalidate game id input.update.id
+			}
+			header Content-Type application/json
+			@update_forbidden expression `{http.vars.sql.updated.field.error} == "forbidden"`
+			handle @update_forbidden {
+				respond `{"error":"forbidden","message":"Нет прав"}` 403
+			}
+			@update_missing expression `{http.vars.sql.updated.field.error} == "not_found"`
+			handle @update_missing {
+				respond `{"error":"not_found","message":"Партия не найдена"}` 404
+			}
+			@update_started expression `{http.vars.sql.updated.field.error} == "game_started"`
+			handle @update_started {
+				respond `{"error":"game_started","message":"Партия уже началась"}` 409
+			}
+			@update_failed expression `{http.vars.sql.updated.field.error} != ""`
+			handle @update_failed {
+				respond `{"error":"{http.vars.sql.updated.field.error}","message":"Недопустимые настройки партии"}` 422
+			}
+			handle {
+				respond "{http.vars.sql.updated.json}"
+			}
+		}
+	}

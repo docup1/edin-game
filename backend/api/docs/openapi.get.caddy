@@ -1,0 +1,12 @@
+	@openapi_spec {
+		method GET
+		path /api/openapi.yaml
+	}
+
+	handle @openapi_spec {
+		header Content-Type application/yaml
+		header Cache-Control no-store
+		root * /etc/caddy/docs
+		rewrite * /openapi.yaml
+		file_server
+	}

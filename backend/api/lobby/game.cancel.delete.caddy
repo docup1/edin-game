@@ -1,0 +1,48 @@
+	@cancel {
+		method DELETE
+		path_regexp cancel ^/api/games/([0-9]+)$
+	}
+
+	handle @cancel {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input game_id {
+				model game_id
+				bind id {http.regexp.cancel.1}
+			}
+			sql_query cancelled {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_cancel_game(api_identity_uuid(:issuer, :subject), :game) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind game input.game_id.id
+				result row
+				model operation_result
+				expose error
+				invalidate lobby all
+				invalidate game id input.game_id.id
+			}
+			@cancel_missing expression `{http.vars.sql.cancelled.field.error} == "not_found"`
+			handle @cancel_missing {
+				header Content-Type application/json
+				respond `{"error":"not_found","message":"Партия не найдена"}` 404
+			}
+			@cancel_forbidden expression `{http.vars.sql.cancelled.field.error} == "forbidden"`
+			handle @cancel_forbidden {
+				header Content-Type application/json
+				respond `{"error":"forbidden","message":"Нет прав"}` 403
+			}
+			@cancel_failed expression `{http.vars.sql.cancelled.field.error} != ""`
+			handle @cancel_failed {
+				header Content-Type application/json
+				respond `{"error":"{http.vars.sql.cancelled.field.error}","message":"Партия уже началась"}` 409
+			}
+			handle {
+				respond 204
+			}
+		}
+	}

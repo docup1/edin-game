@@ -1,0 +1,330 @@
+{
+	admin off
+	auto_https disable_redirects
+	servers :8080 {
+		timeouts {
+			read_body_idle -1s
+			write_idle -1s
+		}
+	}
+	security {
+		oauth identity provider zitadel {
+			realm zitadel
+			driver generic
+			base_auth_url {env.OIDC_ISSUER}
+			issuer {env.OIDC_ISSUER}
+			authorization_url https://localhost:8443/oauth/v2/authorize
+			token_url https://localhost:8443/oauth/v2/token
+			disable metadata discovery
+			import /credentials/zitadel-jwks.caddy
+			client_id {env.OIDC_CLIENT_ID}
+			client_secret {env.OIDC_CLIENT_SECRET}
+			scopes openid profile email
+		}
+		authentication portal login {
+			enable identity provider zitadel
+			crypto key sign-verify {env.CADDY_AUTH_SECRET}
+			trust login redirect uri domain exact localhost:8443 path prefix /
+			trust logout redirect uri domain exact localhost:8443 path prefix /
+			transform user {
+				match realm zitadel
+				action add role authp/user
+			}
+			transform user {
+				match realm zitadel
+				match role admin
+				action add role authp/admin
+			}
+		}
+		authorization policy users {
+			crypto key verify {env.CADDY_AUTH_SECRET}
+			set auth url /auth/oauth2/zitadel
+			set token sources cookie
+			allow roles authp/user
+		}
+		authorization policy api_users {
+			crypto key verify {env.CADDY_AUTH_SECRET}
+			set token sources cookie
+			disable auth redirect
+			allow roles authp/user
+		}
+		authorization policy admins {
+			crypto key verify {env.CADDY_AUTH_SECRET}
+			set auth url /auth/oauth2/zitadel
+			set token sources cookie
+			disable auth redirect
+			allow roles authp/admin
+		}
+	}
+	reactive_sql {
+		database primary {
+			driver postgres
+			dsn {$DATABASE_URL}
+			max_connections 20
+			min_connections 1
+			connect_timeout 5s
+		}
+		job game_timeouts {
+			database primary
+			interval 5s
+			timeout 4s
+			query "SELECT game_id AS id FROM api_process_due_game_timeouts()"
+			invalidate game id
+		}
+		model identity {
+			field issuer text {
+				required
+				min_length 1
+				max_length 512
+			}
+			field subject text {
+				required
+				min_length 1
+				max_length 512
+			}
+		}
+		model game_filters {
+			field has_slot text {
+				nullable
+				default null
+				max_length 8
+			}
+			field mine text {
+				nullable
+				default null
+				max_length 8
+			}
+			field search text {
+				nullable
+				default null
+				max_length 128
+			}
+		}
+		model game_password {
+			field password text {
+				nullable
+				default null
+				max_length 72
+			}
+		}
+		model game_list {
+			field items json {
+				required
+			}
+		}
+		model snapshot {
+			field data json {
+				required
+			}
+		}
+		model create_game {
+			field max_players int64 {
+				required
+				min 2
+				max 6
+			}
+			field password text {
+				nullable
+				default null
+				max_length 72
+			}
+		}
+		model operation_result {
+			field error text {
+				required
+			}
+			field data json {
+				required
+			}
+		}
+		model profile_games {
+			field active json {
+				required
+			}
+			field completed json {
+				required
+			}
+		}
+		model join_game {
+			field game_id int64 {
+				required
+				min 1
+			}
+			field password text {
+				nullable
+				default null
+				max_length 72
+			}
+		}
+		model game_id {
+			field id int64 {
+				required
+				min 1
+			}
+		}
+		model game_event {
+			field id int64 {
+				required
+				min 1
+			}
+			field turn int64 {
+				required
+				min 1
+			}
+			field request_id text {
+				required
+				min_length 1
+				max_length 128
+			}
+			field action text {
+				required
+				enum "play" "discard" "end"
+			}
+			field card_id int64 {
+				nullable
+				default null
+			}
+			field target_id int64 {
+				nullable
+				default null
+			}
+		}
+		model update_game {
+			field id int64 {
+				required
+				min 1
+			}
+			field max_players int64 {
+				nullable
+				default null
+			}
+			field password_set bool {
+				default false
+			}
+			field password text {
+				nullable
+				default null
+				max_length 72
+			}
+		}
+		model catalog_search {
+			field q text {
+				nullable
+				default null
+				max_length 128
+			}
+		}
+		model admin_card {
+			field name text {
+				required
+				min_length 1
+				max_length 128
+			}
+			field description text {
+				required
+				max_length 4000
+			}
+			field img_link text {
+				required
+				max_length 512
+			}
+			field mechanics json {
+				required
+			}
+		}
+		model admin_card_patch {
+			field name text {
+				nullable
+				default null
+				max_length 128
+			}
+			field description text {
+				nullable
+				default null
+				max_length 4000
+			}
+			field img_link text {
+				nullable
+				default null
+				max_length 512
+			}
+		}
+		model admin_mechanics {
+			field mechanics json {
+				required
+			}
+		}
+		model admin_game_cards {
+			field game_id int64 {
+				required
+				min 1
+			}
+			field template_id int64 {
+				required
+				min 1
+			}
+			field count int64 {
+				required
+				min 1
+				max 1000
+			}
+		}
+		resource lobby {
+			key id int64
+		}
+		resource game {
+			key id int64
+		}
+	}
+}
+
+:8080 {
+	@live path /health/live
+	handle @live {
+		respond 204
+	}
+	@ready path /health/ready
+	handle @ready {
+		sql_health {
+			check readiness
+		}
+		respond 204
+	}
+	import /etc/caddy/api/docs/*.caddy
+	import /etc/caddy/api/lobby/*.caddy
+	import /etc/caddy/api/game/*.caddy
+	import /etc/caddy/api/profile/*.caddy
+	import /etc/caddy/api/admin/*.caddy
+
+	handle {
+		respond `{"error":"not_found","message":"Маршрут не найден"}` 404
+	}
+	handle_errors {
+		header Content-Type application/json
+		@unauthorized expression `{err.status_code} == 401`
+		handle @unauthorized {
+			respond `{"error":"unauthorized","message":"Требуется вход"}` 401
+		}
+		@forbidden expression `{err.status_code} == 403`
+		handle @forbidden {
+			respond `{"error":"forbidden","message":"Нет прав"}` 403
+		}
+		@not_found expression `{err.status_code} == 404`
+		handle @not_found {
+			respond `{"error":"not_found","message":"Не найдено"}` 404
+		}
+		@conflict expression `{err.status_code} == 409`
+		handle @conflict {
+			respond `{"error":"conflict","message":"Конфликт состояния"}` 409
+		}
+		@invalid expression `{err.status_code} == 422`
+		handle @invalid {
+			respond `{"error":"invalid_input","message":"Недопустимые данные"}` 422
+		}
+		handle {
+			respond `{"error":"request_failed","message":"Запрос не выполнен"}` {err.status_code}
+		}
+	}
+}
+
+import /etc/caddy/Caddyfile.auth

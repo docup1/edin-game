@@ -1,5 +1,5 @@
 -- =========================================================
--- СИД СПРАВОЧНИКА МЕХАНИК (20 штук)
+-- СИД СПРАВОЧНИКА МЕХАНИК
 -- Таблица mechanics не имеет name/description - только enum и тип.
 -- Человекочитаемое имя = mechanic_name::text, описание отдаёт fn_list_mechanics.
 -- =========================================================
@@ -24,5 +24,6 @@ INSERT INTO mechanics (mechanic_name, mechanic_type) VALUES
     ('TRIGGER_ON_TURN_START',   'passive'),
     ('TRIGGER_ON_ENTER_STABLE', 'passive'),
     ('TRIGGER_ON_LEAVE_STABLE', 'passive'),
-    ('COUNT_AS_UNICORN',        'passive')
+    ('COUNT_AS_UNICORN',        'passive'),
+    ('EXTRA_ACTION',             'passive')
 ON CONFLICT (mechanic_name) DO NOTHING;

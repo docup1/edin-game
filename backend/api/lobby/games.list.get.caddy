@@ -1,0 +1,34 @@
+	@list {
+		method GET
+		path /api/games
+	}
+
+	handle @list {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input filters {
+				model game_filters
+				bind has_slot query.has_slot
+				bind mine query.mine
+				bind search query.search
+			}
+			sql_query games {
+				database primary
+				query "SELECT fn_list_open_games((COALESCE(NULLIF(:has_slot, ''), '1') <> '0'), (COALESCE(NULLIF(:mine, ''), '0') <> '0'), api_identity_uuid(:issuer, :subject), NULLIF(:search, '')) AS items"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind has_slot input.filters.has_slot
+				bind mine input.filters.mine
+				bind search input.filters.search
+				result row
+				model game_list
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			respond "{http.vars.sql.games.json}"
+		}
+	}

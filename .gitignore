@@ -1,0 +1,5 @@
+.env
+.local-backups/
+.DS_Store
+.playwright-cli/
+.playwright-mcp/

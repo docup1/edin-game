@@ -1,0 +1,44 @@
+	@admin_add_cards {
+		method POST
+		path_regexp admin_add_cards ^/api/admin/games/([0-9]+)/cards$
+	}
+
+	handle @admin_add_cards {
+		route {
+			sql_input game_cards {
+				model admin_game_cards
+				bind game_id {http.regexp.admin_add_cards.1}
+				bind template_id body.template_id
+				bind count body.count
+			}
+			sql_query added {
+				database primary
+				query "WITH r AS MATERIALIZED (SELECT api_admin_add_cards(:game, :template, CAST(:count AS integer)) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				bind game input.game_cards.game_id
+				bind template input.game_cards.template_id
+				bind count input.game_cards.count
+				result row
+				model operation_result
+				expose error
+				invalidate game id input.game_cards.game_id
+				invalidate lobby all
+			}
+			header Content-Type application/json
+			header Cache-Control no-store
+			@cards_missing expression `{http.vars.sql.added.field.error} == "not_found" || {http.vars.sql.added.field.error} == "template_not_found"`
+			handle @cards_missing {
+				respond `{"error":"not_found","message":"Партия или шаблон не найдены"}` 404
+			}
+			@cards_started expression `{http.vars.sql.added.field.error} == "game_started"`
+			handle @cards_started {
+				respond `{"error":"game_started","message":"Партия уже началась"}` 409
+			}
+			@cards_invalid expression `{http.vars.sql.added.field.error} != ""`
+			handle @cards_invalid {
+				respond `{"error":"{http.vars.sql.added.field.error}","message":"Не удалось добавить карты"}` 422
+			}
+			handle {
+				respond "{http.vars.sql.added.json}"
+			}
+		}
+	}
