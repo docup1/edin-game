@@ -357,7 +357,7 @@
   display: flex;
   justify-content: center;
 }
-.mini-cards span {
+.mini-cards > span {
   display: grid;
   place-items: center;
   width: 22px;
@@ -553,7 +553,7 @@
   .seat-name {
     font-size: 12px;
   }
-  .mini-cards span {
+  .mini-cards > span {
     width: 17px;
     height: 23px;
     font-size: 11px;
@@ -709,7 +709,7 @@
     gap: 1px;
     padding: 3px;
   }
-  .mini-cards span {
+  .mini-cards > span {
     height: 20px;
   }
   .hand-cards {
@@ -823,7 +823,7 @@
 .table-wrap .seat-count {
   font-size: min(2.4cqw, 12px);
 }
-.table-wrap .mini-cards span {
+.table-wrap .mini-cards > span {
   width: min(4.4cqw, 22px);
   height: min(5.8cqw, 29px);
   font-size: min(2.8cqw, 14px);
@@ -1276,7 +1276,7 @@
 }
 .game-card .card-art,
 .carousel-card .card-art,
-.mini-cards span[data-card-type] {
+.mini-cards > span[data-card-type] {
   background: var(--card-color);
 }
 .card-type {
@@ -1437,7 +1437,7 @@ html[data-pref-dark] :is(.table-shape polygon) {
 html[data-pref-dark]
   :is(
     .game-card,
-    .mini-cards span[data-card-type],
+    .mini-cards > span[data-card-type],
     .card-type,
     .room-form input,
     .room-form select
@@ -3229,12 +3229,35 @@ html[data-pref-contrast] .game-choice-backdrop img { opacity: .15; }
 }
 .game-opponent-options .neo-button {
   display: flex;
-  align-items: center;
-  gap: .75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: .5rem;
   text-align: left;
   min-height: 4.5rem;
 }
-.game-opponent-options small { margin-left: auto; }
+.game-opponent-options .mini-cards > span {
+  width: 40px;
+  height: 60px;
+  margin: 0 2px 0 0;
+  overflow: hidden;
+}
+.game-opponent-options .mini-cards .card-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.game-opponent-options .mini-cards .printed-card {
+  place-items: stretch;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+}
 .game-opponent-avatar {
   display: grid;
   place-items: center;

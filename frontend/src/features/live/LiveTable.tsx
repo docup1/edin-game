@@ -410,6 +410,7 @@ export function LiveTable() {
           key={snapshot.choice.deadline}
           choice={snapshot.choice}
           profiles={profiles}
+          players={players}
           gameId={Number(id)}
           selfId={snapshot.self_player_id}
           templates={byTemplate}

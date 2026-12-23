@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { asCard, type RawCard, type Template } from '../../core/api/gameCard';
-import type { Card } from '../../core/api/types';
+import type { Card, Player } from '../../core/api/types';
 import { CardBrowser } from '../game/components/CardBrowser';
+import { CardFace } from '../game/components/CardFace';
 import { gameLandscape } from '../game/landscape.mjs';
 import { formatTurnCountdown, secondsUntil } from '../game/turn-clock.mjs';
 import { usePreferences } from '../../core/settings/preferences';
@@ -30,10 +31,11 @@ const prompts: Record<string, string> = {
   SEARCH_IN_DISCARD: 'Выберите карту из сброса',
 };
 
-export function GameChoicePrompt({ choice, gameId, profiles, selfId, templates, busy, onChoose }: {
+export function GameChoicePrompt({ choice, gameId, profiles, players, selfId, templates, busy, onChoose }: {
   choice: GameChoice;
   gameId: number;
   profiles: PlayerProfiles;
+  players: Player[];
   selfId: number;
   templates: Map<number, Template>;
   busy: boolean;
@@ -61,7 +63,7 @@ export function GameChoicePrompt({ choice, gameId, profiles, selfId, templates, 
   }
 
   if (choice.kind === 'player' || (choice.kind === 'player_card' && selectedPlayer === null)) {
-    const players = choice.kind === 'player' ? choice.options ?? [] : choice.players ?? [];
+    const targets = choice.kind === 'player' ? choice.options ?? [] : choice.players ?? [];
     return (
       <>{backdrop}<section className="viewer-screen card-browser card-browser-select game-opponent-picker" aria-label="Выбор соперника">
         <header className="viewer-header">
@@ -72,16 +74,29 @@ export function GameChoicePrompt({ choice, gameId, profiles, selfId, templates, 
           </div>
         </header>
         <div className="game-opponent-options">
-          {players.map((player) => (
-            <button key={player.id} className="neo-button" disabled={busy} onClick={() => {
-              if (choice.kind === 'player') onChoose(null, player.id);
-              else setSelectedPlayer(player.id);
-            }}>
-              <PlayerAvatar id={player.id} profiles={profiles} />
-              <span>{playerName(player.id, profiles)}</span>
-              {choice.kind === 'player_card' && <small>Карт: {(choice.options ?? []).filter((option) => option.owner === player.id).length}</small>}
-            </button>
-          ))}
+          {targets.map((player) => {
+            const target = players.find((p) => p.id === String(player.id));
+            return (
+              <button key={player.id} className="neo-button" disabled={busy} onClick={() => {
+                if (choice.kind === 'player') onChoose(null, player.id);
+                else setSelectedPlayer(player.id);
+              }}>
+                <span className="seat-name">
+                  <PlayerAvatar id={player.id} profiles={profiles} />
+                  <strong>{playerName(player.id, profiles)}</strong>
+                </span>
+                {target && <>
+                  <span className="seat-count">Рука {target.handCount} · Стойло {target.stable.length}</span>
+                  <span className="mini-cards" aria-hidden="true">
+                    {target.stable.slice(0, 6).map((card) => (
+                      <span key={card.id} data-card-type={card.type}><CardFace card={card} /></span>
+                    ))}
+                  </span>
+                </>}
+                {choice.kind === 'player_card' && <small>Доступно карт: {(choice.options ?? []).filter((option) => option.owner === player.id).length}</small>}
+              </button>
+            );
+          })}
         </div>
       </section></>
     );
