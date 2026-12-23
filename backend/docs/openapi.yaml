@@ -229,6 +229,11 @@ components:
           type: integer
           format: int64
           nullable: true
+        player_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: ID игрока при выборе соперника. Для выбора карты из его стойла передайте также target_id.
     CatalogResponse:
       type: object
       additionalProperties: false
@@ -743,7 +748,8 @@ paths:
         На весь ход даётся 5 минут от его начала; поздний запрос возвращает `turn_expired`,
         дисквалифицированный игрок получает `disqualified`.
         При ожидании выбора таймер хода приостанавливается. На выбор даётся 5 минут,
-        ответ передаётся через `do=choose` с идентификатором варианта в `target_id`.
+        ответ передаётся через `do=choose`. При выборе соперника передайте `player_id`,
+        а при выборе карты из его стойла также `target_id`.
       security:
         - cookieAuth: []
       parameters:

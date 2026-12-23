@@ -1,6 +1,9 @@
 import { GameChoicePrompt, type GameChoice } from './GameChoice';
+import { Icon } from '../../core/ui/Icon';
+import { AvatarImage, playerName, usePlayerProfiles } from '../../core/api/playerProfiles';
 import { asCard, type Template, type RawCard } from '../../core/api/gameCard';
 import { AccountButton } from '../../app/Account';
+import { Dialog } from '../../core/ui/Dialog';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ApiError, apiClient, recoverExpiredSession } from '../../core/api/httpClient';
@@ -18,6 +21,7 @@ type RawPlayer = {
   hand: RawCard[] | null;
   stable: RawCard[];
   disqualified: boolean;
+  disqualification_reason?: string | null;
 };
 type Snapshot = {
   game_id: number;
@@ -73,7 +77,7 @@ function message(error: unknown) {
     return errors[error.code] ?? error.message;
   return error instanceof Error ? error.message : 'Не удалось выполнить действие.';
 }
-function useGameSnapshot(id: string) {
+function useGameSnapshot(id: string, onChoice: () => void) {
   const notify = useNotifications();
   const [result, setResult] = useState<{
     id: string;
@@ -121,6 +125,7 @@ function useGameSnapshot(id: string) {
         const rows = JSON.parse(event.data) as EventPayload[];
         const snapshot = rows[0]?.data;
         if (snapshot?.players) {
+          if (snapshot.choice?.waiting_for === snapshot.self_player_id) onChoice();
           errorNotified = false;
           const activity = getTableActivity(previous, snapshot);
           previous = snapshot;
@@ -167,7 +172,7 @@ function useGameSnapshot(id: string) {
       source.removeEventListener('snapshot', receive as EventListener);
       source.close();
     };
-  }, [id, access, notify]);
+  }, [id, access, notify, onChoice]);
   return {
     snapshot: result.id === id && result.snapshot?.game_id === Number(id) ? result.snapshot : null,
     error: result.id === id ? result.error : '',
@@ -189,23 +194,20 @@ export function LiveTable() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const notify = useNotifications();
-  const { snapshot, error, activity, access, joined, retry } = useGameSnapshot(id);
-  const [templates, setTemplates] = useState<Template[]>([]);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [handOpen, setHandOpen] = useState(true);
   const [viewer, setViewer] = useState<{
     title: string;
     cards: Card[];
     mode: 'view' | 'attack' | 'return';
     pending?: { turn: number; cardId: string };
   } | null>(null);
+  const closeViewerForChoice = useCallback(() => setViewer(null), []);
+  const { snapshot, error, activity, access, joined, retry } = useGameSnapshot(id, closeViewerForChoice);
+  const profiles = usePlayerProfiles(snapshot?.game_id, snapshot?.players.map((p) => p.id_player).join(',') ?? '');
+  const [templates, setTemplates] = useState<Template[]>([]);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [handOpen, setHandOpen] = useState(true);
   const [busy, setBusy] = useState(false);
   const actionPending = useRef(false);
-  useEffect(() => {
-    if (snapshot?.choice?.waiting_for === snapshot?.self_player_id && snapshot?.choice) {
-      setViewer(null);
-    }
-  }, [snapshot?.choice, snapshot?.self_player_id]);
   useEffect(() => {
     let active = true;
     void apiClient
@@ -232,10 +234,12 @@ export function LiveTable() {
   const discard = (snapshot?.discard ?? []).map((card) => asCard(card, byTemplate));
   const players: Player[] = (snapshot?.players ?? []).map((player) => ({
     id: String(player.id_player),
-    name: `Игрок #${player.id_player}`,
+    name: playerName(player.id_player, profiles),
+    avatar: profiles.get(player.id_player)?.avatar,
     handCount: player.hand_count,
     stable: player.stable.map((card) => asCard(card, byTemplate)),
     disqualified: player.disqualified,
+    disqualificationReason: player.disqualification_reason,
   }));
   const perform = useCallback(
     async (path: string, body?: unknown, method = 'POST') => {
@@ -317,7 +321,7 @@ export function LiveTable() {
   if (access === 'error')
     return (
       <main className="page">
-        <Link to="/games">← К партиям</Link>
+        <Link to="/games"><Icon name="back" /> К партиям</Link>
         <p role="alert">{error || 'Не удалось подключиться к партии.'}</p>
         <button className="neo-button" onClick={retry}>
           Повторить
@@ -327,7 +331,7 @@ export function LiveTable() {
   if (!snapshot)
     return (
       <main className="page">
-        <Link to="/games">← К партиям</Link>
+        <Link to="/games"><Icon name="back" /> К партиям</Link>
         <p role="status">{error || 'Подключаемся к партии…'}</p>
       </main>
     );
@@ -335,6 +339,7 @@ export function LiveTable() {
     return (
       <LiveRoom
         snapshot={snapshot}
+        profiles={profiles}
         busy={busy}
         perform={perform}
         navigate={navigate}
@@ -351,6 +356,7 @@ export function LiveTable() {
     <>
       <GameView
         gameId={snapshot.game_id}
+        profiles={profiles}
         activity={activity}
         effectLog={snapshot.effect_log ?? []}
         players={players}
@@ -403,14 +409,17 @@ export function LiveTable() {
         <GameChoicePrompt
           key={snapshot.choice.deadline}
           choice={snapshot.choice}
+          profiles={profiles}
+          gameId={Number(id)}
           selfId={snapshot.self_player_id}
           templates={byTemplate}
           busy={busy}
-          onChoose={(target) => {
+          onChoose={(target, playerId) => {
             void perform(`/api/games/${id}/event?do=choose`, {
               turn: snapshot.turn,
               request_id: crypto.randomUUID(),
               target_id: target,
+              ...(playerId === undefined ? {} : { player_id: playerId }),
             });
           }}
         />
@@ -426,6 +435,7 @@ export function LiveTable() {
             <span className="game-victory-badge" aria-hidden="true">
               <img alt="" src="/art/motifs/trophy.svg" width="46" />
             </span>
+            <AvatarImage name={winnerName} avatar={profiles.get(snapshot.winner_id!)?.avatar} />
             <p className="game-victory-eyebrow">Партия завершена</p>
             <h1 id="game-victory-title">{selfWon ? 'Вы победили!' : 'Победитель определён'}</h1>
             <p>{selfWon ? 'Поздравляем с победой.' : `${winnerName} победил.`}</p>
@@ -583,18 +593,21 @@ function InviteLobby({ id, onJoined }: { id: string; onJoined: () => void }) {
 
 function LiveRoom({
   snapshot,
+  profiles,
   busy,
   perform,
   navigate,
   error,
 }: {
   snapshot: Snapshot;
+  profiles: import('../../core/api/playerProfiles').PlayerProfiles;
   busy: boolean;
   perform: (path: string, body?: unknown, method?: string) => Promise<boolean>;
   navigate: (path: string) => void;
   error: string;
 }) {
   const [modal, setModal] = useState(false);
+  const [cancelOpen, setCancelOpen] = useState(false);
   const [seats, setSeats] = useState(snapshot.seats);
   const [passwordSet, setPasswordSet] = useState(snapshot.needs_password);
   const [password, setPassword] = useState('');
@@ -618,9 +631,11 @@ function LiveRoom({
     await perform(`/api/games/${snapshot.game_id}/start`);
   };
   const cancel = async () => {
-    if (!window.confirm('Отменить партию?')) return;
     const ok = await perform(`/api/games/${snapshot.game_id}`, undefined, 'DELETE');
-    if (ok) navigate('/games');
+    if (ok) {
+      setCancelOpen(false);
+      navigate('/games');
+    }
   };
   return (
     <div className="room-page">
@@ -658,19 +673,13 @@ function LiveRoom({
                 key={p.id_player}
                 className={`room-player ${p.id_player === snapshot.self_player_id ? 'is-self' : ''}`}
               >
-                <span className="avatar">
-                  {p.id_player === snapshot.self_player_id ? 'В' : '#'}
-                </span>
-                <strong>Игрок #{p.id_player}</strong>
-                <span className="room-role">{p.is_host ? 'Хост' : 'Участник'}</span>
+                <AvatarImage name={playerName(p.id_player, profiles)} avatar={profiles.get(p.id_player)?.avatar} />
+                <strong>{playerName(p.id_player, profiles)}</strong>
+                <div className="room-player-roles">
+                  {p.id_player === snapshot.self_player_id && <span className="room-role">Вы</span>}
+                  <span className="room-role">{p.is_host ? 'Хост' : 'Участник'}</span>
+                </div>
                 <span className="room-player-status">● Подключён</span>
-              </article>
-            ))}
-            {Array.from({ length: free }, (_, i) => (
-              <article key={i} className="room-player empty">
-                <span className="avatar">+</span>
-                <strong>Ожидаем игрока</strong>
-                <span>Свободное место</span>
               </article>
             ))}
           </div>
@@ -715,7 +724,7 @@ function LiveRoom({
               >
                 Начать игру
               </button>
-              <button className="neo-button" disabled={busy} onClick={() => void cancel()}>
+              <button className="neo-button" disabled={busy} onClick={() => setCancelOpen(true)}>
                 Отменить игру
               </button>
             </>
@@ -738,6 +747,22 @@ function LiveRoom({
           {snapshot.players.length >= 2 ? 'Все участники подключены.' : 'Ожидаем ещё игроков.'}
         </span>
       </footer>
+      <Dialog
+        open={cancelOpen}
+        title="Отменить игру?"
+        onClose={() => { if (!busy) setCancelOpen(false); }}
+      >
+        <p>Партия будет удалена для всех участников.</p>
+        {error && <p role="alert">{error}</p>}
+        <div className="room-dialog-actions">
+          <button className="neo-button" disabled={busy} onClick={() => setCancelOpen(false)}>
+            Назад
+          </button>
+          <button className="neo-button game-leave-confirm" disabled={busy} onClick={() => void cancel()}>
+            Отменить игру
+          </button>
+        </div>
+      </Dialog>
       {modal && (
         <div className="room-modal-backdrop" onClick={() => setModal(false)}>
           <section

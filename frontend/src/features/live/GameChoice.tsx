@@ -2,14 +2,18 @@ import { useEffect, useState } from 'react';
 import { asCard, type RawCard, type Template } from '../../core/api/gameCard';
 import type { Card } from '../../core/api/types';
 import { CardBrowser } from '../game/components/CardBrowser';
+import { gameLandscape } from '../game/landscape.mjs';
 import { formatTurnCountdown, secondsUntil } from '../game/turn-clock.mjs';
+import { usePreferences } from '../../core/settings/preferences';
+import { PlayerAvatar, playerName, type PlayerProfiles } from '../../core/api/playerProfiles';
 
 export type GameChoice = {
   waiting_for: number;
   deadline: string;
-  kind?: 'card' | 'order';
+  kind?: 'card' | 'order' | 'player' | 'player_card';
   code?: string;
-  options?: { id: number; label: string; card?: RawCard | null }[];
+  players?: { id: number; label: string }[];
+  options?: { id: number; label: string; owner?: number; card?: RawCard | null }[];
 };
 
 const prompts: Record<string, string> = {
@@ -26,14 +30,23 @@ const prompts: Record<string, string> = {
   SEARCH_IN_DISCARD: 'Выберите карту из сброса',
 };
 
-export function GameChoicePrompt({ choice, selfId, templates, busy, onChoose }: {
+export function GameChoicePrompt({ choice, gameId, profiles, selfId, templates, busy, onChoose }: {
   choice: GameChoice;
+  gameId: number;
+  profiles: PlayerProfiles;
   selfId: number;
   templates: Map<number, Template>;
   busy: boolean;
-  onChoose: (id: number) => void;
+  onChoose: (targetId: number | null, playerId?: number) => void;
 }) {
   const [seconds, setSeconds] = useState(() => secondsUntil(choice.deadline));
+  const [selectedPlayer, setSelectedPlayer] = useState<number | null>(null);
+  const { settings } = usePreferences();
+  const backdrop = settings.backgrounds && (
+    <div className="game-choice-backdrop" aria-hidden="true">
+      <img src={`/landscapes/${gameLandscape(gameId)}.webp`} alt="" />
+    </div>
+  );
   useEffect(() => {
     const update = () => setSeconds(secondsUntil(choice.deadline));
     update();
@@ -43,28 +56,61 @@ export function GameChoicePrompt({ choice, selfId, templates, busy, onChoose }: 
 
   if (choice.waiting_for !== selfId) {
     return <div className="game-choice-wait" role="status">
-      Игрок #{choice.waiting_for} выбирает · {formatTurnCountdown(seconds)}
+      {playerName(choice.waiting_for, profiles)} выбирает · {formatTurnCountdown(seconds)}
     </div>;
   }
 
-  const cards: Card[] = (choice.options ?? []).map((option) => {
+  if (choice.kind === 'player' || (choice.kind === 'player_card' && selectedPlayer === null)) {
+    const players = choice.kind === 'player' ? choice.options ?? [] : choice.players ?? [];
+    return (
+      <>{backdrop}<section className="viewer-screen card-browser card-browser-select game-opponent-picker" aria-label="Выбор соперника">
+        <header className="viewer-header">
+          <div>
+            <small>Выбор игрока{choice.kind === 'player_card' ? ' · Шаг 1 из 2' : ''}</small>
+            <h2>{choice.code === 'PLACE_DOWNGRADE' ? 'Кому отправить штраф?' : 'Выберите соперника'}</h2>
+            <p className="card-browser-status">Осталось {formatTurnCountdown(seconds)}</p>
+          </div>
+        </header>
+        <div className="game-opponent-options">
+          {players.map((player) => (
+            <button key={player.id} className="neo-button" disabled={busy} onClick={() => {
+              if (choice.kind === 'player') onChoose(null, player.id);
+              else setSelectedPlayer(player.id);
+            }}>
+              <PlayerAvatar id={player.id} profiles={profiles} />
+              <span>{playerName(player.id, profiles)}</span>
+              {choice.kind === 'player_card' && <small>Карт: {(choice.options ?? []).filter((option) => option.owner === player.id).length}</small>}
+            </button>
+          ))}
+        </div>
+      </section></>
+    );
+  }
+
+  const options = (choice.options ?? []).filter(
+    (option) => choice.kind !== 'player_card' || option.owner === selectedPlayer,
+  );
+  const cards: Card[] = options.map((option) => {
     if (!option.card) return {
       id: String(option.id), name: option.label, description: '', type: 'spell',
-      kind: 'return', icon: '✦',
+      kind: 'return', icon: '2B50',
     };
     const card = asCard({ ...option.card, card_id: option.id }, templates);
     return choice.kind === 'order' ? { ...card, description: `${option.label} · ${card.description}` } : card;
   });
   return (
-    <CardBrowser
+    <>{backdrop}<CardBrowser
+      key={selectedPlayer ?? 'cards'}
       title={choice.kind === 'order' ? 'Выберите следующий эффект' : prompts[choice.code ?? ''] ?? 'Выберите карту'}
       cards={cards}
       mode="select"
-      status={`Осталось ${formatTurnCountdown(seconds)}`}
+      status={`${choice.kind === 'player_card' && selectedPlayer !== null ? `${playerName(selectedPlayer, profiles)} · ` : ''}Осталось ${formatTurnCountdown(seconds)}`}
       searchable
       busy={busy}
+      onClose={choice.kind === 'player_card' ? () => setSelectedPlayer(null) : undefined}
+      closeLabel="К выбору соперника"
       captions={choice.kind === 'order' ? Object.fromEntries((choice.options ?? []).map((option) => [String(option.id), option.label])) : undefined}
-      onSelect={(card) => onChoose(Number(card.id))}
-    />
+      onSelect={(card) => onChoose(Number(card.id), choice.kind === 'player_card' ? selectedPlayer ?? undefined : undefined)}
+    /></>
   );
 }

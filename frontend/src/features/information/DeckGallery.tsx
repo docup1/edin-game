@@ -3,80 +3,49 @@ import { apiClient } from '../../core/api/httpClient';
 import { asCard, type Template } from '../../core/api/gameCard';
 import type { Card } from '../../core/api/types';
 import { Icon } from '../../core/ui/Icon';
-import { CardFace, starterNumber } from '../game/components/CardFace';
-import { CardDetails } from '../game/components/CardDetails';
+import { starterNumber } from '../game/components/CardFace';
+import { CardBrowser } from '../game/components/CardBrowser';
 
-function Gallery() {
+export function DeckGallery() {
+  const [open, setOpen] = useState(false);
   const [cards, setCards] = useState<Card[]>();
   const [failed, setFailed] = useState(false);
-  const [selected, setSelected] = useState<Card | null>(null);
+
   useEffect(() => {
+    if (!open || cards || failed) return;
     const controller = new AbortController();
-    apiClient
-      .get<{ data: Template[] }>('/api/catalog', { signal: controller.signal })
-      .then(({ data }) =>
-        setCards(
-          data
-            .filter((t) => starterNumber(t.img_link))
-            .sort((a, b) => starterNumber(a.img_link) - starterNumber(b.img_link))
-            .map((t) => asCard({ ...t, card_id: t.id }, new Map())),
-        ),
-      )
+    apiClient.get<{ data: Template[] }>('/api/catalog', { signal: controller.signal })
+      .then(({ data }) => {
+        if (controller.signal.aborted) return;
+        setCards(data
+          .filter((template) => template.img_link.startsWith('starter://') && starterNumber(template.img_link))
+          .sort((a, b) => starterNumber(a.img_link) - starterNumber(b.img_link))
+          .map((template) => asCard({ ...template, card_id: template.id }, new Map())));
+      })
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
       });
     return () => controller.abort();
-  }, []);
-  if (failed)
-    return <p role="alert">Не удалось загрузить колоду. Закройте галерею и откройте её снова.</p>;
-  if (!cards) return <p role="status">Загружаем колоду…</p>;
-  if (!cards.length) return <p>В стартовой колоде пока нет карт.</p>;
+  }, [open, cards, failed]);
+
   return (
     <>
-      <div className="deck-key">
-        <span>
-          <Icon name="star" /> Единорог
-        </span>
-        <span>
-          <Icon name="cards" /> Добор
-        </span>
-        <span>
-          <Icon name="shield" /> Защита
-        </span>
-        <span>
-          <Icon name="steal" /> Кража
-        </span>
-      </div>
-      <div className="deck-gallery">
-        {cards.map((card) => (
-          <button
-            key={card.id}
-            className="game-card"
-            data-card-type={card.type}
-            aria-label={card.name}
-            title={card.name}
-            onClick={() => setSelected(card)}
-          >
-            <CardFace card={card} />
-          </button>
-        ))}
-      </div>
-      <CardDetails card={selected} onClose={() => setSelected(null)} />
-    </>
-  );
-}
-
-export function DeckGallery() {
-  const [open, setOpen] = useState(false);
-  return (
-    <details
-      className="neo-panel deck-browser"
-      onToggle={(event) => setOpen(event.currentTarget.open)}
-    >
-      <summary>
+      <button className="neo-button deck-open-button" onClick={() => { setFailed(false); setOpen(true); }}>
         <Icon name="cards" /> Стартовая колода
-      </summary>
-      {open && <Gallery />}
-    </details>
+      </button>
+      {open && <CardBrowser
+        title="Стартовая колода"
+        cards={cards ?? []}
+        mode="view"
+        onClose={() => setOpen(false)}
+        emptyContent={!cards ? failed
+          ? <div className="empty-view" role="alert">
+              <p>Не удалось загрузить колоду.</p>
+              <button className="neo-button" onClick={() => setFailed(false)}>Повторить</button>
+            </div>
+          : <p className="empty-view" role="status">Загружаем колоду…</p>
+          : cards.length === 0 ? <p className="empty-view">В стартовой колоде пока нет карт.</p> : undefined}
+      />}
+    </>
   );
 }

@@ -285,13 +285,8 @@ BEGIN
     END IF;
     IF next_player IS NULL THEN RETURN TRUE; END IF;
 
-    PERFORM sp_draw(p_game_id, next_player);
-    UPDATE game_turn_action_state
-       SET id_player = next_player,
-           turn_number = turn_number + 1,
-           actions_used = 0,
-           turn_started_at = clock_timestamp()
-     WHERE id_game = p_game_id;
+    -- Use the normal turn transition for skipped turns and start triggers.
+    PERFORM _game_advance_turn(p_game_id,current_turn_state.id_player,current_turn_state.turn_number);
     RETURN TRUE;
 END $$;
 
@@ -603,7 +598,9 @@ BEGIN
     state := fn_get_game_state(p_game_id, player_id);
     SELECT COALESCE(jsonb_agg(
         item.player || jsonb_build_object(
-            'disqualified', _api_player_disqualified(p_game_id, (item.player->>'id_player')::bigint)
+            'disqualified', _api_player_disqualified(p_game_id, (item.player->>'id_player')::bigint),
+            'disqualification_reason', (SELECT disqualification_reason FROM players
+                WHERE id_player = (item.player->>'id_player')::bigint)
         ) ORDER BY (item.player->>'move_order')::integer
     ), '[]'::jsonb)
     INTO player_rows

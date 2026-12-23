@@ -59,31 +59,9 @@ BEGIN
     RETURN picked;
 END $$;
 
--- Admin-created cards use these defaults when no explicit program is stored.
-CREATE OR REPLACE FUNCTION _game_default_effect(code text) RETURNS jsonb
-LANGUAGE sql IMMUTABLE AS $$
-    SELECT CASE
-      WHEN code IN ('TRIGGER_ON_TURN_START','TRIGGER_ON_ENTER_STABLE','TRIGGER_ON_LEAVE_STABLE')
-        THEN jsonb_build_object('code',code,'effect',jsonb_build_object('code','DRAW_FROM_DECK','count',1))
-      WHEN code = 'RESTRICT_CARD_PLAY' THEN jsonb_build_object('code',code,'blocked_code','STEAL_FROM_STABLE')
-      WHEN code IN ('MOVE_TO_DECK','MOVE_TO_DISCARD','RETURN_TO_HAND','DESTROY_IN_STABLE','STEAL_FROM_STABLE')
-        THEN jsonb_build_object('code',code,'zone','stable','side','next','position','top')
-      WHEN code IN ('MOVE_TO_HAND','MOVE_TO_STABLE') THEN jsonb_build_object('code',code,'zone','discard','side','any')
-      WHEN code = 'SACRIFICE_FROM_STABLE' THEN jsonb_build_object('code',code,'zone','stable','side','self')
-      WHEN code IN ('DISCARD_FROM_HAND','SKIP_PLAYER_TURN') THEN jsonb_build_object('code',code,'side','next')
-      WHEN code IN ('SEARCH_IN_DECK','SEARCH_IN_DISCARD') THEN jsonb_build_object('code',code,'filter','unicorn')
-      ELSE jsonb_build_object('code',code) END
-$$;
-
 CREATE OR REPLACE FUNCTION _game_program(card bigint) RETURNS jsonb
 LANGUAGE sql STABLE AS $$
-    SELECT COALESCE(t.effect_program, (
-        SELECT COALESCE(jsonb_agg(_game_default_effect(m.mechanic_name::text)
-                                   ORDER BY m.id_mechanic),'[]'::jsonb)
-        FROM template_mechanics tm JOIN mechanics m USING(id_mechanic)
-        WHERE tm.id_card_template = t.id_card_template
-          AND m.mechanic_name <> 'COUNT_AS_UNICORN'
-    )) FROM cards c JOIN card_templates t USING(id_card_template) WHERE c.id_card = card
+    SELECT _template_effect_program(c.id_card_template) FROM cards c WHERE c.id_card = card
 $$;
 
 CREATE OR REPLACE FUNCTION _game_trigger_jobs(card bigint, owner_id bigint, event_code text)
@@ -171,9 +149,12 @@ BEGIN
     FROM _cards_in_zone(g,zone) z(id_card)
     JOIN cards c USING(id_card) JOIN card_templates t USING(id_card_template)
     LEFT JOIN player_cards pc USING(id_card)
-    WHERE (zone NOT IN ('hand','stable') OR
-        ((side = 'any' OR (side = 'self' AND pc.id_player = actor) OR (side = 'next' AND pc.id_player = next_id))
-          AND NOT _api_player_disqualified(g,pc.id_player)))
+    WHERE (zone NOT IN ('hand','stable') OR (
+        (side = 'any' OR (side = 'self' AND pc.id_player = actor)
+          OR (side = 'next' AND pc.id_player = next_id)
+          OR (side = 'opponent' AND pc.id_player <> actor)
+          OR (side = 'selected' AND pc.id_player = (effect->>'selected_player')::bigint))
+        AND NOT _api_player_disqualified(g,pc.id_player)))
       AND (COALESCE(effect->>'filter','') <> 'unicorn' OR EXISTS (
           SELECT 1 FROM template_mechanics tm JOIN mechanics m USING(id_mechanic)
           WHERE tm.id_card_template = c.id_card_template AND m.mechanic_name = 'COUNT_AS_UNICORN'))
@@ -186,9 +167,24 @@ END $$;
 
 CREATE OR REPLACE FUNCTION _game_choice_owner(g bigint, actor bigint, effect jsonb)
 RETURNS bigint LANGUAGE sql STABLE AS $$
-    SELECT CASE WHEN (effect->>'code' = 'DISCARD_FROM_HAND' OR effect->>'zone' = 'hand')
-                          AND effect->>'side' = 'next'
-        THEN _api_next_active_player(g,actor) ELSE actor END
+    SELECT CASE WHEN effect->>'code' = 'DISCARD_FROM_HAND' OR effect->>'zone' = 'hand'
+        THEN CASE effect->>'side'
+            WHEN 'next' THEN _api_next_active_player(g,actor)
+            WHEN 'selected' THEN (effect->>'selected_player')::bigint
+            ELSE actor END
+        ELSE actor END
+$$;
+
+-- Only expose player identities here. Hand contents stay with their owner.
+CREATE OR REPLACE FUNCTION _game_opponents(g bigint, actor bigint, effect jsonb)
+RETURNS jsonb LANGUAGE sql STABLE AS $$
+    SELECT COALESCE(jsonb_agg(jsonb_build_object('id',p.id_player,
+        'label','Игрок #' || p.id_player) ORDER BY p.move_order),'[]'::jsonb)
+    FROM players p
+    WHERE p.id_game = g AND p.id_player <> actor AND NOT _api_player_disqualified(g,p.id_player)
+      AND (effect->>'code' = 'SKIP_PLAYER_TURN' OR EXISTS (
+          SELECT 1 FROM jsonb_array_elements(_game_candidates(g,actor,effect)) c
+          WHERE (c->>'owner')::bigint = p.id_player))
 $$;
 
 CREATE OR REPLACE FUNCTION _game_turn_jobs(g bigint, owner_id bigint) RETURNS jsonb
@@ -271,7 +267,9 @@ RETURNS boolean LANGUAGE sql STABLE AS $$
         SELECT 1 FROM player_cards pc JOIN players p USING(id_player)
         JOIN cards source USING(id_card)
         CROSS JOIN LATERAL jsonb_array_elements(_game_program(source.id_card)) e
-        WHERE p.id_game = g AND pc.is_public AND pc.id_player <> actor
+        WHERE p.id_game = g AND pc.is_public
+          AND CASE WHEN _template_card_category(source.id_card_template) = 'downgrade'
+                   THEN pc.id_player = actor ELSE pc.id_player <> actor END
           AND NOT _api_player_disqualified(g,pc.id_player)
           AND e->>'code' = 'RESTRICT_CARD_PLAY'
           AND EXISTS (
@@ -280,6 +278,20 @@ RETURNS boolean LANGUAGE sql STABLE AS $$
               WHERE c.id_card = card AND m.mechanic_name::text = e->>'blocked_code'
           )
     )
+$$;
+
+-- A downgrade is placed on an active opponent whose stable is not protected.
+CREATE OR REPLACE FUNCTION _game_downgrade_targets(g bigint, actor bigint)
+RETURNS jsonb LANGUAGE sql STABLE AS $$
+    SELECT COALESCE(jsonb_agg(jsonb_build_object('id',p.id_player,
+        'label','Игрок #' || p.id_player) ORDER BY p.move_order),'[]'::jsonb)
+    FROM players p
+    WHERE p.id_game = g AND p.id_player <> actor AND NOT _api_player_disqualified(g,p.id_player)
+      AND NOT EXISTS (
+          SELECT 1 FROM player_cards pc JOIN cards c USING(id_card)
+          JOIN template_mechanics tm USING(id_card_template) JOIN mechanics m USING(id_mechanic)
+          WHERE pc.id_player = p.id_player AND pc.is_public AND m.mechanic_name = 'PROTECT_STABLE'
+      )
 $$;
 
 CREATE OR REPLACE FUNCTION _game_advance_turn(g bigint, player_id bigint, turn_no bigint)
@@ -353,7 +365,26 @@ BEGIN
                 deadline = clock_timestamp() + interval '5 minutes' WHERE id_game = g;
             RETURN;
         END IF;
+        IF job ? 'place_downgrade' THEN
+            IF jsonb_array_length(_game_downgrade_targets(g,actor)) = 0 THEN
+                PERFORM _game_log(g,'Нет доступного стойла для штрафа');
+                CONTINUE;
+            END IF;
+            UPDATE game_effect_resolution SET pending = job, chooser = actor,
+                deadline = clock_timestamp() + interval '5 minutes' WHERE id_game = g;
+            RETURN;
+        END IF;
         effect := job->'effect'; code := effect->>'code'; new_jobs := '[]';
+        IF effect->>'side' = 'opponent'
+           AND (code = 'SKIP_PLAYER_TURN' OR code = 'DISCARD_FROM_HAND' OR effect->>'zone' = 'hand') THEN
+            IF jsonb_array_length(_game_opponents(g,actor,effect)) = 0 THEN
+                PERFORM _game_log(g,format('%s: нет доступного соперника',_game_effect_label(code)));
+                CONTINUE;
+            END IF;
+            UPDATE game_effect_resolution SET pending = job || '{"select_player":true}'::jsonb,
+                chooser = actor, deadline = clock_timestamp() + interval '5 minutes' WHERE id_game = g;
+            RETURN;
+        END IF;
         CASE code
             WHEN 'DRAW_FROM_DECK' THEN
                 FOR i IN 1..LEAST(GREATEST(COALESCE((effect->>'count')::integer,1),0),100) LOOP
@@ -364,7 +395,10 @@ BEGIN
                 PERFORM _game_shuffle_deck(g);
                 PERFORM _game_log(g,'Колода перемешана');
             WHEN 'SKIP_PLAYER_TURN' THEN
-                chooser_id := CASE WHEN effect->>'side' = 'self' THEN actor ELSE _api_next_active_player(g,actor) END;
+                chooser_id := CASE effect->>'side'
+                    WHEN 'self' THEN actor
+                    WHEN 'selected' THEN (effect->>'selected_player')::bigint
+                    ELSE _api_next_active_player(g,actor) END;
                 IF chooser_id IS NOT NULL THEN
                     INSERT INTO game_player_modifiers(id_game,id_player,skip_turns) VALUES(g,chooser_id,1)
                     ON CONFLICT(id_game,id_player) DO UPDATE SET skip_turns = game_player_modifiers.skip_turns + 1;
@@ -407,7 +441,12 @@ BEGIN
     IF NOT FOUND OR r.pending IS NULL OR r.pending ? 'order' THEN RETURN; END IF;
     effect := r.pending->'effect';
     actor := (r.pending->>'actor')::bigint;
-    IF jsonb_array_length(_game_candidates(g,actor,effect)) > 0 THEN RETURN; END IF;
+    IF r.pending ? 'place_downgrade' THEN
+        IF jsonb_array_length(_game_downgrade_targets(g,actor)) > 0 THEN RETURN; END IF;
+    ELSIF COALESCE((r.pending->>'select_player')::boolean,false) THEN
+        IF jsonb_array_length(_game_opponents(g,actor,effect)) > 0 THEN RETURN; END IF;
+    ELSIF jsonb_array_length(_game_candidates(g,actor,effect)) > 0 THEN RETURN;
+    END IF;
     IF COALESCE((effect->>'shuffle_after')::boolean,false) THEN PERFORM _game_shuffle_deck(g); END IF;
     PERFORM _game_log(g,format('%s: нет допустимой цели',_game_effect_label(effect->>'code')));
     UPDATE game_effect_resolution SET pending = NULL, chooser = NULL, deadline = NULL WHERE id_game = g;
@@ -453,20 +492,53 @@ BEGIN
     RETURN true;
 END $$;
 
-CREATE OR REPLACE FUNCTION _game_event(g_user uuid, g bigint, action text, turn_no bigint,
-                                       card bigint, target bigint)
+-- A player who leaves keeps their seat for history but no longer takes turns.
+CREATE OR REPLACE FUNCTION _game_leave_player(g bigint, player_id bigint)
+RETURNS void LANGUAGE plpgsql AS $$
+DECLARE t game_turn_action_state%ROWTYPE; r game_effect_resolution%ROWTYPE; card_id bigint;
+BEGIN
+    IF _api_player_disqualified(g,player_id) OR api_winner(g) IS NOT NULL THEN RETURN; END IF;
+    SELECT * INTO t FROM game_turn_action_state WHERE id_game = g FOR UPDATE;
+    SELECT * INTO r FROM game_effect_resolution WHERE id_game = g FOR UPDATE;
+    UPDATE players SET disqualified_at = clock_timestamp(), disqualification_reason = 'left'
+    WHERE id_game = g AND id_player = player_id AND disqualified_at IS NULL;
+    FOR card_id IN SELECT id_card FROM player_cards WHERE id_player = player_id AND NOT is_public LOOP
+        PERFORM sp_move_card(NULL,card_id,'discard');
+    END LOOP;
+    PERFORM _game_log(g,format('Игрок #%s вышел из партии',player_id));
+    IF _api_active_player_count(g) <= 1 THEN
+        DELETE FROM game_effect_resolution WHERE id_game = g;
+        PERFORM _api_mark_game_finished(g);
+        RETURN;
+    END IF;
+    IF t.id_player = player_id THEN
+        DELETE FROM game_effect_resolution WHERE id_game = g;
+        PERFORM _game_advance_turn(g,t.id_player,t.turn_number);
+    ELSIF r.chooser = player_id AND r.pending IS NOT NULL THEN
+        UPDATE game_effect_resolution SET pending = NULL, chooser = NULL, deadline = NULL WHERE id_game = g;
+        PERFORM _game_run(g);
+    ELSE
+        PERFORM _game_revalidate_pending(g);
+    END IF;
+END $$;
+
+CREATE OR REPLACE FUNCTION _game_event_v3(g_user uuid, g bigint, action text, turn_no bigint,
+                                          card bigint, target bigint, chosen_player bigint)
 RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE
     game games%ROWTYPE; t game_turn_action_state%ROWTYPE; r game_effect_resolution%ROWTYPE;
     actor bigint; template bigint; program jsonb; effect jsonb; job jsonb; jobs jsonb := '[]';
     enter_jobs jsonb; candidates jsonb; chosen jsonb; ord bigint; selected_owner bigint;
-    stable_card boolean; hand_size integer; i integer;
+    stable_card boolean; category text; hand_size integer; i integer;
 BEGIN
     SELECT * INTO game FROM games WHERE id_game = g FOR UPDATE;
     IF NOT FOUND THEN RETURN jsonb_build_object('error','not_found'); END IF;
     SELECT id_player INTO actor FROM players WHERE id_game = g AND user_id = g_user;
     IF actor IS NULL THEN RETURN jsonb_build_object('error','forbidden'); END IF;
     IF NOT game.move_status THEN RETURN jsonb_build_object('error','game_not_started'); END IF;
+    IF action IS DISTINCT FROM 'choose' AND chosen_player IS NOT NULL THEN
+        RETURN jsonb_build_object('error','invalid_target');
+    END IF;
     SELECT * INTO t FROM game_turn_action_state WHERE id_game = g FOR UPDATE;
     IF NOT FOUND THEN RETURN jsonb_build_object('error','turn_state_missing'); END IF;
     IF _game_expire_choice(g,clock_timestamp()) THEN RETURN jsonb_build_object('error','choice_expired'); END IF;
@@ -487,7 +559,22 @@ BEGIN
             RETURN jsonb_build_object('error','no_pending_choice');
         END IF;
         job := r.pending;
-        IF job ? 'order' THEN
+        IF job ? 'place_downgrade' THEN
+            IF target IS NOT NULL OR chosen_player IS NULL OR NOT EXISTS (
+                SELECT 1 FROM jsonb_array_elements(_game_downgrade_targets(g,actor)) p
+                WHERE (p->>'id')::bigint = chosen_player
+            ) THEN RETURN jsonb_build_object('error','invalid_target'); END IF;
+            jobs := _game_move((job->>'source')::bigint,chosen_player,'stable');
+        ELSIF COALESCE((job->>'select_player')::boolean,false) THEN
+            effect := job->'effect';
+            IF target IS NOT NULL OR chosen_player IS NULL OR NOT EXISTS (
+                SELECT 1 FROM jsonb_array_elements(_game_opponents(g,(job->>'actor')::bigint,effect)) p
+                WHERE (p->>'id')::bigint = chosen_player
+            ) THEN RETURN jsonb_build_object('error','invalid_target'); END IF;
+            effect := effect || jsonb_build_object('side','selected','selected_player',chosen_player);
+            jobs := jsonb_build_array((job - 'select_player') || jsonb_build_object('effect',effect));
+        ELSIF job ? 'order' THEN
+            IF chosen_player IS NOT NULL THEN RETURN jsonb_build_object('error','invalid_target'); END IF;
             IF target IS NULL OR target < 1 OR target > jsonb_array_length(job->'order') THEN
                 RETURN jsonb_build_object('error','invalid_target');
             END IF;
@@ -499,6 +586,15 @@ BEGIN
         ELSE
             effect := job->'effect';
             candidates := _game_candidates(g,(job->>'actor')::bigint,effect);
+            IF effect->>'side' = 'opponent' AND (
+                chosen_player IS NULL OR NOT EXISTS (
+                    SELECT 1 FROM jsonb_array_elements(candidates) v
+                    WHERE (v->>'id')::bigint = target AND (v->>'owner')::bigint = chosen_player
+                )
+            ) THEN RETURN jsonb_build_object('error','invalid_target'); END IF;
+            IF effect->>'side' IS DISTINCT FROM 'opponent' AND chosen_player IS NOT NULL THEN
+                RETURN jsonb_build_object('error','invalid_target');
+            END IF;
             IF NOT EXISTS (SELECT 1 FROM jsonb_array_elements(candidates) v WHERE (v->>'id')::bigint = target) THEN
                 RETURN jsonb_build_object('error','invalid_target');
             END IF;
@@ -537,9 +633,9 @@ BEGIN
     END IF;
     IF _game_play_blocked(g,actor,card) THEN RETURN jsonb_build_object('error','card_restricted'); END IF;
     program := _game_program(card);
-    -- Preserve the existing direct selection for theft cards.
+    -- Cards restricted to the next player retain their direct selection.
     SELECT e INTO effect FROM jsonb_array_elements(program) e WHERE e->>'code' = 'STEAL_FROM_STABLE' LIMIT 1;
-    IF effect IS NOT NULL THEN
+    IF effect IS NOT NULL AND COALESCE(effect->>'side','next') <> 'opponent' THEN
         candidates := _game_candidates(g,actor,effect);
         IF target IS NULL AND jsonb_array_length(candidates) > 0 THEN
             RETURN jsonb_build_object('error','target_required');
@@ -553,16 +649,20 @@ BEGIN
             ) THEN RETURN jsonb_build_object('error','stable_protected'); END IF;
             RETURN jsonb_build_object('error','invalid_target');
         END IF;
+    ELSIF effect IS NOT NULL AND target IS NOT NULL THEN
+        RETURN jsonb_build_object('error','invalid_target');
     END IF;
-    SELECT EXISTS (SELECT 1 FROM template_mechanics tm JOIN mechanics m USING(id_mechanic)
-        WHERE tm.id_card_template = template AND m.mechanic_name IN
-        ('COUNT_AS_UNICORN','PROTECT_STABLE','EXTRA_ACTION','RESTRICT_CARD_PLAY',
-         'TRIGGER_ON_TURN_START','TRIGGER_ON_ENTER_STABLE','TRIGGER_ON_LEAVE_STABLE')) INTO stable_card;
+    IF chosen_player IS NOT NULL THEN RETURN jsonb_build_object('error','invalid_target'); END IF;
+    category := _template_card_category(template);
+    stable_card := category IN ('baby_unicorn','unicorn','upgrade');
     INSERT INTO game_effect_resolution(id_game,auto_finish) VALUES(g,true);
     UPDATE game_turn_action_state SET actions_used = actions_used + 1 WHERE id_game = g;
     enter_jobs := _game_move(card,CASE WHEN stable_card THEN actor END,CASE WHEN stable_card THEN 'stable' ELSE 'discard' END);
+    IF category = 'downgrade' THEN
+        jobs := jsonb_build_array(jsonb_build_object('actor',actor,'source',card,'place_downgrade',true));
+    END IF;
     FOR effect IN SELECT e FROM jsonb_array_elements(program) WITH ORDINALITY AS x(e,n)
-        WHERE e->>'code' NOT IN ('PROTECT_STABLE','RESTRICT_CARD_PLAY','EXTRA_ACTION','COUNT_AS_UNICORN',
+        WHERE category <> 'downgrade' AND e->>'code' NOT IN ('PROTECT_STABLE','RESTRICT_CARD_PLAY','EXTRA_ACTION','COUNT_AS_UNICORN',
             'TRIGGER_ON_TURN_START','TRIGGER_ON_ENTER_STABLE','TRIGGER_ON_LEAVE_STABLE') ORDER BY n
     LOOP
         job := jsonb_build_object('actor',actor,'source',card,'effect',effect);
@@ -579,8 +679,8 @@ BEGIN
     RETURN '{}'::jsonb;
 END $$;
 
-CREATE OR REPLACE FUNCTION api_game_event_v2(p_user_id uuid, p_game_id bigint, p_action text, p_turn bigint,
-    p_card_id bigint, p_target_id bigint, p_request_id text)
+CREATE OR REPLACE FUNCTION api_game_event_v3(p_user_id uuid, p_game_id bigint, p_action text, p_turn bigint,
+    p_card_id bigint, p_target_id bigint, p_request_id text, p_player_id bigint)
 RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE actor bigint; prior jsonb; payload jsonb; result jsonb;
 BEGIN
@@ -591,6 +691,7 @@ BEGIN
             THEN 'forbidden' ELSE 'not_found' END);
     END IF;
     payload := jsonb_build_array(p_action,p_turn,p_card_id,p_target_id);
+    IF p_player_id IS NOT NULL THEN payload := payload || jsonb_build_array(p_player_id); END IF;
     IF p_request_id IS NOT NULL THEN
         SELECT r.payload INTO prior FROM game_event_receipts r
         WHERE r.id_game = p_game_id AND r.id_player = actor AND r.request_id = p_request_id;
@@ -599,12 +700,18 @@ BEGIN
             RETURN jsonb_build_object('error','request_conflict');
         END IF;
     END IF;
-    result := _game_event(p_user_id,p_game_id,p_action,p_turn,p_card_id,p_target_id);
+    result := _game_event_v3(p_user_id,p_game_id,p_action,p_turn,p_card_id,p_target_id,p_player_id);
     IF p_request_id IS NOT NULL AND NOT result ? 'error' THEN
         INSERT INTO game_event_receipts VALUES(p_game_id,actor,p_request_id,payload);
     END IF;
     RETURN result;
 END $$;
+
+CREATE OR REPLACE FUNCTION api_game_event_v2(p_user_id uuid, p_game_id bigint, p_action text, p_turn bigint,
+    p_card_id bigint, p_target_id bigint, p_request_id text)
+RETURNS jsonb LANGUAGE sql AS $$
+    SELECT api_game_event_v3(p_user_id,p_game_id,p_action,p_turn,p_card_id,p_target_id,p_request_id,NULL)
+$$;
 
 CREATE OR REPLACE FUNCTION api_game_event(p_user_id uuid, p_game_id bigint, p_action text,
     p_turn bigint, p_card_id bigint DEFAULT NULL, p_target_id bigint DEFAULT NULL)
@@ -616,8 +723,17 @@ CREATE OR REPLACE FUNCTION _game_card_view(card bigint) RETURNS jsonb
 LANGUAGE sql STABLE AS $$
     SELECT jsonb_build_object('card_id',c.id_card,'template_id',c.id_card_template,
         'name',t.card_name,'description',t.card_description,'img_link',t.img_link,
-        'mechanics',_template_mechanics(c.id_card_template))
+        'category',_template_card_category(t.id_card_template),
+        'mechanics',_template_mechanics(c.id_card_template),'effect_program',_game_program(c.id_card))
     FROM cards c JOIN card_templates t USING(id_card_template) WHERE c.id_card = card
+$$;
+
+-- Enrich only cards already visible in the snapshot.
+CREATE OR REPLACE FUNCTION _game_enrich_cards(cards_view jsonb) RETURNS jsonb
+LANGUAGE sql STABLE AS $$
+    SELECT COALESCE(jsonb_agg(e || _game_card_view((e->>'card_id')::bigint) ORDER BY ord),'[]'::jsonb)
+    FROM jsonb_array_elements(CASE WHEN jsonb_typeof(cards_view) = 'array' THEN cards_view ELSE '[]' END)
+      WITH ORDINALITY AS x(e,ord)
 $$;
 
 CREATE OR REPLACE FUNCTION _game_pending_view(g bigint, viewer bigint)
@@ -630,6 +746,16 @@ BEGIN
         RETURN jsonb_build_object('waiting_for',r.chooser,'deadline',r.deadline);
     END IF;
     job := r.pending;
+    IF job ? 'place_downgrade' THEN
+        RETURN jsonb_build_object('kind','player','code','PLACE_DOWNGRADE',
+            'options',_game_downgrade_targets(g,(job->>'actor')::bigint),
+            'deadline',r.deadline,'waiting_for',r.chooser);
+    END IF;
+    IF COALESCE((job->>'select_player')::boolean,false) THEN
+        RETURN jsonb_build_object('kind','player','code',job->'effect'->>'code',
+            'options',_game_opponents(g,(job->>'actor')::bigint,job->'effect'),
+            'deadline',r.deadline,'waiting_for',r.chooser);
+    END IF;
     IF job ? 'order' THEN
         SELECT COALESCE(jsonb_agg(jsonb_build_object('id',ord,'label',
             COALESCE(t.card_name,'Эффект') || ' · ' || _game_effect_label(e->'effect'->>'code'),
@@ -640,6 +766,14 @@ BEGIN
         RETURN jsonb_build_object('kind','order','options',options,'deadline',r.deadline,'waiting_for',r.chooser);
     END IF;
     options := _game_candidates(g,(job->>'actor')::bigint,job->'effect');
+    IF job->'effect'->>'side' = 'opponent' THEN
+        SELECT COALESCE(jsonb_agg(jsonb_build_object('id',e->'id','label',e->>'label',
+            'owner',e->'owner','card',_game_card_view((e->>'id')::bigint))),'[]'::jsonb)
+        INTO v FROM jsonb_array_elements(options) e;
+        RETURN jsonb_build_object('kind','player_card','code',job->'effect'->>'code',
+            'players',_game_opponents(g,(job->>'actor')::bigint,job->'effect'),
+            'options',v,'deadline',r.deadline,'waiting_for',r.chooser);
+    END IF;
     SELECT COALESCE(jsonb_agg(jsonb_build_object('id',e->'id','label',e->>'label',
         'card',_game_card_view((e->>'id')::bigint))),'[]'::jsonb)
     INTO v FROM jsonb_array_elements(options) e;
@@ -653,6 +787,15 @@ DECLARE s jsonb; choice jsonb; viewer bigint; available jsonb;
 BEGIN
     s := _api_base_game_state(p_user_id,p_game_id);
     IF s IS NULL OR s ? 'error' THEN RETURN s; END IF;
+    s := jsonb_set(s,'{discard}',_game_enrich_cards(s->'discard'));
+    s := jsonb_set(s,'{players}',(
+        SELECT COALESCE(jsonb_agg(
+            jsonb_set(jsonb_set(p,'{stable}',_game_enrich_cards(p->'stable')),
+                '{hand}',CASE WHEN jsonb_typeof(p->'hand') = 'array'
+                    THEN _game_enrich_cards(p->'hand') ELSE 'null'::jsonb END)
+            ORDER BY ord),'[]'::jsonb)
+        FROM jsonb_array_elements(s->'players') WITH ORDINALITY AS x(p,ord)
+    ));
     viewer := (s->>'self_player_id')::bigint;
     s := s || jsonb_build_object('effect_log', COALESCE((
         SELECT jsonb_agg(message ORDER BY id DESC) FROM (
@@ -666,8 +809,8 @@ BEGIN
     END IF;
     SELECT COALESCE(jsonb_agg(
         e || jsonb_build_object(
-            'needs_target', steal.effect IS NOT NULL,
-            'targets', CASE WHEN steal.effect IS NOT NULL
+            'needs_target', steal.effect IS NOT NULL AND COALESCE(steal.effect->>'side','next') <> 'opponent',
+            'targets', CASE WHEN steal.effect IS NOT NULL AND COALESCE(steal.effect->>'side','next') <> 'opponent'
                 THEN _game_candidates(p_game_id,viewer,steal.effect) ELSE '[]'::jsonb END
         ) ORDER BY (e->>'card_id')::bigint
     ),'[]'::jsonb) INTO available

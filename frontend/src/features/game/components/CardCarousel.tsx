@@ -192,7 +192,7 @@ export function CardCarousel({ cards, index, onChange }: Props) {
           onClick={() => goTo(index - 1)}
           aria-label="Предыдущая карта"
         >
-          ←
+          <Icon name="back" />
         </button>
         <strong>
           {index + 1} / {cards.length}
@@ -203,9 +203,10 @@ export function CardCarousel({ cards, index, onChange }: Props) {
           onClick={() => goTo(index + 1)}
           aria-label="Следующая карта"
         >
-          →
+          <Icon name="next" />
         </button>
       </div>
     </>
   );
 }
+import { Icon } from '../../../core/ui/Icon';

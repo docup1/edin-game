@@ -101,7 +101,7 @@ export default await createHonoServer<RequestContextEnv>({
       // which the adapter's public-file handler doesn't strip. Serve them under the prefix
       // so they don't fall through to the RR catch-all error page.
       // Not content-hashed, so no immutable cache header here.
-      for (const prefix of ['/id/images/*', '/id/favicons/*']) {
+      for (const prefix of ['/id/images/*', '/id/favicons/*', '/id/icons/*']) {
         app.use(
           prefix,
           serveStatic({

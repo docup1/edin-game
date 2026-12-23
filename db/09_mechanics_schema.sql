@@ -8,11 +8,16 @@ BEGIN
 END $$;
 
 ALTER TABLE card_templates ADD COLUMN IF NOT EXISTS effect_program jsonb;
+ALTER TABLE card_templates ADD COLUMN IF NOT EXISTS card_category text;
+ALTER TABLE card_templates DROP CONSTRAINT IF EXISTS ck_card_category;
+ALTER TABLE card_templates ADD CONSTRAINT ck_card_category CHECK (
+    card_category IS NULL OR card_category IN ('baby_unicorn','unicorn','spell','upgrade','downgrade')
+);
 ALTER TABLE players DROP CONSTRAINT IF EXISTS ck_player_disqualification;
 ALTER TABLE players ADD CONSTRAINT ck_player_disqualification CHECK (
     (disqualified_at IS NULL AND disqualification_reason IS NULL)
     OR (disqualified_at IS NOT NULL AND disqualification_reason IS NOT NULL
-        AND disqualification_reason IN ('turn_timeout', 'choice_timeout'))
+        AND disqualification_reason IN ('turn_timeout', 'choice_timeout', 'left'))
 );
 
 CREATE TABLE IF NOT EXISTS game_deck_order (
@@ -55,3 +60,46 @@ CREATE TABLE IF NOT EXISTS game_event_receipts (
 );
 
 ALTER TABLE game_effect_resolution ADD COLUMN IF NOT EXISTS draw_after_start boolean NOT NULL DEFAULT false;
+
+-- Admin-created cards use these defaults when no explicit program is stored.
+CREATE OR REPLACE FUNCTION _game_default_effect(code text) RETURNS jsonb
+LANGUAGE sql IMMUTABLE AS $$
+    SELECT CASE
+      WHEN code IN ('TRIGGER_ON_TURN_START','TRIGGER_ON_ENTER_STABLE','TRIGGER_ON_LEAVE_STABLE')
+        THEN jsonb_build_object('code',code,'effect',jsonb_build_object('code','DRAW_FROM_DECK','count',1))
+      WHEN code = 'RESTRICT_CARD_PLAY' THEN jsonb_build_object('code',code,'blocked_code','STEAL_FROM_STABLE')
+      WHEN code IN ('MOVE_TO_DECK','MOVE_TO_DISCARD','RETURN_TO_HAND','DESTROY_IN_STABLE','STEAL_FROM_STABLE')
+        THEN jsonb_build_object('code',code,'zone','stable','side','next','position','top')
+      WHEN code IN ('MOVE_TO_HAND','MOVE_TO_STABLE') THEN jsonb_build_object('code',code,'zone','discard','side','any')
+      WHEN code = 'SACRIFICE_FROM_STABLE' THEN jsonb_build_object('code',code,'zone','stable','side','self')
+      WHEN code IN ('DISCARD_FROM_HAND','SKIP_PLAYER_TURN') THEN jsonb_build_object('code',code,'side','next')
+      WHEN code IN ('SEARCH_IN_DECK','SEARCH_IN_DISCARD') THEN jsonb_build_object('code',code,'filter','unicorn')
+      ELSE jsonb_build_object('code',code) END
+$$;
+
+-- Resolve the same program for catalog templates and game instances.
+CREATE OR REPLACE FUNCTION _template_effect_program(template_id bigint) RETURNS jsonb
+LANGUAGE sql STABLE AS $$
+    SELECT COALESCE(t.effect_program, (
+        SELECT COALESCE(jsonb_agg(_game_default_effect(m.mechanic_name::text)
+                                   ORDER BY m.id_mechanic),'[]'::jsonb)
+        FROM template_mechanics tm JOIN mechanics m USING(id_mechanic)
+        WHERE tm.id_card_template = t.id_card_template
+          AND m.mechanic_name <> 'COUNT_AS_UNICORN'
+    )) FROM card_templates t WHERE t.id_card_template = template_id
+$$;
+
+-- Older and admin-created templates may not have an explicit category.
+CREATE OR REPLACE FUNCTION _template_card_category(template_id bigint) RETURNS text
+LANGUAGE sql STABLE AS $$
+    SELECT COALESCE(t.card_category, CASE
+        WHEN EXISTS (SELECT 1 FROM template_mechanics tm JOIN mechanics m USING(id_mechanic)
+            WHERE tm.id_card_template = t.id_card_template AND m.mechanic_name = 'COUNT_AS_UNICORN')
+        THEN CASE WHEN t.card_name LIKE 'Малыш: %' THEN 'baby_unicorn' ELSE 'unicorn' END
+        WHEN EXISTS (SELECT 1 FROM template_mechanics tm JOIN mechanics m USING(id_mechanic)
+            WHERE tm.id_card_template = t.id_card_template AND m.mechanic_name IN
+              ('PROTECT_STABLE','EXTRA_ACTION','RESTRICT_CARD_PLAY','TRIGGER_ON_TURN_START',
+               'TRIGGER_ON_ENTER_STABLE','TRIGGER_ON_LEAVE_STABLE')) THEN 'upgrade'
+        ELSE 'spell' END)
+    FROM card_templates t WHERE t.id_card_template = template_id
+$$;

@@ -3,3 +3,7 @@
 .DS_Store
 .playwright-cli/
 .playwright-mcp/
+
+# Playwright artifacts
+frontend/test-results/
+frontend/playwright-report/

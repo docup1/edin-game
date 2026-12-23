@@ -97,7 +97,7 @@ export function AccountPage() {
   return (
     <main className="page">
       <Link className="back-link" to={returnTo}>
-        ← Назад
+        <Icon name="back" /> Назад
       </Link>
       <div className="page-heading">
         <h1>

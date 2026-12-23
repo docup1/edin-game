@@ -4,9 +4,8 @@ export function AppShell() {
   return (
     <>
       <header className="topbar">
-        <Link className="brand" to="/">
+        <Link className="brand" to="/" aria-label="На главную">
           <img src="/art/edin.webp" alt="" />
-          Единорожий переполох
         </Link>
         <AccountButton />
       </header>

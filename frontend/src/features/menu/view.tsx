@@ -1,3 +1,4 @@
+import './title.css';
 import { Icon } from '../../core/ui/Icon';
 import { AccountButton } from '../../app/Account';
 import { Link } from 'react-router';
@@ -8,10 +9,9 @@ export function MenuView({ panel, setPanel }: ReturnType<typeof useMenuControlle
   return (
     <div className="menu-page">
       <header className="topbar">
-        <strong className="brand">
+        <Link className="brand" to="/" aria-label="На главную">
           <img src="/art/edin.webp" alt="" />
-          Единорожий переполох
-        </strong>
+        </Link>
         <AccountButton />
       </header>
       <main className="menu-content">

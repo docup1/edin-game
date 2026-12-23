@@ -36,7 +36,7 @@ BEGIN
     SELECT c.id_card INTO card FROM cards c
     JOIN template_mechanics tm USING(id_card_template) JOIN mechanics m USING(id_mechanic)
     WHERE c.id_game = gid AND m.mechanic_name = 'STEAL_FROM_STABLE'
-      AND NOT EXISTS (SELECT 1 FROM player_cards pc WHERE pc.id_card = c.id_card) LIMIT 1;
+      AND _game_program(c.id_card) @> '[{"code":"STEAL_FROM_STABLE","side":"next"}]' LIMIT 1;
     PERFORM sp_move_card(host, card, 'hand');
     SELECT id_card INTO target FROM player_cards WHERE id_player = guest AND is_public LIMIT 1;
     result := api_game_event(u1, gid, 'play', 1, card, NULL);
@@ -45,9 +45,7 @@ BEGIN
     END IF;
     SELECT c.id_card INTO shield FROM cards c
     JOIN template_mechanics tm USING(id_card_template) JOIN mechanics m USING(id_mechanic)
-    WHERE c.id_game = gid AND m.mechanic_name = 'PROTECT_STABLE'
-      AND NOT EXISTS (SELECT 1 FROM player_cards pc WHERE pc.id_card = c.id_card)
-      AND NOT EXISTS (SELECT 1 FROM discard d WHERE d.id_card = c.id_card) LIMIT 1;
+    WHERE c.id_game = gid AND m.mechanic_name = 'PROTECT_STABLE' LIMIT 1;
     PERFORM sp_move_card(guest, shield, 'stable');
     result := api_get_game_state(u1, gid);
     IF NOT EXISTS (

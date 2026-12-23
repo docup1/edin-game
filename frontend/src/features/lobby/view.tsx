@@ -19,9 +19,9 @@ export function LobbyView({
   joinGame,
 }: ReturnType<typeof useLobbyController>) {
   return (
-    <main className="page">
+    <main className="page games-page">
       <Link className="back-link" to="/">
-        ← На главную
+        <Icon name="back" /> На главную
       </Link>
       <div className="page-heading">
         <h1>

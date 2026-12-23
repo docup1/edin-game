@@ -41,9 +41,9 @@ export default defineConfig(() => {
             /^\/id\/app\/(?!.*\.data(\?|$)).*\..*(\?.*)?$/,
             /^\/id\/@.+$/,
             /^\/id\/node_modules\/.*/,
-            // Public assets (public/images, public/favicons) carry the /id base too; route
+            // Public assets carry the /id base too; route
             // them to Vite's publicDir instead of the RR catch-all (which SSRs an error page).
-            /^\/id\/(images|favicons)\/.+/,
+            /^\/id\/(images|favicons|icons)\/.+/,
           ],
         },
       }),

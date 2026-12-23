@@ -32,13 +32,18 @@
   --spacing-boxShadowY: 4px;
   --spacing-reverseBoxShadowX: -4px;
   --spacing-reverseBoxShadowY: -4px;
-  --radius-base: 5px;
+  --radius-base: var(--ui-radius-md);
+  --radius-panel: var(--ui-radius-lg);
   --shadow-shadow: var(--shadow);
   --font-weight-base: 400;
   --font-weight-heading: 700;
 }
 
 :root {
+  --ui-radius-sm: 4px;
+  --ui-radius-md: 8px;
+  --ui-radius-lg: 12px;
+  --ui-radius-round: 999px;
   --background: #ffffff;
   --secondary-background: oklch(100% 0 0);
   --foreground: oklch(0% 0 0);
@@ -118,7 +123,7 @@
     @apply mt-1 text-sm;
   }
   .neo-panel {
-    @apply rounded-base border-2 border-border bg-secondary-background p-5 shadow-shadow;
+    @apply rounded-panel border-2 border-border bg-secondary-background p-5 shadow-shadow;
   }
   .neo-button {
     @apply inline-flex min-h-11 items-center justify-center rounded-base border-2 border-border bg-secondary-background px-4 py-2 text-center font-medium text-foreground no-underline shadow-shadow focus-visible:outline-2 focus-visible:outline-offset-2;
@@ -319,7 +324,7 @@
   min-width: 145px;
   padding: 8px;
   border: 2px solid #000;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: #fff;
   box-shadow: 4px 4px 0 #000;
   z-index: 1;
@@ -359,7 +364,7 @@
   height: 29px;
   margin: 0 -2px;
   border: 2px solid #000;
-  border-radius: 3px;
+  border-radius: var(--ui-radius-sm);
   background: var(--background);
 }
 .table-center {
@@ -384,7 +389,7 @@
   height: 104px;
   background: white;
   border: 2px solid #000;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   box-shadow: 4px 4px 0 #000;
 }
 .pile span {
@@ -422,7 +427,7 @@
   display: inline-block;
   margin-left: 12px;
   border: 2px solid #000;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   padding: 2px 9px;
 }
 .hand-actions {
@@ -910,7 +915,7 @@
   margin: 0;
   padding: 12px;
   border: 2px solid #000;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: white;
 }
 .invite-panel .room-form {
@@ -933,7 +938,7 @@
   border: 2px solid #000;
   background: white;
   padding: 5px 8px;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
 }
 .room-player-grid {
   display: grid;
@@ -949,7 +954,7 @@
   justify-content: center;
   gap: 14px;
   border: 2px solid #000;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: white;
   box-shadow: 4px 4px 0 #000;
   text-align: center;
@@ -974,8 +979,14 @@
   background: var(--background);
   border: 2px solid #000;
   padding: 2px 8px;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   font-size: 12px;
+}
+.room-player-roles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 .room-player-status,
 .room-player.empty > span:last-child {
@@ -1015,6 +1026,11 @@
 }
 .room-footer > span {
   font-size: 14px;
+}
+.room-footer .neo-button:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: not-allowed;
 }
 .room-modal-backdrop {
   position: fixed;
@@ -1056,7 +1072,7 @@
   width: 100%;
   min-height: 44px;
   border: 2px solid #000;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   padding: 8px 12px;
   background: white;
   font-weight: 500;
@@ -1267,7 +1283,7 @@
   align-self: flex-start;
   background: var(--card-color);
   border: 1px solid #000;
-  border-radius: 3px;
+  border-radius: var(--ui-radius-sm);
   padding: 2px 5px;
   font-size: 10px;
   line-height: 1.15;
@@ -1351,7 +1367,7 @@
   height: 30px;
   flex: none;
   border: 2px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--ui-radius-round);
   background: #e4e4e4;
   cursor: pointer;
 }
@@ -1574,7 +1590,8 @@ html[data-pref-dark] .avatar {
   position: fixed;
   z-index: 90;
   pointer-events: none;
-  font-size: 19px;
+  width: 22px;
+  height: 22px;
   line-height: 1;
   animation: motion-spark 550ms ease-out both;
 }
@@ -1719,7 +1736,7 @@ body :is(button, a, strong, b, label, input, select, textarea, dt, dd, small, sp
 .rules-tabs button {
   flex: none;
   border: 2px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: var(--secondary-background);
   color: var(--foreground);
   padding: 7px 10px;
@@ -1739,7 +1756,7 @@ body :is(button, a, strong, b, label, input, select, textarea, dt, dd, small, sp
   min-height: 150px;
   padding: 16px;
   border: 2px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: var(--background);
   font-size: 15px;
 }
@@ -1842,7 +1859,7 @@ html[data-pref-dark] .card-details-preview {
 .game-turn-clock {
   padding: 8px 12px;
   border: 2px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: var(--background);
   box-shadow: 3px 3px 0 var(--border);
   font-size: 13px;
@@ -1866,7 +1883,7 @@ html[data-pref-dark] .card-details-preview {
   padding: 10px 16px;
   transform: translateX(-50%);
   border: 2px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: var(--chart-3);
   box-shadow: 3px 3px 0 var(--border);
   text-align: center;
@@ -1900,7 +1917,7 @@ html[data-pref-dark] .card-details-preview {
   width: 100%;
   padding: 10px 12px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: transparent;
   color: var(--foreground);
   text-align: left;
@@ -1940,7 +1957,7 @@ html[data-pref-dark] .game-menu-panel .game-leave {
   gap: 12px;
   padding: 10px 12px;
   border: 2px solid #000;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: #fff;
   color: #000;
   box-shadow: 4px 4px 0 #000;
@@ -1982,7 +1999,7 @@ html[data-pref-dark] .game-menu-panel .game-leave {
   width: min(100%, 480px);
   padding: clamp(24px, 6vw, 40px);
   border: 3px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--ui-radius-md);
   background: var(--background);
   color: var(--foreground);
   box-shadow: 8px 8px 0 var(--border);
@@ -2083,8 +2100,8 @@ html[data-pref-dark] .game-menu-panel .game-leave {
   background: var(--card-color);
   overflow: hidden;
 }
-.game-card > .card-art img,
-.mini-cards .card-art img {
+.game-card > .card-art img:not(.edin-icon),
+.mini-cards .card-art img:not(.edin-icon) {
   display: block;
   width: 100%;
   height: 100%;
@@ -2460,7 +2477,7 @@ html[data-pref-dark] .game-menu-panel .game-leave {
   align-items: center;
   justify-content: center;
   border: 2px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--ui-radius-round);
   background: var(--main);
   font-weight: 700;
 }
@@ -2479,7 +2496,7 @@ html[data-pref-dark] .game-menu-panel .game-leave {
   gap: 1rem;
   padding: 0.85rem 1rem;
   border: 2px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: var(--secondary-background);
   color: var(--foreground);
   text-decoration: none;
@@ -2547,6 +2564,27 @@ html[data-pref-dark] .game-menu-panel .game-leave {
   vertical-align: -0.2em;
   flex: none;
 }
+html[data-pref-dark] .edin-icon {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+.card-symbol .edin-icon {
+  width: 100%;
+  height: 100%;
+}
+.type-band .card-type-icon {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: middle;
+}
+.printed-card .type-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+}
+.card-placeholder .edin-icon { width: 55%; height: 55%; }
+.icon-credits { margin-top: 1rem; font-size: .85rem; }
+.icon-credits a { text-decoration: underline; }
 .neo-button:has(.edin-icon),
 .game-menu-panel a {
   gap: 0.55em;
@@ -2609,19 +2647,15 @@ html[data-pref-dark] .menu-page {
 }
 .menu-content h1 {
   font:
-    1000 clamp(28px, min(9.7vw, 6.6dvh), 50px)/0.98 system-ui,
-    sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -0.055em;
-  color: white;
-  transform: rotate(-3deg);
-  -webkit-text-stroke: 0.13em #120e1b;
-  paint-order: stroke fill;
-  text-shadow: 0 0.105em #120e1b;
+    400 clamp(28px, min(9.7vw, 6.6dvh), 50px)/0.98 var(--font-display);
+  color: var(--foreground);
 }
 .menu-content h1 em {
   display: block;
   font-style: normal;
+  color: #805000;
+}
+html[data-pref-dark] .menu-content h1 em {
   color: #ffdf36;
 }
 .menu-content > p {
@@ -3047,16 +3081,14 @@ html[data-world]:not([data-world-off]) .room-page {
 html[data-world]:not([data-world-off]) .menu-page {
   background-image: radial-gradient(ellipse at center, var(--background) 0%, transparent 65%);
 }
-html[data-world]:not([data-world-off]) .menu-content > p,
-html[data-world]:not([data-world-off]) .room-section-heading,
-html[data-world]:not([data-world-off]) .room-sidebar {
+html[data-world]:not([data-world-off]) .menu-content > p {
   background: var(--secondary-background);
-  border-radius: 6px;
+  border-radius: var(--ui-radius-md);
   padding: 8px 12px;
 }
 html[data-world]:not([data-world-off]) :is(.page, .settings-page, .information-page) {
   background: color-mix(in srgb, var(--background) 94%, transparent);
-  border-radius: 8px;
+  border-radius: var(--ui-radius-md);
 }
 html[data-pref-dark][data-world]:not([data-world-off]) body {
   --world-wash: #151b2a80;
@@ -3077,6 +3109,28 @@ html[data-pref-contrast][data-world]:not([data-world-off]) body {
       center,
       center bottom;
   }
+}
+
+/* Keep the scenery visible beneath a full-screen wash on these pages. */
+html[data-world]:not([data-world-off]) body:has(:is(.settings-page, .information-page, .room-page, .games-page)) {
+  --world-wash: #ffffffb8;
+  background-image: linear-gradient(var(--world-wash), var(--world-wash)), var(--world-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+html[data-world]:not([data-world-off]) :is(.settings-page, .information-page, .room-page, .games-page) {
+  background: transparent;
+  border-radius: 0;
+}
+html[data-pref-dark][data-world]:not([data-world-off])
+  body:has(:is(.settings-page, .information-page, .room-page, .games-page)) {
+  --world-wash: #ffffff26;
+  background-image:
+    linear-gradient(var(--world-wash), var(--world-wash)),
+    linear-gradient(#151b2a80, #151b2a80),
+    var(--world-image);
 }
 @media (max-width: 700px) {
   html[data-world='rainbow'] {
@@ -3123,7 +3177,7 @@ html[data-pref-contrast][data-world]:not([data-world-off]) body {
   padding: .75rem 1rem;
   margin-top: .75rem;
   border: 2px solid var(--border);
-  border-radius: .75rem;
+  border-radius: var(--ui-radius-lg);
   background: var(--secondary-background);
   color: var(--foreground);
 }
@@ -3132,7 +3186,7 @@ html[data-pref-contrast][data-world]:not([data-world-off]) body {
   color: var(--foreground);
   background: var(--secondary-background);
   border: 2px solid currentColor;
-  border-radius: 1rem;
+  border-radius: var(--ui-radius-lg);
   padding: 1.25rem;
   box-shadow: 0 6px 0 rgb(35 22 49 / 35%);
 }
@@ -3144,6 +3198,82 @@ html[data-pref-contrast][data-world]:not([data-world-off]) body {
   z-index: 30;
 }
 
+.game-opponent-options {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  width: min(46rem, 100%);
+  margin: clamp(2rem, 9vh, 6rem) auto;
+}
+.game-choice-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  pointer-events: none;
+  background: var(--background);
+}
+.game-choice-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .8;
+}
+html[data-pref-dark] .game-choice-backdrop img { opacity: .4; }
+html[data-pref-contrast] .game-choice-backdrop img { opacity: .15; }
+.game-choice-backdrop + .card-browser-select { background: transparent; }
+.game-choice-backdrop + .card-browser-select .viewer-header {
+  background: var(--background);
+  border: 2px solid var(--border);
+  border-radius: var(--ui-radius-lg);
+  padding: .8rem 1rem;
+}
+.game-opponent-options .neo-button {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  text-align: left;
+  min-height: 4.5rem;
+}
+.game-opponent-options small { margin-left: auto; }
+.game-opponent-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: #f5ca79;
+  color: #14111c;
+}
+
+.player-avatar-image {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--secondary-background);
+  color: var(--foreground);
+  font-weight: 800;
+  line-height: 1;
+}
+.player-avatar-image img { width: 100%; height: 100%; object-fit: cover; }
+.room-player .player-avatar-image { width: 50px; height: 50px; }
+.table-wrap .seat-name .player-avatar-image {
+  width: min(5cqw, 25px);
+  height: min(5cqw, 25px);
+  border-width: clamp(1px, .4cqw, 2px);
+  font-size: min(2.4cqw, 12px);
+}
+.table-wrap .seat-name strong { overflow: hidden; text-overflow: ellipsis; }
+.table-wrap .seat[data-current] { outline: 2px solid #e8ad29; outline-offset: 2px; }
+.seat-self-badge { font-size: .75em; font-weight: 800; }
+.game-effect-entry { display: flex; align-items: center; gap: .5rem; }
+.game-effect-entry .player-avatar-image { width: 1.8rem; height: 1.8rem; font-size: .7rem; }
+
 .game-effect-log { max-height: 55vh; overflow: auto; display: grid; gap: .5rem; }
 
 .game-choice-search {
@@ -3153,5 +3283,154 @@ html[data-pref-contrast][data-world]:not([data-world-off]) body {
   color: var(--foreground);
   padding: .5rem;
   margin-bottom: .75rem;
-  border-radius: .5rem;
+  border-radius: var(--ui-radius-md);
+}
+
+/* Card viewing and effect selection share the same layout. */
+.card-browser-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding-top: 1rem;
+}
+.card-browser-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+.card-browser-stage .carousel-track {
+  --carousel-height: clamp(120px, 52dvh, 500px);
+}
+.card-browser-info {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-self: stretch;
+  padding: clamp(.85rem, 1.5vw, 1.4rem);
+  border: 2px solid var(--border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--secondary-background);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.card-browser-info h3 {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 800;
+}
+.card-browser-description { line-height: 1.5; margin: .6rem 0 1.25rem; }
+.card-browser-info h4 { font-weight: 800; margin-bottom: .6rem; }
+.mechanic-list { display: grid; gap: .55rem; }
+.mechanic-tip { min-width: 0; }
+.mechanic-tip-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  max-width: 100%;
+  padding: .4rem .65rem;
+  border: 2px solid var(--border);
+  border-radius: var(--ui-radius-md);
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.mechanic-tip-button:focus-visible {
+  outline: 3px solid var(--main);
+  outline-offset: 3px;
+}
+.mechanic-tip-content {
+  margin-top: .35rem;
+  padding: .65rem .75rem;
+  border-left: 3px solid var(--main);
+  border-radius: var(--ui-radius-sm);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: .9rem;
+  line-height: 1.45;
+  max-height: min(45dvh, 18rem);
+  overflow-y: auto;
+}
+.mechanic-tip-content p + p { margin-top: .45rem; }
+.mechanic-reference {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .85rem;
+  margin-top: 1rem;
+}
+.mechanic-reference article {
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-md);
+}
+.mechanic-reference h3 { display: flex; align-items: center; gap: .55rem; font-weight: 800; }
+.mechanic-reference h3 .edin-icon { width: 2.2rem; height: 2.2rem; }
+.mechanic-tip-button .edin-icon { width: 1.55em; height: 1.55em; }
+.mechanic-reference p { font-size: .95rem; }
+@media (max-width: 760px) {
+  .card-browser { overflow-y: auto; }
+  .card-browser-content { display: flex; flex-direction: column; flex: none; }
+  .card-browser-stage { flex: none; }
+  .card-browser-stage .carousel-track {
+    --carousel-height: clamp(150px, 38dvh, 300px);
+    flex: none;
+    height: calc(var(--carousel-height) + 32px);
+  }
+  .card-browser-info { overflow: visible; }
+}
+
+.deck-open-button {
+  justify-self: start;
+  gap: .55rem;
+  border-radius: var(--ui-radius-md);
+}
+.card-browser {
+  --browser-radius: var(--ui-radius-lg);
+  border-radius: var(--browser-radius);
+}
+.card-browser .viewer-header {
+  border-color: var(--border);
+}
+.card-browser .neo-button,
+.card-browser .mechanic-tip-button {
+  border-radius: var(--ui-radius-md);
+}
+.card-browser-stage .carousel-item {
+  border-radius: var(--browser-radius);
+  overflow: hidden;
+}
+.card-browser-stage .printed-card .starter-art {
+  border-radius: 4cqw;
+}
+.card-browser-info {
+  border-radius: var(--browser-radius);
+}
+.card-browser .mechanic-tip-content {
+  border-radius: var(--ui-radius-md);
+}
+.starter-art .card-symbol {
+  display: grid;
+  place-items: center;
+  width: 65%;
+  height: 75%;
+  font-size: 32cqw;
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px #14111c80);
+  pointer-events: none;
+}
+
+/* Full card illustrations keep their own scene visible in every card view. */
+.card-art .printed-card img.card-illustration {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

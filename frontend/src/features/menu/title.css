@@ -1,0 +1,14 @@
+.menu-page .menu-content h1 {
+  transform: rotate(-3deg);
+}
+
+.menu-page .menu-content h1 em {
+  color: #ffdf36;
+  -webkit-text-stroke: 0.06em #120e1b;
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em #120e1b;
+}
+
+html[data-pref-dark] .menu-page .menu-content h1 em {
+  color: #ffdf36;
+}

@@ -1,0 +1,365 @@
+{
+  "style": "Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks.",
+  "cards": [
+    {
+      "id": 41,
+      "name": "Вихрь колоды",
+      "scene": "A rainbow whirlwind lifts a stack of playing cards off a grassy hill and sends them spiraling upward into the sky.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical unicorn-themed tabletop card game, spell card. Scene: a crooked magical whirlwind pulling playing cards upward into a spiral above a tiny grassy hill, amusing lively motion. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full bleed pastel sky and landscape background. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks. No unicorns."
+    },
+    {
+      "id": 42,
+      "name": "Волшебный карман",
+      "scene": "A mischievous enchanted pocket sewn into a pink cloud spits a bright playing card out into a waiting gloved hand; little stars bounce around.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A mischievous enchanted pocket sewn into a pink cloud spits a bright playing card out into a waiting gloved hand; little stars bounce around. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 43,
+      "name": "Портал в стойло",
+      "scene": "A tiny toy unicorn figurine springs out of a cracked magical portal toward an empty stable stall, scattering sparkles.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A tiny toy unicorn figurine springs out of a cracked magical portal toward an empty stable stall, scattering sparkles. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 44,
+      "name": "Прыжок в сброс",
+      "scene": "A playing card leaps from a wooden stable stall into a funny overflowing purple discard bin, splashing paper stars.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A playing card leaps from a wooden stable stall into a funny overflowing purple discard bin, splashing paper stars. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 45,
+      "name": "Обратный билет",
+      "scene": "A brass return ticket with a rainbow arrow sends a playing card flying back into a surprised open hand.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A brass return ticket with a rainbow arrow sends a playing card flying back into a surprised open hand. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 46,
+      "name": "Звёздный глоток",
+      "scene": "A thirsty little magic potion bottle sips a star from a deck of cards through a curly straw, bright sparkles.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A thirsty little magic potion bottle sips a star from a deck of cards through a curly straw, bright sparkles. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 47,
+      "name": "Чужая очередь",
+      "scene": "A gloved hand passes a fan of cards to another hand, one card comically slips into a discard basket.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A gloved hand passes a fan of cards to another hand, one card comically slips into a discard basket. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 48,
+      "name": "Цена заклинания",
+      "scene": "A tiny magical scales balance a wooden stable stall against a shining spellbook, a card tumbles into a basket.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A tiny magical scales balance a wooden stable stall against a shining spellbook, a card tumbles into a basket. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 49,
+      "name": "Громовая искра",
+      "scene": "A jagged cartoon lightning bolt strikes a floating playing card into harmless confetti above a stable fence.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A jagged cartoon lightning bolt strikes a floating playing card into harmless confetti above a stable fence. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 50,
+      "name": "Ловкая лапка",
+      "scene": "A cheeky raccoon wearing a striped mask tiptoes from a stable carrying a stolen playing card, playful cartoon scene.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A cheeky raccoon wearing a striped mask tiptoes from a stable carrying a stolen playing card, playful cartoon scene. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 51,
+      "name": "Карта сокровищ",
+      "scene": "A rolled treasure map with a magnifying glass reveals a tiny toy unicorn figurine hidden among a stack of playing cards.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A rolled treasure map with a magnifying glass reveals a tiny toy unicorn figurine hidden among a stack of playing cards. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 52,
+      "name": "Поиск в сбросе",
+      "scene": "A detective magnifier examines a funny pile of discarded cards, uncovering a tiny golden toy unicorn figurine.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A detective magnifier examines a funny pile of discarded cards, uncovering a tiny golden toy unicorn figurine. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 53,
+      "name": "Мешок перемешивания",
+      "scene": "A bulging striped magical sack shakes as a spiral of playing cards shuffles in midair above it.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A bulging striped magical sack shakes as a spiral of playing cards shuffles in midair above it. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 54,
+      "name": "Пропуск хода",
+      "scene": "A whimsical hourglass with wings flies over a skipped stepping stone, a floating playing card swooshes past.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A whimsical hourglass with wings flies over a skipped stepping stone, a floating playing card swooshes past. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 55,
+      "name": "Верхний портал",
+      "scene": "A tall oval rainbow portal pulls a single playing card from a distant stable up to the top of a hovering deck.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A tall oval rainbow portal pulls a single playing card from a distant stable up to the top of a hovering deck. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 56,
+      "name": "Сбор трофеев",
+      "scene": "A treasure collector's open satchel catches a flying card from a small pile of discarded cards, golden trinkets bounce.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A treasure collector's open satchel catches a flying card from a small pile of discarded cards, golden trinkets bounce. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 57,
+      "name": "Возвращающий вихрь",
+      "scene": "A swirling turquoise vortex carries a toy unicorn figurine from a pile of cards into a cheerful wooden stable.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A swirling turquoise vortex carries a toy unicorn figurine from a pile of cards into a cheerful wooden stable. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 58,
+      "name": "Пыль забвения",
+      "scene": "A puff of violet magical dust sweeps a playing card out of a stable stall into a little discard basket.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A puff of violet magical dust sweeps a playing card out of a stable stall into a little discard basket. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 59,
+      "name": "Домой по радуге",
+      "scene": "A winding rainbow path carries a playing card from a stable back to an open gloved hand, tiny clouds look surprised.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A winding rainbow path carries a playing card from a stable back to an open gloved hand, tiny clouds look surprised. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 60,
+      "name": "Одна искра",
+      "scene": "A single glowing golden spark hops out of a deck of playing cards into an open hand, like a tiny firefly.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A single glowing golden spark hops out of a deck of playing cards into an open hand, like a tiny firefly. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 61,
+      "name": "Выбор соперника",
+      "scene": "A playful carnival wheel points toward one of two gloved hands, the chosen hand drops a card into a bin.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A playful carnival wheel points toward one of two gloved hands, the chosen hand drops a card into a bin. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 62,
+      "name": "Жертва ради магии",
+      "scene": "A bright magical candle burns beside a stable fence while a playing card slides off into a discard basket.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A bright magical candle burns beside a stable fence while a playing card slides off into a discard basket. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 63,
+      "name": "Грозовой удар",
+      "scene": "A dramatic but harmless zigzag lightning bolt pops a playing card into colorful paper confetti beside a stable.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A dramatic but harmless zigzag lightning bolt pops a playing card into colorful paper confetti beside a stable. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 64,
+      "name": "Карманный вор",
+      "scene": "A tiny masked pocket thief in a floppy cap sneaks away with a playing card from a wooden stable stall.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A tiny masked pocket thief in a floppy cap sneaks away with a playing card from a wooden stable stall. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 65,
+      "name": "Карта звёзд",
+      "scene": "A folded star chart with glowing constellations points to a toy unicorn figurine peeking from a deck of cards.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A folded star chart with glowing constellations points to a toy unicorn figurine peeking from a deck of cards. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 66,
+      "name": "Находка в сбросе",
+      "scene": "A detective's magnifying glass discovers a small toy unicorn figurine hiding beneath a pile of discarded cards.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A detective's magnifying glass discovers a small toy unicorn figurine hiding beneath a pile of discarded cards. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 67,
+      "name": "Ветер в колоде",
+      "scene": "A gust of wind with puffed cartoon cheeks mixes playing cards into a swirling stack above a hill.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A gust of wind with puffed cartoon cheeks mixes playing cards into a swirling stack above a hill. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 68,
+      "name": "Смена очереди",
+      "scene": "A whimsical clock skips a tick as a playing card hops over a gap to the next player marker.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A whimsical clock skips a tick as a playing card hops over a gap to the next player marker. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 69,
+      "name": "Портал рассвета",
+      "scene": "A sunrise-colored portal sends a playing card from a stable upward onto the very top of a deck.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A sunrise-colored portal sends a playing card from a stable upward onto the very top of a deck. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 70,
+      "name": "Тайник сокровищ",
+      "scene": "A tiny treasure chest opens and a gloved hand retrieves a bright card from a pile of discarded cards.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A tiny treasure chest opens and a gloved hand retrieves a bright card from a pile of discarded cards. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 71,
+      "name": "Зов стойла",
+      "scene": "A glowing turquoise whirlpool returns a toy unicorn figurine from scattered cards to a cozy stable.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A glowing turquoise whirlpool returns a toy unicorn figurine from scattered cards to a cozy stable. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 72,
+      "name": "Пепельный вихрь",
+      "scene": "A puff of ash-colored magic sweeps a playing card from a stable into a discard pile, with a funny little cloud.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A puff of ash-colored magic sweeps a playing card from a stable into a discard pile, with a funny little cloud. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 73,
+      "name": "Обратная тропа",
+      "scene": "A zigzag rainbow trail bounces a playing card from a stable back into its owner's open hand.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A zigzag rainbow trail bounces a playing card from a stable back into its owner's open hand. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 74,
+      "name": "Звёздный глоток",
+      "scene": "A little star-shaped potion drink splashes as a hand draws one card from a cheerful deck.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A little star-shaped potion drink splashes as a hand draws one card from a cheerful deck. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 75,
+      "name": "Чужой сброс",
+      "scene": "A gloved hand drops a single unwanted playing card into a striped discard bucket while another hand holds a fan.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A gloved hand drops a single unwanted playing card into a striped discard bucket while another hand holds a fan. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 76,
+      "name": "Щит радуги",
+      "scene": "A rainbow shield leans against a wooden stable gate, deflecting a harmless paper card with a comic bounce.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A rainbow shield leans against a wooden stable gate, deflecting a harmless paper card with a comic bounce. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 77,
+      "name": "Лесная защита",
+      "scene": "A brave leafy shield made of bright green leaves covers a cozy stable as a tiny paper card bounces away.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A brave leafy shield made of bright green leaves covers a cozy stable as a tiny paper card bounces away. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 78,
+      "name": "Облачный купол",
+      "scene": "A fluffy cloud dome shelters a little wooden stable from flying cards, one card rebounds comically.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A fluffy cloud dome shelters a little wooden stable from flying cards, one card rebounds comically. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 79,
+      "name": "Звёздный оберег",
+      "scene": "A golden star-shaped protective charm hangs over a stable gate, a paper card bounces off its sparkle.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A golden star-shaped protective charm hangs over a stable gate, a paper card bounces off its sparkle. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 80,
+      "name": "Морской щит",
+      "scene": "A seashell-shaped blue shield stands in front of a stable beside a bubbly wave, a card harmlessly rebounds.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A seashell-shaped blue shield stands in front of a stable beside a bubbly wave, a card harmlessly rebounds. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 81,
+      "name": "Вторая искра",
+      "scene": "Two glowing sparks race around a small hourglass, one spark gives the other an extra action with a cheerful bounce.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: Two glowing sparks race around a small hourglass, one spark gives the other an extra action with a cheerful bounce. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 82,
+      "name": "Часовая шестерёнка",
+      "scene": "A big whimsical clockwork gear turns a smaller gear twice, bright sparks jump from the second rotation.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A big whimsical clockwork gear turns a smaller gear twice, bright sparks jump from the second rotation. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 83,
+      "name": "Мешочек действий",
+      "scene": "A drawstring pouch spills two bright action tokens onto a table, one extra token bounces into the air.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A drawstring pouch spills two bright action tokens onto a table, one extra token bounces into the air. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 84,
+      "name": "Ускоритель",
+      "scene": "A colorful cartoon wind-up booster with a spring launches a golden action token forward for a second leap.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A colorful cartoon wind-up booster with a spring launches a golden action token forward for a second leap. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 85,
+      "name": "Звезда спешки",
+      "scene": "A shooting star circles a tiny clock and loops back for another lap, playful motion lines and bright colors.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A shooting star circles a tiny clock and loops back for another lap, playful motion lines and bright colors. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 86,
+      "name": "Утренний колокольчик",
+      "scene": "A sunrise bell rings above a deck of cards as one card pops up into a waiting gloved hand.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A sunrise bell rings above a deck of cards as one card pops up into a waiting gloved hand. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 87,
+      "name": "Чаша рассвета",
+      "scene": "A golden cup catches the first rays of sunrise and a playing card rises from a deck beside it.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A golden cup catches the first rays of sunrise and a playing card rises from a deck beside it. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 88,
+      "name": "Лунный фонарь",
+      "scene": "A glowing crescent moon lantern shines on a deck and illuminates one card floating up at dawn.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A glowing crescent moon lantern shines on a deck and illuminates one card floating up at dawn. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 89,
+      "name": "Сундук изобилия",
+      "scene": "A colorful treasure chest spills sparkles as a gloved hand draws a card from a nearby deck.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A colorful treasure chest spills sparkles as a gloved hand draws a card from a nearby deck. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 90,
+      "name": "Комета удачи",
+      "scene": "A bright comet streaks past a deck and its sparkling tail lifts one playing card into the air.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A bright comet streaks past a deck and its sparkling tail lifts one playing card into the air. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 91,
+      "name": "Липкая карамель",
+      "scene": "A sticky caramel blob catches one card from a fan in a gloved hand and plops into a discard bin.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A sticky caramel blob catches one card from a fan in a gloved hand and plops into a discard bin. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 92,
+      "name": "Туман усталости",
+      "scene": "A sleepy puff of lavender fog nudges a playing card out of a gloved hand into a discard basket.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A sleepy puff of lavender fog nudges a playing card out of a gloved hand into a discard basket. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 93,
+      "name": "Забытый мешок",
+      "scene": "An overstuffed forgotten bag spills a single playing card into a discard bucket while a gloved hand holds the rest.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: An overstuffed forgotten bag spills a single playing card into a discard bucket while a gloved hand holds the rest. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 94,
+      "name": "Сахарный сон",
+      "scene": "A sleepy candy swirl with closed eyes tips one playing card from a hand into a discard bin.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A sleepy candy swirl with closed eyes tips one playing card from a hand into a discard bin. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 95,
+      "name": "Ветер потерь",
+      "scene": "A mischievous gust of wind sweeps one playing card from a fan into a little discard basket.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A mischievous gust of wind sweeps one playing card from a fan into a little discard basket. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 96,
+      "name": "Свеча расплаты",
+      "scene": "A melting magical candle sends a toy unicorn figurine from a stable into a discard basket, colorful harmless sparkles.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A melting magical candle sends a toy unicorn figurine from a stable into a discard basket, colorful harmless sparkles. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 97,
+      "name": "Колючий венок",
+      "scene": "A prickly cartoon wreath nudges a tiny toy unicorn figurine out of a stable and into a discard basket.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A prickly cartoon wreath nudges a tiny toy unicorn figurine out of a stable and into a discard basket. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 98,
+      "name": "Голодная туча",
+      "scene": "A hungry little cloud slurps up a toy unicorn figurine from a stable and drops it into a discard basket.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A hungry little cloud slurps up a toy unicorn figurine from a stable and drops it into a discard basket. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 99,
+      "name": "Камень жертвы",
+      "scene": "A glowing stone altar tilts a toy unicorn figurine from a wooden stable into a discard basket.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A glowing stone altar tilts a toy unicorn figurine from a wooden stable into a discard basket. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    },
+    {
+      "id": 100,
+      "name": "Проклятый алтарь",
+      "scene": "A comically grumpy enchanted altar locks a striped raccoon thief's satchel shut, stopping it from stealing a playing card.",
+      "prompt": "Use case: illustration-story. Asset: square illustration for a whimsical tabletop card game. Scene: A comically grumpy enchanted altar locks a striped raccoon thief's satchel shut, stopping it from stealing a playing card. Flat 2D children's cartoon, simple chunky shapes, bold smooth black outlines, saturated pastel rainbow colors, clean cel fills, minimal shading, playful polished sticker-book look. Full-bleed colorful landscape backdrop. Center the subject with comfortable margins, legible at thumbnail size. No words, letters, numbers, borders, logos, emoji or watermarks."
+    }
+  ]
+}

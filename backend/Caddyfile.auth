@@ -35,6 +35,15 @@ https://localhost:8443 {
 		}
 		respond @unsafe `{"error":"forbidden","message":"Запрос отклонён проверкой источника"}` 403
 		@api_docs path /api/openapi.yaml /api/docs /api/docs/
+		@game_profiles {
+			method GET
+			path_regexp game_profiles ^/api/games/([0-9]+)/profiles$
+		}
+		handle @game_profiles {
+			reverse_proxy profile-reader:3000 {
+				header_up X-Auth-Subject {http.auth.user.sub}
+			}
+		}
 		handle @api_docs {
 			reverse_proxy 127.0.0.1:8080 {
 				header_up Host localhost

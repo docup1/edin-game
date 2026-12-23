@@ -36,8 +36,11 @@ BEGIN
     IF NOT g.move_status AND EXISTS (SELECT 1 FROM players WHERE id_player = pid AND is_admin) THEN
         RETURN jsonb_build_object('error', 'host_must_cancel');
     END IF;
-    PERFORM sp_leave_game(pid);
-    IF g.move_status THEN PERFORM _game_revalidate_pending(p_game_id); END IF;
+    IF g.move_status THEN
+        PERFORM _game_leave_player(p_game_id,pid);
+    ELSE
+        PERFORM sp_leave_game(pid);
+    END IF;
     RETURN '{}'::jsonb;
 END $$;
 
@@ -63,6 +66,12 @@ BEGIN
     IF (SELECT count(*) FROM card_templates WHERE img_link ~ '^starter://[0-9]+$') <> 100 THEN
         RETURN jsonb_build_object('error', 'deck_incomplete');
     END IF;
+    IF EXISTS (
+        SELECT 1 FROM (VALUES ('baby_unicorn',6),('unicorn',34),('spell',35),('upgrade',15),('downgrade',10))
+          AS expected(category, amount)
+        WHERE (SELECT count(*) FROM card_templates t WHERE t.img_link ~ '^starter://[0-9]+$'
+               AND _template_card_category(t.id_card_template) = expected.category) <> expected.amount
+    ) THEN RETURN jsonb_build_object('error', 'deck_incomplete'); END IF;
     created := sp_create_game(p_user_id, p_max_players,
         CASE WHEN p_password IS NULL THEN NULL ELSE crypt(p_password, gen_salt('bf', 10)) END);
     INSERT INTO cards(id_game, id_card_template)
@@ -90,7 +99,7 @@ BEGIN
     IF player_count < 2 THEN RETURN jsonb_build_object('error', 'not_enough_players'); END IF;
     IF (SELECT count(*) FROM _cards_in_zone(p_game_id, 'deck')) < player_count * 6 OR
        (SELECT count(*) FROM cards c JOIN card_templates t USING (id_card_template)
-        WHERE c.id_game = p_game_id AND t.card_name LIKE 'Малыш: %'
+        WHERE c.id_game = p_game_id AND _template_card_category(t.id_card_template) = 'baby_unicorn'
           AND c.id_card IN (SELECT * FROM _cards_in_zone(p_game_id, 'deck'))) < player_count THEN
         RETURN jsonb_build_object('error', 'deck_incomplete');
     END IF;
@@ -98,7 +107,7 @@ BEGIN
     -- Place babies before drawing, so the remaining babies cannot be drawn first.
     FOR player IN SELECT * FROM players WHERE id_game = p_game_id ORDER BY move_order LOOP
         SELECT c.id_card INTO baby_id FROM cards c JOIN card_templates t USING (id_card_template)
-        WHERE c.id_game = p_game_id AND t.card_name LIKE 'Малыш: %'
+        WHERE c.id_game = p_game_id AND _template_card_category(t.id_card_template) = 'baby_unicorn'
           AND c.id_card IN (SELECT * FROM _cards_in_zone(p_game_id, 'deck'))
         ORDER BY c.id_card LIMIT 1;
         PERFORM sp_move_card(player.id_player, baby_id, 'stable');

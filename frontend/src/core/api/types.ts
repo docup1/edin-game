@@ -20,7 +20,7 @@ export interface ProfileActiveGame {
 export interface ProfileCompletedGame {
   id: number;
   name: string;
-  result: 'win' | 'loss' | 'disqualified';
+  result: 'win' | 'loss' | 'disqualified' | 'left';
   status: 'playing' | 'completed';
   started_at: string | null;
   disqualified_at: string | null;
@@ -47,11 +47,20 @@ export type Card = {
   icon: string;
   effect?: 'shield' | 'cards' | 'steal' | 'star';
   img_link?: string | null;
+  mechanics?: string[];
+  effectProgram?: {
+    code: string;
+    count?: number;
+    blocked_code?: string;
+    effect?: { code: string; count?: number };
+  }[] | null;
 };
 export type Player = {
   id: string;
   name: string;
+  avatar?: string | null;
   handCount: number;
   stable: Card[];
   disqualified?: boolean;
+  disqualificationReason?: string | null;
 };

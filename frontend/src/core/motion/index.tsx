@@ -19,13 +19,15 @@ export function MotionRoot() {
       const button = (event.target as Element).closest('button:not(:disabled), a.neo-button');
       if (!button) return;
       const r = button.getBoundingClientRect();
-      ['✦', '✧', '✦'].forEach((symbol, i) => {
-        const spark = document.createElement('span');
+      ['2728', '1F31F', '2B50'].forEach((symbol, i) => {
+        const spark = document.createElement('img');
         spark.className = 'motion-spark';
-        spark.textContent = symbol;
+        spark.src = `/icons/openmoji/${symbol}.svg`;
+        spark.alt = '';
+        spark.setAttribute('aria-hidden', 'true');
         spark.style.left = `${r.left + r.width / 2}px`;
         spark.style.top = `${r.top + r.height / 2}px`;
-        spark.style.color = ['#f2639d', '#00a8d4', '#ffac00'][i];
+        spark.style.filter = `hue-rotate(${[280, 150, 0][i]}deg)`;
         spark.style.setProperty('--spark-x', `${(i - 1) * 25}px`);
         spark.style.setProperty('--spark-y', `${-20 - i * 8}px`);
         document.body.appendChild(spark);

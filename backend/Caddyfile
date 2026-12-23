@@ -188,6 +188,10 @@
 				nullable
 				default null
 			}
+			field player_id int64 {
+				nullable
+				default null
+			}
 		}
 		model update_game {
 			field id int64 {
@@ -295,6 +299,7 @@
 	import /etc/caddy/api/game/*.caddy
 	import /etc/caddy/api/profile/*.caddy
 	import /etc/caddy/api/admin/*.caddy
+	import /etc/caddy/internal/*.caddy
 
 	handle {
 		respond `{"error":"not_found","message":"Маршрут не найден"}` 404

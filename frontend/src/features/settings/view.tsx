@@ -10,7 +10,7 @@ export function SettingsView({ settings, toggle }: ReturnType<typeof useSettings
         className="settings-back"
         onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/'))}
       >
-        ← Назад
+        <Icon name="back" /> Назад
       </button>
       <div className="settings-heading">
         <h1>

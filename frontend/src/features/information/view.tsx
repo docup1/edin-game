@@ -2,11 +2,12 @@ import { DeckGallery } from './DeckGallery';
 import { Icon } from '../../core/ui/Icon';
 import { ruleSections } from './model';
 import type { useInformationController } from './controller';
+import { MechanicReference } from './MechanicReference';
 export function InformationView({ goBack }: ReturnType<typeof useInformationController>) {
   return (
     <main className="information-page">
       <button className="settings-back" onClick={goBack}>
-        ← Назад
+        <Icon name="back" /> Назад
       </button>
       <div className="settings-heading">
         <h1>
@@ -32,6 +33,11 @@ export function InformationView({ goBack }: ReturnType<typeof useInformationCont
             )}
           </section>
         ))}
+        <MechanicReference />
+        <p className="icon-credits">
+          Иконки <a href="https://openmoji.org/">OpenMoji</a> ·{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+        </p>
       </div>
     </main>
   );

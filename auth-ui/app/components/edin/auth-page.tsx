@@ -26,7 +26,7 @@ export function AuthPage({ title, description, children }: {
     <header className="edin-header">
       <a className="edin-brand" href="/"><img src="/id/images/edin.webp" alt="" width="42" height="42" />Единорожий переполох</a>
       <button className="edin-theme" type="button" onClick={toggleTheme} aria-label="Сменить тему">
-        {dark ? '☀' : '☾'}
+        <img src={`/id/icons/openmoji/${dark ? '2600' : '1F319'}.svg`} alt="" aria-hidden="true" />
       </button>
     </header>
     <main className="edin-main">
@@ -37,6 +37,10 @@ export function AuthPage({ title, description, children }: {
         {children}
       </section>
     </main>
+    <footer className="edin-icon-credits">
+      <a href="https://openmoji.org/">OpenMoji</a> ·{' '}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </footer>
   </div>;
 }
 

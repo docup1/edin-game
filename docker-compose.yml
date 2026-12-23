@@ -102,6 +102,8 @@ services:
         condition: service_completed_successfully
       auth-ui:
         condition: service_healthy
+      profile-reader:
+        condition: service_healthy
     profiles: [app]
 
   frontend-build:
@@ -228,6 +230,40 @@ services:
       - "127.0.0.1:8025:8025"
     profiles: [app]
 
+  profile-reader-setup:
+    image: node:22-alpine
+    command: node /setup/setup-profile-reader.mjs
+    environment:
+      ZITADEL_ENDPOINT: http://zitadel:8081
+    volumes:
+      - ./ops/setup-profile-reader.mjs:/setup/setup-profile-reader.mjs:ro
+      - zitadel_bootstrap:/bootstrap:ro
+      - profile_reader_credentials:/credentials
+    depends_on:
+      zitadel:
+        condition: service_healthy
+    profiles: [app]
+
+  profile-reader:
+    image: node:22-alpine
+    command: node /app/service.mjs
+    environment:
+      OIDC_ISSUER: https://localhost:8443
+      ZITADEL_ENDPOINT: http://zitadel:8081
+    volumes:
+      - ./backend/profiles/service.mjs:/app/service.mjs:ro
+      - profile_reader_credentials:/credentials:ro
+    networks: [private]
+    depends_on:
+      profile-reader-setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    profiles: [app]
+
   zitadel-setup:
     image: node:22-alpine
     command: node /setup/setup-zitadel.mjs
@@ -292,6 +328,7 @@ volumes:
   frontend_dist:
   oidc_credentials:
   caddy_binary:
+  profile_reader_credentials:
 
 networks:
   private:

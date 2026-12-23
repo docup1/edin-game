@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { cardTypeLabels, type Card } from '../model';
+import type { ReactNode } from 'react';
+import type { Card } from '../model';
 import { CardCarousel } from './CardCarousel';
+import { Icon } from '../../../core/ui/Icon';
+import { CardMechanics } from './CardMechanics';
 
 type Props = {
   title: string;
@@ -11,16 +14,17 @@ type Props = {
   busy?: boolean;
   initialIndex?: number;
   actionLabel?: string;
+  closeLabel?: string;
   captions?: Record<string, string>;
+  emptyContent?: ReactNode;
   onClose?: () => void;
   onSelect?: (card: Card) => void;
 };
 
-export function CardBrowser({ title, cards, mode, status, searchable, busy, initialIndex = 0, actionLabel, captions, onClose, onSelect }: Props) {
+export function CardBrowser({ title, cards, mode, status, searchable, busy, initialIndex = 0, actionLabel, closeLabel, captions, emptyContent, onClose, onSelect }: Props) {
   const screen = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(initialIndex);
   const [query, setQuery] = useState('');
-  const [details, setDetails] = useState(false);
   const visible = cards.filter((card) => card.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   const currentIndex = Math.min(index, Math.max(0, visible.length - 1));
   const current = visible[currentIndex];
@@ -44,7 +48,7 @@ export function CardBrowser({ title, cards, mode, status, searchable, busy, init
           <h2>{title}</h2>
           {status && <p className="card-browser-status">{status}</p>}
         </div>
-        {onClose && <button className="neo-button" onClick={onClose}>Закрыть ✕</button>}
+        {onClose && <button className="neo-button" onClick={onClose}>{closeLabel ?? 'Закрыть'} <Icon name={closeLabel ? 'back' : 'close'} /></button>}
       </header>
       {searchable && cards.length > 12 && (
         <input
@@ -56,21 +60,17 @@ export function CardBrowser({ title, cards, mode, status, searchable, busy, init
         />
       )}
       {current ? (
-        <>
-          <CardCarousel key={query} cards={visible} index={currentIndex} onChange={setIndex} />
-          {captions?.[current.id] && <p className="card-browser-caption">{captions[current.id]}</p>}
-          <div className="viewer-actions">
-            <button className="neo-button" aria-expanded={details} onClick={() => setDetails(!details)}>
-              {details ? 'Скрыть детали' : 'Подробнее'}
-            </button>
-            {(mode === 'select' || actionLabel) && <button className="neo-button primary" disabled={busy} onClick={() => onSelect?.(current)}>{actionLabel ?? 'Выбрать карту'}</button>}
+        <div className="card-browser-content">
+          <div className="card-browser-stage">
+            <CardCarousel key={query} cards={visible} index={currentIndex} onChange={setIndex} />
+            {captions?.[current.id] && <p className="card-browser-caption">{captions[current.id]}</p>}
+            {(mode === 'select' || actionLabel) && <div className="viewer-actions">
+              <button className="neo-button primary" disabled={busy} onClick={() => onSelect?.(current)}>{actionLabel ?? 'Выбрать карту'}</button>
+            </div>}
           </div>
-          {details && <div className="card-browser-details" role="status">
-            <strong>{current.name}</strong> · {cardTypeLabels[current.type]}
-            <p>{current.description}</p>
-          </div>}
-        </>
-      ) : <p className="empty-view">{query ? 'Карты не найдены.' : 'Здесь пока нет карт.'}</p>}
+          <CardMechanics key={current.id} card={current} />
+        </div>
+      ) : emptyContent ?? <p className="empty-view">{query ? 'Карты не найдены.' : 'Здесь пока нет карт.'}</p>}
     </section>
   );
 }

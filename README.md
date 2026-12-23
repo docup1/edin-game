@@ -91,6 +91,8 @@ PostgreSQL хранит срок хода и применяет дисквали
 
 ## Документация API
 
+Настройка отображения имён и аватаров описана в [документации профилей](docs/player-profiles.md).
+
 - Спецификация OpenAPI: `https://localhost:8443/api/openapi.yaml`
 - Swagger UI: `https://localhost:8443/api/docs/`
 

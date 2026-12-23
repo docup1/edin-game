@@ -33,7 +33,7 @@ function ActiveGameCard({ game }: { game: ProfileActiveGame }) {
         </span>
         {created && <time dateTime={game.created_at ?? undefined}>Создана {created}</time>}
       </span>
-      <span className="account-game-card-open">Открыть →</span>
+              <span className="account-game-card-open">Открыть <Icon name="next" /></span>
     </Link>
   );
 }
@@ -52,7 +52,7 @@ function CompletedGameCard({ game }: { game: ProfileCompletedGame }) {
           </time>
         )}
       </span>
-      <span className="account-game-card-open">Открыть →</span>
+              <span className="account-game-card-open">Открыть <Icon name="next" /></span>
     </Link>
   );
 }
@@ -118,3 +118,4 @@ export function ProfileGames() {
     </div>
   );
 }
+import { Icon } from '../core/ui/Icon';

@@ -1,4 +1,5 @@
 import type { Card, CardType } from './types';
+type CardCategory = 'baby_unicorn' | 'unicorn' | 'spell' | 'upgrade' | 'downgrade';
 export type RawCard = {
   card_id: number;
   template_id?: number;
@@ -6,6 +7,8 @@ export type RawCard = {
   description?: string;
   img_link?: string | null;
   mechanics?: string[];
+  category?: CardCategory;
+  effect_program?: Card['effectProgram'];
 };
 export type Template = {
   id: number;
@@ -13,10 +16,13 @@ export type Template = {
   description: string;
   img_link: string;
   mechanics: string[];
+  category?: CardCategory;
+  effect_program?: Card['effectProgram'];
 };
 export function asCard(raw: RawCard, templates: Map<number, Template>): Card {
   const template = raw.template_id ? templates.get(raw.template_id) : undefined;
   const mechanics = raw.mechanics ?? template?.mechanics ?? [];
+  const category = raw.category ?? template?.category;
   const unicorn = mechanics.includes('COUNT_AS_UNICORN');
   const stableEffect =
     unicorn || mechanics.includes('PROTECT_STABLE') || mechanics.includes('EXTRA_ACTION');
@@ -27,7 +33,10 @@ export function asCard(raw: RawCard, templates: Map<number, Template>): Card {
       : stableEffect
         ? 'stable'
         : 'return';
-  const type: CardType = unicorn
+  const type: CardType = category === 'spell' || category === 'upgrade' || category === 'downgrade'
+    ? category
+    : category === 'baby_unicorn' ? 'baby_unicorn'
+    : unicorn
     ? raw.name.startsWith('Малыш:')
       ? 'baby_unicorn'
       : mechanics.some((code) => code !== 'COUNT_AS_UNICORN')
@@ -45,6 +54,8 @@ export function asCard(raw: RawCard, templates: Map<number, Template>): Card {
     name: raw.name,
     description: raw.description ?? template?.description ?? '',
     img_link: raw.img_link ?? template?.img_link ?? null,
+    mechanics,
+    effectProgram: raw.effect_program ?? template?.effect_program ?? null,
     kind,
     type,
     effect:
@@ -55,6 +66,6 @@ export function asCard(raw: RawCard, templates: Map<number, Template>): Card {
           : mechanics.includes('PROTECT_STABLE')
             ? 'shield'
             : 'star',
-    icon: unicorn ? '🦄' : kind === 'attack' ? '⚡' : kind === 'draw' ? '✨' : '📜',
+    icon: unicorn ? '1F984' : kind === 'attack' ? '1F99D' : kind === 'draw' ? '1F3B4' : '1F4DC',
   };
 }

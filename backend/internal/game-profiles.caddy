@@ -1,0 +1,36 @@
+	@game_profile_members {
+		method GET
+		path_regexp profile_members ^/internal/game-profiles/([0-9]+)$
+	}
+	handle @game_profile_members {
+		route {
+			sql_input identity {
+				model identity
+				bind issuer {env.OIDC_ISSUER}
+				bind subject header.X-Auth-Subject
+			}
+			sql_input game_id {
+				model game_id
+				bind id {http.regexp.profile_members.1}
+			}
+			sql_query members {
+				database primary
+				query "SELECT COALESCE(data->>'error','') AS error, data FROM (SELECT CASE WHEN EXISTS (SELECT 1 FROM players WHERE id_game = :game AND user_id = api_identity_uuid(:issuer,:subject)) THEN jsonb_build_object('players', (SELECT COALESCE(jsonb_agg(jsonb_build_object('id_player', id_player, 'user_id', user_id) ORDER BY move_order), '[]'::jsonb) FROM players WHERE id_game = :game)) ELSE jsonb_build_object('error','forbidden') END AS data) result"
+				bind issuer input.identity.issuer
+				bind subject input.identity.subject
+				bind game input.game_id.id
+				result row
+				model operation_result
+				expose error
+			}
+			header Cache-Control no-store
+			@denied expression `{http.vars.sql.members.field.error} != ""`
+			handle @denied {
+				respond `{"error":"forbidden"}` 403
+			}
+			handle {
+				header Content-Type application/json
+				respond "{http.vars.sql.members.json}"
+			}
+		}
+	}

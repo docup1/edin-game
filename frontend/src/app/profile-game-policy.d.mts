@@ -1,5 +1,5 @@
 export type ProfileGameStatus = 'waiting' | 'playing' | 'completed';
-export type ProfileGameResult = 'win' | 'loss' | 'disqualified';
+export type ProfileGameResult = 'win' | 'loss' | 'disqualified' | 'left';
 
 export function profileGameStatusLabel(game: { status: ProfileGameStatus }): string;
 export function profileGameResultLabel(game: {

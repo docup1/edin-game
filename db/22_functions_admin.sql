@@ -54,7 +54,9 @@ CREATE OR REPLACE FUNCTION fn_list_card_templates(p_search text DEFAULT NULL) RE
         'name',        ct.card_name,
         'description', ct.card_description,
         'img_link',    ct.img_link,
-        'mechanics',   _template_mechanics(ct.id_card_template)
+        'category',    _template_card_category(ct.id_card_template),
+        'mechanics',   _template_mechanics(ct.id_card_template),
+        'effect_program', _template_effect_program(ct.id_card_template)
     ) ORDER BY ct.id_card_template), '[]'::jsonb)
     FROM card_templates ct
     WHERE p_search IS NULL OR p_search = ''
@@ -76,6 +78,7 @@ CREATE OR REPLACE FUNCTION fn_get_card_template(p_id bigint) RETURNS jsonb AS $$
         'name',        ct.card_name,
         'description', ct.card_description,
         'img_link',    ct.img_link,
+        'category',    _template_card_category(ct.id_card_template),
         'mechanics',   _template_mechanics(ct.id_card_template)
     )
     FROM card_templates ct WHERE ct.id_card_template = p_id;

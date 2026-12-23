@@ -13,12 +13,14 @@ import { CardBrowser } from './components/CardBrowser';
 import { cardTypeLabels } from './model';
 import type { Card } from './model';
 import type { Player } from '../../core/api/types';
+import { AvatarImage, type PlayerProfiles } from '../../core/api/playerProfiles';
 import type { TableActivity } from './table-activity';
 import { getHandActionState } from './hand-action-policy.mjs';
 import { formatTurnCountdown, secondsUntil } from './turn-clock.mjs';
 type GameViewer = { title: string; cards: Card[]; mode: 'view' | 'attack' | 'return' };
 export interface GameViewController {
   gameId: number;
+  profiles: PlayerProfiles;
   activity?: TableActivity[];
   effectLog: string[];
   targetHint?: string;
@@ -110,7 +112,7 @@ export function GameView(c: GameViewController) {
   );
   const activityText = c.activity?.map((action) => {
     const own = String(action.playerId) === c.selfPlayerId;
-    const actor = own ? 'Вы' : `Игрок #${action.playerId}`;
+    const actor = own ? 'Вы' : c.players.find((p) => p.id === String(action.playerId))?.name ?? 'Участник';
     if (action.kind === 'draw') {
       const count = action.count === 1 ? 'карту' : `карт из колоды: ${action.count}`;
       return `${actor} ${own ? 'взяли' : 'взял'} ${count}`;
@@ -129,7 +131,7 @@ export function GameView(c: GameViewController) {
       aria-hidden={c.gameFinished || c.choiceActive || undefined}
     >
       <div className="game-toolbar" inert={browserOpen}>
-        <GameMenu onLeave={c.leaveGame} effectLog={c.effectLog} />
+        <GameMenu onLeave={c.leaveGame} effectLog={c.effectLog} profiles={c.profiles} />
         <div className="game-toolbar-actions">
           {c.turnDeadlineAt && !c.gameFinished && (
             <time
@@ -165,7 +167,7 @@ export function GameView(c: GameViewController) {
       </div>
       {c.selfDisqualified && (
         <div className="game-disqualified-banner" role="status">
-          Вас исключили из партии за бездействие. Вы можете наблюдать до её завершения.
+          Вы выбыли из партии. Вы можете наблюдать до её завершения.
         </div>
       )}
       <main className={`game-layout ${dragging ? 'is-drop-target' : ''}`} inert={browserOpen}>
@@ -209,16 +211,18 @@ export function GameView(c: GameViewController) {
             <button
               key={p.id}
               className={`seat seat-${i}${p.disqualified ? ' is-disqualified' : ''}`}
+              data-current={p.id === c.currentPlayerId || undefined}
               data-seat-player={p.id}
               data-disqualified={p.disqualified || undefined}
               style={{ left: `${positions[i][0]}%`, top: `${positions[i][1]}%` }}
               onClick={() => c.open(`${p.name} · Стойло`, p.stable)}
-              aria-label={`${p.disqualified ? 'Дисквалифицирован. ' : ''}Открыть стойло: ${p.name}`}
+              aria-label={`${p.disqualified ? 'Выбыл. ' : ''}Открыть стойло: ${p.name}`}
             >
               <span className="seat-name">
-                <b className="seat-avatar">{p.name[0]}</b>
+                <AvatarImage name={p.name} avatar={p.avatar} />
                 <strong>{p.name}</strong>
-                {p.disqualified && <small>Дисквалифицирован</small>}
+                {p.id === c.selfPlayerId && <small className="seat-self-badge">Вы</small>}
+                {p.disqualified && <small>{p.disqualificationReason === 'left' ? 'Вышел' : 'Дисквалифицирован'}</small>}
                 {p.id === c.currentPlayerId && <i aria-label="Текущий ход" />}
               </span>
               <span className="seat-count">
@@ -260,7 +264,7 @@ export function GameView(c: GameViewController) {
             onClick={() => c.setHandOpen(!c.handOpen)}
             aria-expanded={c.handOpen}
           >
-            <Icon name="cards" /> Рука · {c.hand.length} <span>{c.handOpen ? '⌄' : '⌃'}</span>
+            <Icon name="cards" /> Рука · {c.hand.length} <Icon name={c.handOpen ? 'down' : 'up'} />
           </button>
           <div className="hand-actions">
             <button

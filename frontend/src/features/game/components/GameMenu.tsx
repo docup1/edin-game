@@ -2,7 +2,10 @@ import { Icon } from '../../../core/ui/Icon';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Dialog } from '../../../core/ui/Dialog';
-export function GameMenu({ onLeave, effectLog }: { onLeave: () => void; effectLog: string[] }) {
+import { formatPlayerReferences, PlayerAvatar, type PlayerProfiles } from '../../../core/api/playerProfiles';
+export function GameMenu({ onLeave, effectLog, profiles }: {
+  onLeave: () => void; effectLog: string[]; profiles: PlayerProfiles;
+}) {
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
@@ -62,7 +65,13 @@ export function GameMenu({ onLeave, effectLog }: { onLeave: () => void; effectLo
       )}
       <Dialog open={logOpen} title="Журнал эффектов" onClose={() => setLogOpen(false)}>
         {effectLog.length ? (
-          <ol className="game-effect-log">{effectLog.map((entry, index) => <li key={index}>{entry}</li>)}</ol>
+          <ol className="game-effect-log">{effectLog.map((entry, index) => {
+            const player = entry.match(/Игрок #\s*(\d+)/);
+            return <li key={index} className="game-effect-entry">
+              {player && <PlayerAvatar id={Number(player[1])} profiles={profiles} />}
+              <span>{formatPlayerReferences(entry, profiles)}</span>
+            </li>;
+          })}</ol>
         ) : <p>Эффектов пока нет.</p>}
       </Dialog>
       <Dialog open={confirm} title="Покинуть игру?" onClose={() => setConfirm(false)}>

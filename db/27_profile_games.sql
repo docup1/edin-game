@@ -9,7 +9,7 @@ RETURNS jsonb LANGUAGE sql STABLE AS $$
                g.created_at,
                g.started_at,
                g.finished_at,
-               p.disqualified_at
+               p.disqualified_at, p.disqualification_reason
         FROM players p
         JOIN games g ON g.id_game = p.id_game
         WHERE p.user_id = p_user_id
@@ -32,6 +32,7 @@ RETURNS jsonb LANGUAGE sql STABLE AS $$
             'id', m.id_game,
             'name', 'Партия #' || m.id_game,
             'result', CASE
+                WHEN m.disqualification_reason = 'left' THEN 'left'
                 WHEN m.disqualified_at IS NOT NULL THEN 'disqualified'
                 WHEN m.winner_id = m.id_player THEN 'win'
                 ELSE 'loss'
