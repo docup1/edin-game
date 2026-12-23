@@ -23,8 +23,12 @@
 
    ```sh
    docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt /tmp/caddy-root.crt
-   security add-trusted-cert -r trustRoot -p ssl -k "$HOME/Library/Keychains/login.keychain-db" /tmp/caddy-root.crt
+   security add-trusted-cert -r trustRoot -p ssl -s localhost -k "$HOME/Library/Keychains/login.keychain-db" /tmp/caddy-root.crt
    ```
+
+   Safari использует доверие macOS. Если том Caddy был пересоздан, повторите
+   импорт текущего сертификата из контейнера и откройте `https://localhost:8443` заново.
+   Доверие в команде ограничено SSL для `localhost`.
 
    Игра, API и Zitadel используют один адрес и порт Caddy. Игровой профиль
    находится на `/profile`, а интерфейс авторизации — на `/id/login`.
@@ -107,6 +111,10 @@ PostgreSQL хранит срок хода и применяет дисквали
 `npm run format:check` и `npm run build` из каталога `frontend`.
 После запуска приложения `sh tests/auth-ui-smoke.sh` проверяет маршрут входа,
 старые ссылки, OIDC discovery и готовность Auth UI.
+
+Для проверки игры в WebKit установите браузер командой
+`cd frontend && npx playwright install webkit`. Затем из корня проекта выполните
+`PLAYWRIGHT_ENGINE=webkit RUN_FULL_BROWSER_GAME=1 RUN_MECHANICS_REPORT=1 bash tests/run_mechanics_browser.sh`.
 
 Интерфейс собран из исходников Datum Auth UI v1.7.0 с изменениями для
 EDIN GAME. Образ `edin-game-auth-ui:1.7.0-edin.1` собирается нативно для

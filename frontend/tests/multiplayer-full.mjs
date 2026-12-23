@@ -1,10 +1,11 @@
 // Full game played through the UI against the disposable mechanics gateway.
-import { chromium, devices, expect } from '@playwright/test';
+import { devices, expect } from '@playwright/test';
+import { launchGameBrowser } from './browser-launch.mjs';
 import { randomUUID } from 'node:crypto';
 
 const base = process.env.MECHANICS_GATEWAY_URL;
 if (!base) throw new Error('MECHANICS_GATEWAY_URL is required');
-const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROME_CHANNEL || undefined });
+const browser = await launchGameBrowser();
 const contexts = [];
 const pages = [];
 const errors = [];

@@ -1,5 +1,6 @@
 // Exercises each mechanic through the UI of a four-player isolated game.
-import { chromium, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { launchGameBrowser } from './browser-launch.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -8,7 +9,7 @@ const base = process.env.MECHANICS_GATEWAY_URL;
 const fixture = JSON.parse(readFileSync(process.env.MECHANICS_REPORT_FILE, 'utf8'));
 const output = resolve(process.env.MECHANICS_REPORT_DIR ?? '../output/playwright/mechanics-report');
 mkdirSync(output, { recursive: true });
-const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROME_CHANNEL || undefined });
+const browser = await launchGameBrowser();
 const contexts = [];
 const pages = [];
 const results = [];
@@ -28,7 +29,10 @@ async function event(page, action, locator) {
   const response = page.waitForResponse(r => r.url().includes('/event?do=' + action) && r.request().method() === 'POST');
   await locator.click();
   const r = await response;
-  assert.equal(r.status(), 204, action + ': ' + (await r.text()));
+  if (r.status() !== 204) {
+    const body = await r.text().catch(() => 'Response body unavailable');
+    assert.fail(action + ': HTTP ' + r.status() + ' ' + body);
+  }
 }
 async function play(i, id, directTarget = false) {
   const p = pages[i];

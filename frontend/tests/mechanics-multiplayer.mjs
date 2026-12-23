@@ -1,10 +1,11 @@
 // Run with MECHANICS_GAME_FILE pointing to the fixture created by run_mechanics_browser.sh.
-import { chromium, devices, expect } from '@playwright/test';
+import { devices, expect } from '@playwright/test';
+import { launchGameBrowser } from './browser-launch.mjs';
 import { readFileSync } from 'node:fs';
 
 const fixture = JSON.parse(readFileSync(process.env.MECHANICS_GAME_FILE, 'utf8'));
 const base = process.env.MECHANICS_GATEWAY_URL ?? 'http://127.0.0.1:18083';
-const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROME_CHANNEL || undefined });
+const browser = await launchGameBrowser();
 const contexts = [];
 const errors = [];
 try {
