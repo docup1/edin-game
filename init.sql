@@ -9,7 +9,7 @@ CREATE TYPE mechanic_name_enum AS ENUM (
     'MOVE_TO_HAND',
     'MOVE_TO_STABLE',
     'MOVE_TO_DISCARD',
-    'MOVE_TO_NURSERY',
+    'RETURN_TO_HAND',
     'DRAW_FROM_DECK',
     'DISCARD_FROM_HAND',
     'SACRIFICE_FROM_STABLE',
@@ -60,7 +60,7 @@ CREATE TABLE players (
     CONSTRAINT ck_player_disqualification CHECK (
         (disqualified_at IS NULL AND disqualification_reason IS NULL)
         OR (disqualified_at IS NOT NULL AND disqualification_reason IS NOT NULL
-            AND disqualification_reason = 'turn_timeout')
+            AND disqualification_reason IN ('turn_timeout', 'choice_timeout'))
     ),
 
     CONSTRAINT fk_players_game

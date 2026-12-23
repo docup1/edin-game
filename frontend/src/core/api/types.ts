@@ -45,6 +45,7 @@ export type Card = {
   type: CardType;
   kind: 'stable' | 'attack' | 'return' | 'draw';
   icon: string;
+  effect?: 'shield' | 'cards' | 'steal' | 'star';
   img_link?: string | null;
 };
 export type Player = {

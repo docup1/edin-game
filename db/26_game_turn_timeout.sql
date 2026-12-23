@@ -109,6 +109,8 @@ BEGIN
     FROM games g
     WHERE g.id_game = p_game_id;
     IF winner_id IS NOT NULL THEN RETURN winner_id; END IF;
+    -- Resolve the entire effect chain before checking victory.
+    IF EXISTS (SELECT 1 FROM game_effect_resolution WHERE id_game = p_game_id) THEN RETURN NULL; END IF;
 
     SELECT p.id_player INTO winner_id
     FROM players p
@@ -520,7 +522,7 @@ BEGIN
     RETURN '{}'::jsonb;
 END $$;
 
-CREATE OR REPLACE FUNCTION api_get_game_state(p_user_id uuid, p_game_id bigint)
+CREATE OR REPLACE FUNCTION _api_base_game_state(p_user_id uuid, p_game_id bigint)
 RETURNS jsonb LANGUAGE plpgsql STABLE AS $$
 DECLARE
     player_id bigint;

@@ -9,7 +9,7 @@ INSERT INTO mechanics (mechanic_name, mechanic_type) VALUES
     ('MOVE_TO_HAND',            'active'),
     ('MOVE_TO_STABLE',          'active'),
     ('MOVE_TO_DISCARD',         'active'),
-    ('MOVE_TO_NURSERY',         'active'),
+    ('RETURN_TO_HAND',         'active'),
     ('DRAW_FROM_DECK',          'active'),
     ('DISCARD_FROM_HAND',       'active'),
     ('SACRIFICE_FROM_STABLE',   'active'),

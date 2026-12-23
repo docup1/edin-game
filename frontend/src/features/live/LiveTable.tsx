@@ -1,22 +1,16 @@
+import { GameChoicePrompt, type GameChoice } from './GameChoice';
+import { asCard, type Template, type RawCard } from '../../core/api/gameCard';
 import { AccountButton } from '../../app/Account';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ApiError, apiClient, recoverExpiredSession } from '../../core/api/httpClient';
 import { appEnv } from '../../core/config/env';
 import { useNotifications } from '../../core/notifications';
-import type { Card, CardType, Player } from '../../core/api/types';
+import type { Card, Player } from '../../core/api/types';
 import { GameView } from '../game/view';
 import { getTableActivity, type TableActivity } from '../game/table-activity';
 import { getInviteState, getPartyAccess } from './invite-state-policy.mjs';
 
-type RawCard = {
-  card_id: number;
-  template_id?: number;
-  name: string;
-  description?: string;
-  img_link?: string | null;
-  mechanics?: string[];
-};
 type RawPlayer = {
   id_player: number;
   is_host: boolean;
@@ -42,16 +36,11 @@ type Snapshot = {
   current_player_id: number;
   winner_id: number | null;
   deck_count: number;
+  choice: GameChoice | null;
+  effect_log?: string[];
   players: RawPlayer[];
   discard: RawCard[];
   available: { card_id: number; needs_target: boolean; targets: { id: number; label: string }[] }[];
-};
-type Template = {
-  id: number;
-  name: string;
-  description: string;
-  img_link: string;
-  mechanics: string[];
 };
 type EventPayload = { data?: Snapshot };
 type GameAccess = 'checking' | 'member' | 'invite' | 'error';
@@ -83,40 +72,6 @@ function message(error: unknown) {
   if (error instanceof Error && 'code' in error && typeof error.code === 'string')
     return errors[error.code] ?? error.message;
   return error instanceof Error ? error.message : 'Не удалось выполнить действие.';
-}
-function asCard(raw: RawCard, templates: Map<number, Template>): Card {
-  const template = raw.template_id ? templates.get(raw.template_id) : undefined;
-  const mechanics = raw.mechanics ?? template?.mechanics ?? [];
-  const unicorn = mechanics.includes('COUNT_AS_UNICORN');
-  const stableEffect =
-    unicorn || mechanics.includes('PROTECT_STABLE') || mechanics.includes('EXTRA_ACTION');
-  const kind: Card['kind'] = mechanics.includes('STEAL_FROM_STABLE')
-    ? 'attack'
-    : mechanics.includes('DRAW_FROM_DECK')
-      ? 'draw'
-      : stableEffect
-        ? 'stable'
-        : 'return';
-  const type: CardType = unicorn
-    ? raw.name.startsWith('Малыш:')
-      ? 'baby_unicorn'
-      : 'basic_unicorn'
-    : mechanics.includes('PROTECT_STABLE') || mechanics.includes('EXTRA_ACTION')
-      ? 'upgrade'
-      : kind === 'attack'
-        ? 'spell'
-        : kind === 'draw'
-          ? 'instant'
-          : 'spell';
-  return {
-    id: String(raw.card_id),
-    name: raw.name,
-    description: raw.description ?? template?.description ?? '',
-    img_link: raw.img_link ?? template?.img_link ?? null,
-    kind,
-    type,
-    icon: unicorn ? '🦄' : kind === 'attack' ? '⚡' : kind === 'draw' ? '✨' : '📜',
-  };
 }
 function useGameSnapshot(id: string) {
   const notify = useNotifications();
@@ -244,9 +199,13 @@ export function LiveTable() {
     mode: 'view' | 'attack' | 'return';
     pending?: { turn: number; cardId: string };
   } | null>(null);
-  const [index, setIndex] = useState(0);
   const [busy, setBusy] = useState(false);
   const actionPending = useRef(false);
+  useEffect(() => {
+    if (snapshot?.choice?.waiting_for === snapshot?.self_player_id && snapshot?.choice) {
+      setViewer(null);
+    }
+  }, [snapshot?.choice, snapshot?.self_player_id]);
   useEffect(() => {
     let active = true;
     void apiClient
@@ -298,7 +257,6 @@ export function LiveTable() {
   );
   const open = (title: string, cards: Card[], mode: 'view' | 'attack' | 'return' = 'view') => {
     setViewer({ title, cards, mode });
-    setIndex(0);
   };
   const play = (cardId = selected ?? undefined) => {
     const card = hand.find((item) => item.id === cardId);
@@ -320,7 +278,6 @@ export function LiveTable() {
         mode: card.kind === 'attack' ? 'attack' : 'return',
         pending: { turn: snapshot.turn, cardId: card.id },
       });
-      setIndex(0);
       return;
     }
     void perform(`/api/games/${id}/event?do=play`, {
@@ -331,9 +288,9 @@ export function LiveTable() {
       if (ok) setSelected(null);
     });
   };
-  const confirmTarget = () => {
+  const confirmTarget = (targetId: string) => {
     const pending = viewer?.pending;
-    const target = viewer?.cards[index];
+    const target = viewer?.cards.find((card) => card.id === targetId);
     if (!pending || !target || !snapshot || actionPending.current) return;
     const available = snapshot.available.find((item) => item.card_id === Number(pending.cardId));
     if (
@@ -393,7 +350,9 @@ export function LiveTable() {
   return (
     <>
       <GameView
+        gameId={snapshot.game_id}
         activity={activity}
+        effectLog={snapshot.effect_log ?? []}
         players={players}
         hand={hand}
         discard={discard}
@@ -413,8 +372,7 @@ export function LiveTable() {
         setHandOpen={setHandOpen}
         viewer={viewer}
         setViewer={setViewer}
-        index={index}
-        setIndex={setIndex}
+        choiceActive={Boolean(snapshot.choice && snapshot.choice.waiting_for === snapshot.self_player_id)}
         open={open}
         play={play}
         discardCard={(cardId) => {
@@ -441,6 +399,22 @@ export function LiveTable() {
           });
         }}
       />
+      {snapshot.choice && (
+        <GameChoicePrompt
+          key={snapshot.choice.deadline}
+          choice={snapshot.choice}
+          selfId={snapshot.self_player_id}
+          templates={byTemplate}
+          busy={busy}
+          onChoose={(target) => {
+            void perform(`/api/games/${id}/event?do=choose`, {
+              turn: snapshot.turn,
+              request_id: crypto.randomUUID(),
+              target_id: target,
+            });
+          }}
+        />
+      )}
       {winnerName && (
         <div
           className="game-victory-overlay"
@@ -450,7 +424,7 @@ export function LiveTable() {
         >
           <section className="game-victory-card">
             <span className="game-victory-badge" aria-hidden="true">
-              ★
+              <img alt="" src="/art/motifs/trophy.svg" width="46" />
             </span>
             <p className="game-victory-eyebrow">Партия завершена</p>
             <h1 id="game-victory-title">{selfWon ? 'Вы победили!' : 'Победитель определён'}</h1>

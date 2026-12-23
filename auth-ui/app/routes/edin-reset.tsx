@@ -8,7 +8,7 @@ import { env } from '@/server/infra/env.server';
 import { z } from 'zod';
 import { data, Form, useLoaderData, useActionData, useNavigation, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
 
-export const meta = () => [{ title: 'Восстановление пароля — EDIN GAME' }];
+export const meta = () => [{ title: 'Восстановление пароля — Единорожий переполох' }];
 export async function loader({ request }: LoaderFunctionArgs) {
   const { csrfToken, headers } = await loaderCsrf(request);
   return data({ csrfToken, ...ceremonyParams(new URL(request.url).searchParams) }, { headers });

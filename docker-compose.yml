@@ -5,8 +5,10 @@ services:
     environment:
       GOMAXPROCS: "2"
       GOFLAGS: "-p=2"
+      # Keep downloaded Go modules on tmpfs alongside the build workspace.
+      GOPATH: /tmp/go
     tmpfs:
-      - /tmp:size=1536m
+      - /tmp:size=5g
       - /root/.cache/go-build:size=1536m
     entrypoint: ["/bin/sh", "-ec"]
     command:
@@ -14,10 +16,14 @@ services:
         sql_version=f62a6adb4105bf2e1e84112130c0bbaea8128dee
         auth_version=v1.8.1
         if [ -x /release/caddy ] && grep -q 'reactive_sql .*f62a6adb4105' /release/modules && grep -q "security $$auth_version" /release/modules; then exit 0; fi
-        xcaddy build v2.11.9 \
-          --with github.com/docup1/caddy-reactive-sql/caddy@$$sql_version \
-          --with github.com/greenpau/caddy-security@$$auth_version \
-          --output /release/caddy-next
+        for attempt in 1 2 3; do
+          if xcaddy build v2.11.9 \
+            --with github.com/docup1/caddy-reactive-sql/caddy@$$sql_version \
+            --with github.com/greenpau/caddy-security@$$auth_version \
+            --output /release/caddy-next; then break; fi
+          if [ "$$attempt" = 3 ]; then exit 1; fi
+          sleep 2
+        done
         /release/caddy-next list-modules --versions > /release/modules-next
         grep -q 'reactive_sql .*f62a6adb4105' /release/modules-next
         grep -q "security $$auth_version" /release/modules-next
@@ -32,7 +38,7 @@ services:
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
-        for file in /updates/11_starter_catalog.sql /updates/22_functions_admin.sql /updates/23_gateway_lobby.sql /updates/24_gateway_game.sql /updates/25_gateway_admin.sql /updates/26_game_turn_timeout.sql /updates/27_profile_games.sql; do
+        for file in /updates/09_mechanics_schema.sql /updates/10_mechanic_seed.sql /updates/11_starter_catalog.sql /updates/22_functions_admin.sql /updates/23_gateway_lobby.sql /updates/24_gateway_game.sql /updates/25_gateway_admin.sql /updates/26_game_turn_timeout.sql /updates/27_profile_games.sql /updates/28_game_mechanics.sql; do
           psql -h db -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -v ON_ERROR_STOP=1 -f "$$file"
         done
     environment:

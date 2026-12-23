@@ -4,6 +4,7 @@ export const sections: { title: string; options: { key: keyof Preferences; label
     title: 'Отображение',
     options: [
       { key: 'dark', label: 'Тёмная тема' },
+      { key: 'backgrounds', label: 'Иллюстрации фонов' },
       { key: 'contrast', label: 'Высокая контрастность' },
     ],
   },

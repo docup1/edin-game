@@ -5,7 +5,7 @@ import { assertCsrf, loaderCsrf } from '@/server/csrf';
 import { recaptchaRejects } from '@/server/infra/recaptcha.server';
 import { data, redirect, Form, useLoaderData, useActionData, useNavigation, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
 
-export const meta = () => [{ title: 'Вход — EDIN GAME' }];
+export const meta = () => [{ title: 'Вход — Единорожий переполох' }];
 export async function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   if (url.searchParams.has('authRequest') || url.searchParams.has('samlRequest'))
@@ -33,7 +33,7 @@ export default function Login() {
   if (requestId) query.set('requestId', requestId);
   if (organization) query.set('organization', organization);
   const suffix = query.size ? '?' + query.toString() : '';
-  return <AuthPage title="Вход в игру" description="Войдите в свой аккаунт EDIN GAME.">
+  return <AuthPage title="Вход в игру" description="Войдите, чтобы присоединиться к партии.">
     {notice === 'password-set' && <p className="edin-help" role="status">Пароль установлен. Теперь войдите в аккаунт.</p>}
     <Form method="post">
       <ContextFields csrf={csrfToken} requestId={requestId} organization={organization} />

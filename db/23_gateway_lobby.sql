@@ -37,6 +37,7 @@ BEGIN
         RETURN jsonb_build_object('error', 'host_must_cancel');
     END IF;
     PERFORM sp_leave_game(pid);
+    IF g.move_status THEN PERFORM _game_revalidate_pending(p_game_id); END IF;
     RETURN '{}'::jsonb;
 END $$;
 
@@ -93,6 +94,7 @@ BEGIN
           AND c.id_card IN (SELECT * FROM _cards_in_zone(p_game_id, 'deck'))) < player_count THEN
         RETURN jsonb_build_object('error', 'deck_incomplete');
     END IF;
+    PERFORM _game_shuffle_deck(p_game_id);
     -- Place babies before drawing, so the remaining babies cannot be drawn first.
     FOR player IN SELECT * FROM players WHERE id_game = p_game_id ORDER BY move_order LOOP
         SELECT c.id_card INTO baby_id FROM cards c JOIN card_templates t USING (id_card_template)
@@ -104,8 +106,8 @@ BEGIN
     FOR player IN SELECT * FROM players WHERE id_game = p_game_id ORDER BY move_order LOOP
         FOR i IN 1..5 LOOP PERFORM sp_draw(p_game_id, player.id_player); END LOOP;
     END LOOP;
-    PERFORM sp_draw(p_game_id, (SELECT id_player FROM players WHERE id_game = p_game_id ORDER BY move_order LIMIT 1));
     UPDATE games SET move_status = TRUE WHERE id_game = p_game_id;
+    PERFORM _game_begin_turn_effects(p_game_id);
     RETURN jsonb_build_object('game_id', p_game_id, 'first',
         (SELECT id_player FROM players WHERE id_game = p_game_id ORDER BY move_order LIMIT 1));
 END $$;

@@ -53,3 +53,57 @@
 .edin-error { color: var(--error); margin: 0; font-weight: 600; }
 .edin-help { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0; }
 @media (max-width: 480px) { .edin-main { align-items: start; padding-top: 24px; } }
+
+.edin-brand {
+  display:inline-flex; align-items:center; gap:9px; max-width:75%;
+  font:800 clamp(14px,3.4vw,22px)/1.05 Onest,sans-serif; letter-spacing:-.04em;
+}
+.edin-brand img { flex:none }
+.edin-main {
+  background-color:#8ae5ff;
+  background-image:radial-gradient(#fff8 1.5px,transparent 1.6px);
+  background-size:16px 16px;
+}
+.dark .edin-main { background-color:#1d2241; background-image:radial-gradient(#ffffff24 1.5px,transparent 1.6px) }
+.edin-mark img { display:block; transform:rotate(-8deg) }
+.edin-card button[type=submit] { background:#ffe04d; color:#15111d }
+
+html[data-world='rainbow'] { --world-image: url('/id/images/landscapes/rainbow.webp'); }
+html[data-world='candy'] { --world-image: url('/id/images/landscapes/candy.webp'); }
+html[data-world='space'] { --world-image: url('/id/images/landscapes/space.webp'); }
+html[data-world='sea'] { --world-image: url('/id/images/landscapes/sea.webp'); }
+html[data-world='forest'] { --world-image: url('/id/images/landscapes/forest.webp'); }
+html[data-world='ice'] { --world-image: url('/id/images/landscapes/ice.webp'); }
+html[data-world]:not([data-world-off]) .edin-main {
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at center, #fff 0%, #ffffffdd 26%, #ffffff33 70%), var(--world-image);
+  background-size: cover;
+  background-position: center;
+}
+html.dark[data-world]:not([data-world-off]) .edin-main {
+  background-image: radial-gradient(ellipse at center, #151b2a 0%, #151b2add 28%, #151b2a66 75%), var(--world-image);
+}
+@media (max-width: 700px) {
+  html[data-world]:not([data-world-off]) .edin-main {
+    background-size: cover, auto 48vh;
+    background-repeat: no-repeat;
+    background-position: center, center bottom;
+  }
+}
+@media (max-width: 700px) {
+  html[data-world='rainbow'] { --world-sky: #98f1d7; }
+  html[data-world='candy'] { --world-sky: #ffc2bc; }
+  html[data-world='space'] { --world-sky: #241560; }
+  html[data-world='sea'] { --world-sky: #60ceff; }
+  html[data-world='forest'] { --world-sky: #9cf4d7; }
+  html[data-world='ice'] { --world-sky: #89d2ff; }
+  html[data-world]:not([data-world-off]) .edin-main {
+    background-color: var(--world-sky);
+    background-image: linear-gradient(to bottom, var(--world-sky), #ffffff22 70%), var(--world-image);
+    background-size: cover, auto 48vh;
+  }
+  html.dark[data-world]:not([data-world-off]) .edin-main {
+    --world-sky: #151b2a;
+    background-image: linear-gradient(to bottom, var(--world-sky), #151b2a66 70%), var(--world-image);
+  }
+}

@@ -16,6 +16,8 @@ DECLARE
     extra_action_template bigint;
     bonus_card bigint;
     hand_size integer;
+    plain_template bigint;
+    plain_mechanic bigint;
 BEGIN
     created := api_create_game(u1, 2, NULL);
     gid := (created->>'game_id')::bigint;
@@ -87,17 +89,14 @@ BEGIN
         RAISE EXCEPTION 'discard over hand limit must reduce hand to seven: %', result;
     END IF;
 
-    SELECT pc.id_card INTO cid FROM player_cards pc JOIN cards c USING (id_card)
-    WHERE pc.id_player = pid AND NOT pc.is_public AND NOT EXISTS (
-      SELECT 1 FROM template_mechanics tm JOIN mechanics m USING(id_mechanic)
-      WHERE tm.id_card_template = c.id_card_template AND m.mechanic_name = 'STEAL_FROM_STABLE') LIMIT 1;
-    IF cid IS NULL THEN
-        SELECT c.id_card INTO cid FROM cards c WHERE c.id_game = gid
-          AND NOT EXISTS (SELECT 1 FROM player_cards pc WHERE pc.id_card = c.id_card)
-          AND NOT EXISTS (SELECT 1 FROM template_mechanics tm JOIN mechanics m USING(id_mechanic)
-                          WHERE tm.id_card_template = c.id_card_template AND m.mechanic_name = 'STEAL_FROM_STABLE') LIMIT 1;
-        PERFORM sp_move_card(pid, cid, 'hand');
-    END IF;
+    -- A plain unicorn keeps this turn test independent of random card effects.
+    SELECT id_mechanic INTO plain_mechanic FROM mechanics WHERE mechanic_name = 'COUNT_AS_UNICORN';
+    plain_template := (sp_upsert_card_template(NULL, 'Простой единорог', 'Без эффекта',
+        'test://gateway/plain-unicorn')->>'id')::bigint;
+    PERFORM sp_set_card_mechanics(plain_template, ARRAY[plain_mechanic]);
+    PERFORM sp_add_cards_to_game(gid, plain_template, 1);
+    SELECT id_card INTO cid FROM cards WHERE id_game = gid AND id_card_template = plain_template;
+    PERFORM sp_move_card(pid, cid, 'hand');
     result := api_game_event(u2, gid, 'play', 1, cid, NULL);
     IF result->>'error' IS DISTINCT FROM 'not_your_turn' THEN
         RAISE EXCEPTION 'another player must not play: %', result;

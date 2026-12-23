@@ -1,3 +1,4 @@
+import { Icon } from '../../core/ui/Icon';
 import { AccountButton } from '../../app/Account';
 import { Link } from 'react-router';
 import { Button } from '../../core/ui/Button';
@@ -7,22 +8,31 @@ export function MenuView({ panel, setPanel }: ReturnType<typeof useMenuControlle
   return (
     <div className="menu-page">
       <header className="topbar">
-        <strong>EDIN GAME</strong>
+        <strong className="brand">
+          <img src="/art/edin.webp" alt="" />
+          Единорожий переполох
+        </strong>
         <AccountButton />
       </header>
       <main className="menu-content">
-        <div className="menu-mark">✦</div>
-        <h1>EDIN GAME</h1>
+        <div className="menu-mark" aria-hidden="true">
+          <img src="/art/15.webp" alt="" />
+          <img src="/art/edin.webp" alt="" />
+          <img src="/art/11.webp" alt="" />
+        </div>
+        <h1>
+          Единорожий <em>переполох</em>
+        </h1>
         <p>{menuTitle}</p>
         <div className="menu-actions">
           <Link className="neo-button primary" to="/games">
-            Играть
+            <Icon name="play" /> Играть
           </Link>
           <Link className="neo-button" to="/information">
-            Информация
+            <Icon name="book" /> Информация
           </Link>
           <Link className="neo-button" to="/settings">
-            Настройки
+            <Icon name="settings" /> Настройки
           </Link>
         </div>
         {panel && (

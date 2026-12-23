@@ -742,6 +742,8 @@ paths:
         увеличивает лимит. После исчерпания лимита сервер автоматически завершает ход.
         На весь ход даётся 5 минут от его начала; поздний запрос возвращает `turn_expired`,
         дисквалифицированный игрок получает `disqualified`.
+        При ожидании выбора таймер хода приостанавливается. На выбор даётся 5 минут,
+        ответ передаётся через `do=choose` с идентификатором варианта в `target_id`.
       security:
         - cookieAuth: []
       parameters:
@@ -752,7 +754,7 @@ paths:
           required: true
           schema:
             type: string
-            enum: [play, discard, end]
+            enum: [play, discard, end, choose]
       requestBody:
         required: true
         content:

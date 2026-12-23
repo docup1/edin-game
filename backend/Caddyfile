@@ -178,7 +178,7 @@
 			}
 			field action text {
 				required
-				enum "play" "discard" "end"
+				enum "play" "discard" "end" "choose"
 			}
 			field card_id int64 {
 				nullable

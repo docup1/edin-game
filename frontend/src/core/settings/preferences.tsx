@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 export type Preferences = {
+  backgrounds: boolean;
   dark: boolean;
   contrast: boolean;
   motion: boolean;
@@ -9,6 +10,7 @@ export type Preferences = {
   focus: boolean;
 };
 const defaults: Preferences = {
+  backgrounds: true,
   dark: false,
   contrast: false,
   motion: false,
@@ -35,6 +37,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(load);
   useEffect(() => {
     const root = document.documentElement;
+    root.toggleAttribute('data-world-off', !settings.backgrounds);
     Object.entries(settings).forEach(([name, value]) =>
       root.toggleAttribute(`data-pref-${name.toLowerCase()}`, value),
     );

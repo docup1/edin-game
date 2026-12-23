@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import type { PointerEvent } from 'react';
 import { useQuietMotion } from '../../../core/motion';
 import { cardTypeLabels } from '../model';
@@ -13,6 +13,13 @@ export function CardCarousel({ cards, index, onChange }: Props) {
   const updateFrame = useRef<number | null>(null);
   const dragFrame = useRef<number | null>(null);
   const quiet = useQuietMotion();
+  const initialIndex = useRef(index);
+
+  useLayoutEffect(() => {
+    const el = track.current;
+    const card = el?.querySelector<HTMLElement>(`[data-carousel-index="${initialIndex.current}"]`);
+    if (el && card) el.scrollLeft = card.offsetLeft + card.offsetWidth / 2 - el.clientWidth / 2;
+  }, []);
 
   const clampScroll = useCallback((value: number) => {
     const el = track.current;

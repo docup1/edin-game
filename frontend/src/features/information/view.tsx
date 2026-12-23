@@ -1,3 +1,5 @@
+import { DeckGallery } from './DeckGallery';
+import { Icon } from '../../core/ui/Icon';
 import { ruleSections } from './model';
 import type { useInformationController } from './controller';
 export function InformationView({ goBack }: ReturnType<typeof useInformationController>) {
@@ -7,9 +9,12 @@ export function InformationView({ goBack }: ReturnType<typeof useInformationCont
         ← Назад
       </button>
       <div className="settings-heading">
-        <h1>Информация</h1>
+        <h1>
+          <Icon name="book" /> Информация
+        </h1>
         <p>Правила, карты и порядок хода</p>
       </div>
+      <DeckGallery />
       <div className="neo-panel information-panel">
         {ruleSections.map((section) => (
           <section key={section.id} id={section.id}>

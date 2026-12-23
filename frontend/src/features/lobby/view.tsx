@@ -1,3 +1,4 @@
+import { Icon } from '../../core/ui/Icon';
 import { Link } from 'react-router';
 import { Button } from '../../core/ui/Button';
 import { TextField } from '../../core/ui/TextField';
@@ -23,9 +24,11 @@ export function LobbyView({
         ← На главную
       </Link>
       <div className="page-heading">
-        <h1>Поиск игры</h1>
+        <h1>
+          <Icon name="search" /> Поиск игры
+        </h1>
         <Button disabled={busy} onClick={() => void createGame()}>
-          Создать игру
+          <Icon name="plus" /> Создать игру
         </Button>
       </div>
       <div className="neo-panel filters">
@@ -71,7 +74,10 @@ export function LobbyView({
                         : 'Ожидание игроков'}
                 </p>
               </div>
-              <span>{g.needs_password ? '▣ С паролем' : 'Без пароля'}</span>
+              <span>
+                {g.needs_password && <Icon name="lock" />}
+                {g.needs_password ? 'С паролем' : 'Без пароля'}
+              </span>
               {g.needs_password && !g.mine && !g.started && g.occupied < g.seats && (
                 <label>
                   Пароль{' '}
@@ -89,10 +95,7 @@ export function LobbyView({
                   {g.started ? 'Игра началась' : 'Нет мест'}
                 </Button>
               ) : g.mine && g.started ? (
-                <Link
-                  className="neo-button primary"
-                  to={`/game/${g.id}`}
-                >
+                <Link className="neo-button primary" to={`/game/${g.id}`}>
                   Вернуться в игру
                 </Link>
               ) : (

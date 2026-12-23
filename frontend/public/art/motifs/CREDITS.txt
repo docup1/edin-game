@@ -1,0 +1,17 @@
+Twemoji v14.0.2 graphics © Twitter, Inc and other contributors. Unmodified SVG assets.
+Creative Commons Attribution 4.0 International https://creativecommons.org/licenses/by/4.0/
+https://github.com/twitter/twemoji/tree/v14.0.2/assets/svg/
+dawn.svg = 1f305.svg
+cloud.svg = 2601.svg
+garden.svg = 1f33b.svg
+comet.svg = 2604.svg
+stream.svg = 1f4a7.svg
+magic.svg = 1fa84.svg
+friend.svg = 1f49e.svg
+dream.svg = 1f319.svg
+rainbow.svg = 1f308.svg
+meadow.svg = 1f33c.svg
+trophy.svg = 1f3c6.svg
+spark.svg = 2728.svg
+star.svg = 2b50.svg
+candy.svg = 1f36c.svg

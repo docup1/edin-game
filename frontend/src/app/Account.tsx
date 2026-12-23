@@ -1,3 +1,4 @@
+import { Icon } from '../core/ui/Icon';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ProfileGames } from './ProfileGames';
@@ -99,7 +100,9 @@ export function AccountPage() {
         ← Назад
       </Link>
       <div className="page-heading">
-        <h1>Профиль</h1>
+        <h1>
+          <Icon name="profile" /> Профиль
+        </h1>
       </div>
       {identity ? (
         <>
@@ -107,7 +110,9 @@ export function AccountPage() {
             <Avatar identity={identity} />
             <div>
               <h2>{accountName(identity)}</h2>
-              {identity.email && identity.email !== accountName(identity) && <p>{identity.email}</p>}
+              {identity.email && identity.email !== accountName(identity) && (
+                <p>{identity.email}</p>
+              )}
             </div>
             <a className="neo-button" href="/id/password/reset">
               Восстановить пароль

@@ -37,14 +37,6 @@ BEGIN
                    WHERE NOT EXISTS (SELECT 1 FROM mechanics m WHERE m.id_mechanic = u.id)) THEN
         RETURN jsonb_build_object('error', 'invalid_mechanics');
     END IF;
-    IF EXISTS (SELECT 1 FROM mechanics m
-               WHERE m.id_mechanic = ANY(mechanic_ids)
-                 AND m.mechanic_name NOT IN ('COUNT_AS_UNICORN', 'DRAW_FROM_DECK',
-                                             'PROTECT_STABLE', 'STEAL_FROM_STABLE',
-                                             'EXTRA_ACTION')) THEN
-        RETURN jsonb_build_object('error', 'unsupported_mechanics');
-    END IF;
-
     card := sp_upsert_card_template(p_id, btrim(p_name), p_description, p_img_link);
     mechanics_result := sp_set_card_mechanics((card->>'id')::bigint, mechanic_ids);
     RETURN card || jsonb_build_object('mechanics', mechanics_result->'mechanics');

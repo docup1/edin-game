@@ -21,7 +21,7 @@
 			}
 			sql_query event_result {
 				database primary
-				query "WITH r AS MATERIALIZED (SELECT api_game_event(api_identity_uuid(:issuer, :subject), :game, :action, :turn, :card, :target) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
+				query "WITH r AS MATERIALIZED (SELECT api_game_event_v2(api_identity_uuid(:issuer, :subject), :game, :action, :turn, :card, :target, :request_id) AS data) SELECT COALESCE(data->>'error', '') AS error, data FROM r"
 				bind issuer input.identity.issuer
 				bind subject input.identity.subject
 				bind game input.event.id
@@ -29,6 +29,7 @@
 				bind turn input.event.turn
 				bind card input.event.card_id
 				bind target input.event.target_id
+				bind request_id input.event.request_id
 				result row
 				model operation_result
 				expose error

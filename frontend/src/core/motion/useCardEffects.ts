@@ -34,7 +34,7 @@ export function useCardEffects(
       const ghost = document.createElement('div');
       ghost.className = 'motion-flight game-card table-card-flight';
       ghost.setAttribute('aria-hidden', 'true');
-      ghost.textContent = action.kind === 'draw' ? '✦' : action.card.name;
+      ghost.textContent = action.kind === 'draw' ? '' : action.card.name;
       ghost.style.left = `${from.left + from.width / 2}px`;
       ghost.style.top = `${from.top + from.height / 2}px`;
       if (action.kind === 'draw') {

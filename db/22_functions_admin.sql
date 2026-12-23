@@ -17,15 +17,13 @@ CREATE OR REPLACE FUNCTION fn_list_mechanics() RETURNS jsonb AS $$
         'code',        mechanic_name::text,
         'name',        mechanic_name::text,
         'type',        mechanic_type::text,
-        'supported',   mechanic_name IN ('COUNT_AS_UNICORN', 'DRAW_FROM_DECK',
-                                          'PROTECT_STABLE', 'STEAL_FROM_STABLE',
-                                          'EXTRA_ACTION'),
+        'supported',   true,
         'description', CASE mechanic_name
             WHEN 'MOVE_TO_DECK'            THEN 'Положить карту в колоду с указанием позиции'
             WHEN 'MOVE_TO_HAND'            THEN 'Передать карту в руку игрока'
             WHEN 'MOVE_TO_STABLE'          THEN 'Поместить карту в стойло игрока'
             WHEN 'MOVE_TO_DISCARD'         THEN 'Отправить карту в сброс'
-            WHEN 'MOVE_TO_NURSERY'         THEN 'Отправить малыша в ясли (в этой реализации - в сброс)'
+            WHEN 'RETURN_TO_HAND'          THEN 'Вернуть карту из стойла в руку текущего владельца'
             WHEN 'DRAW_FROM_DECK'          THEN 'Игрок берёт карту из колоды'
             WHEN 'DISCARD_FROM_HAND'       THEN 'Игрок сбрасывает карту с руки'
             WHEN 'SACRIFICE_FROM_STABLE'   THEN 'Игрок уничтожает карту у себя в стойле'
@@ -117,6 +115,7 @@ $$ LANGUAGE sql;
 -- Полностью заменяет набор механик шаблона. Неизвестные id молча игнорируются.
 CREATE OR REPLACE FUNCTION sp_set_card_mechanics(p_id_template bigint, p_ids bigint[])
 RETURNS jsonb AS $$
+    UPDATE card_templates SET effect_program = NULL WHERE id_card_template = p_id_template;
     DELETE FROM template_mechanics WHERE id_card_template = p_id_template;
     INSERT INTO template_mechanics (id_mechanic, id_card_template)
     SELECT i, p_id_template FROM unnest(COALESCE(p_ids, ARRAY[]::bigint[])) AS i;

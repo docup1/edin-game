@@ -1,3 +1,4 @@
+import { Icon } from '../../core/ui/Icon';
 import { useNavigate } from 'react-router';
 import { sections } from './model';
 import type { useSettingsController } from './controller';
@@ -12,7 +13,9 @@ export function SettingsView({ settings, toggle }: ReturnType<typeof useSettings
         ← Назад
       </button>
       <div className="settings-heading">
-        <h1>Настройки</h1>
+        <h1>
+          <Icon name="settings" /> Настройки
+        </h1>
         <p>Параметры отображения и доступности на этом устройстве.</p>
       </div>
       <div className="neo-panel settings-panel">

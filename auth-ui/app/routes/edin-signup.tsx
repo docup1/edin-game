@@ -10,7 +10,7 @@ import { env } from '@/server/infra/env.server';
 import { z } from 'zod';
 import { data, Form, Link, useLoaderData, useActionData, useNavigation, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
 
-export const meta = () => [{ title: 'Регистрация — EDIN GAME' }];
+export const meta = () => [{ title: 'Регистрация — Единорожий переполох' }];
 const emailSchema = z.string().trim().email().max(254);
 export async function loader({ request }: LoaderFunctionArgs) {
   const { csrfToken, headers } = await loaderCsrf(request);

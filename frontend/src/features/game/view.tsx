@@ -1,3 +1,6 @@
+import { usePreferences } from '../../core/settings/preferences';
+import { gameLandscape } from './landscape.mjs';
+import { Icon } from '../../core/ui/Icon';
 import { AccountButton } from '../../app/Account';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue } from 'motion/react';
@@ -6,8 +9,7 @@ import { useQuietMotion } from '../../core/motion';
 import { useCardEffects } from '../../core/motion/useCardEffects';
 import { GameMenu } from './components/GameMenu';
 import { CardFace } from './components/CardFace';
-import { CardDetails } from './components/CardDetails';
-import { CardCarousel } from './components/CardCarousel';
+import { CardBrowser } from './components/CardBrowser';
 import { cardTypeLabels } from './model';
 import type { Card } from './model';
 import type { Player } from '../../core/api/types';
@@ -16,7 +18,9 @@ import { getHandActionState } from './hand-action-policy.mjs';
 import { formatTurnCountdown, secondsUntil } from './turn-clock.mjs';
 type GameViewer = { title: string; cards: Card[]; mode: 'view' | 'attack' | 'return' };
 export interface GameViewController {
+  gameId: number;
   activity?: TableActivity[];
+  effectLog: string[];
   targetHint?: string;
   players: Player[];
   hand: Card[];
@@ -36,21 +40,22 @@ export interface GameViewController {
   setHandOpen: (open: boolean) => void;
   viewer: GameViewer | null;
   setViewer: (viewer: GameViewer | null) => void;
-  index: number;
-  setIndex: (index: number) => void;
+  choiceActive: boolean;
   open: (title: string, cards: Card[], mode?: GameViewer['mode']) => void;
   play: (id?: string) => void;
   discardCard: (id: string) => void;
-  confirmTarget: () => void;
+  confirmTarget: (cardId: string) => void;
   endTurn: () => void;
   leaveGame: () => void;
 }
 export function GameView(c: GameViewController) {
   const quiet = useQuietMotion();
+  const { settings } = usePreferences();
+  const landscape = gameLandscape(c.gameId);
   const table = useRef<HTMLDivElement>(null);
   useCardEffects(table, c.activity, c.selfPlayerId, quiet);
   const [dragging, setDragging] = useState(false);
-  const [detailsSource, setDetailsSource] = useState<'hand' | 'viewer' | null>(null);
+  const [detailsSource, setDetailsSource] = useState<'hand' | null>(null);
   const [turnSeconds, setTurnSeconds] = useState(() => secondsUntil(c.turnDeadlineAt));
   const [dragCard, setDragCard] = useState<{
     card: Card;
@@ -62,6 +67,7 @@ export function GameView(c: GameViewController) {
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
   const dragged = useRef(false);
+  const origin = useRef<DOMRect | null>(null);
   useEffect(() => {
     const update = () => setTurnSeconds(secondsUntil(c.turnDeadlineAt));
     update();
@@ -113,22 +119,17 @@ export function GameView(c: GameViewController) {
     const verb = action.kind === 'steal' ? (own ? 'украли' : 'украл') : own ? 'сыграли' : 'сыграл';
     return `${actor} ${verb} «${action.card.name}»`;
   });
-  const active = c.viewer?.cards[c.index];
-  const detailsCard =
-    detailsSource === 'hand'
-      ? c.hand.find((card) => card.id === c.selected)
-      : detailsSource === 'viewer'
-        ? active
-        : undefined;
+  const selectedCard = c.hand.find((card) => card.id === c.selected);
+  const browserOpen = Boolean(c.viewer || detailsSource);
   return (
     <div
       className="game-page"
       ref={table}
-      inert={c.gameFinished}
-      aria-hidden={c.gameFinished || undefined}
+      inert={c.gameFinished || c.choiceActive}
+      aria-hidden={c.gameFinished || c.choiceActive || undefined}
     >
-      <div className="game-toolbar">
-        <GameMenu onLeave={c.leaveGame} />
+      <div className="game-toolbar" inert={browserOpen}>
+        <GameMenu onLeave={c.leaveGame} effectLog={c.effectLog} />
         <div className="game-toolbar-actions">
           {c.turnDeadlineAt && !c.gameFinished && (
             <time
@@ -167,7 +168,12 @@ export function GameView(c: GameViewController) {
           Вас исключили из партии за бездействие. Вы можете наблюдать до её завершения.
         </div>
       )}
-      <main className={`game-layout ${dragging ? 'is-drop-target' : ''}`}>
+      <main className={`game-layout ${dragging ? 'is-drop-target' : ''}`} inert={browserOpen}>
+        {settings.backgrounds && (
+          <div className="game-landscape" data-world={landscape} aria-hidden="true">
+            <img src={`/landscapes/${landscape}.webp`} alt="" draggable={false} />
+          </div>
+        )}
         <motion.div
           layout={!quiet}
           transition={{ layout: { duration: quiet ? 0 : 0.22, ease: 'easeOut' } }}
@@ -184,25 +190,20 @@ export function GameView(c: GameViewController) {
           <div className="table-center">
             <div className="piles">
               <div className="pile deck-pile" aria-label={`Колода: ${c.deck} карт`}>
-                <span>✦</span>
+                <span>
+                  <img src="/art/edin.webp" alt="" className="deck-logo" />
+                </span>
                 <strong>{c.deck}</strong>
                 <small>Колода</small>
               </div>
               <button className="pile discard-pile" onClick={() => c.open('Сброс', c.discard)}>
-                <span>↶</span>
+                <span>
+                  <Icon name="discard" />
+                </span>
                 <strong>{c.discard.length}</strong>
                 <small>Сброс</small>
               </button>
             </div>
-            <p className="table-activity" role="status">
-              {c.targetHint ||
-                activityText?.join('. ') ||
-                (c.myTurn
-                  ? c.deck > 0
-                    ? 'Ваш ход. Выберите карту.'
-                    : 'Ваш ход. Колода пуста.'
-                  : '')}
-            </p>
           </div>
           {playersInView.map((p, i) => (
             <button
@@ -230,7 +231,7 @@ export function GameView(c: GameViewController) {
                     key={card.id}
                     data-stable-card={card.id}
                     data-card-type={card.type}
-                    aria-label={cardTypeLabels[card.type]}
+                    aria-label={card.name}
                   >
                     <CardFace card={card} />
                   </span>
@@ -240,14 +241,26 @@ export function GameView(c: GameViewController) {
           ))}
         </motion.div>
       </main>
-      <section className={`hand-drawer ${c.handOpen ? 'is-open' : ''}`}>
+      <section className={`hand-drawer ${c.handOpen ? 'is-open' : ''}`} inert={browserOpen}>
+        <p className="table-activity" role="status">
+          {selectedCard
+            ? [selectedCard.name, selectedCard.description, c.targetHint]
+                .filter(Boolean)
+                .join(' · ')
+            : activityText?.join('. ') ||
+              (c.myTurn
+                ? c.deck > 0
+                  ? 'Ваш ход. Выберите карту.'
+                  : 'Ваш ход. Колода пуста.'
+                : '')}
+        </p>
         <div className="hand-bar">
           <button
             className="hand-toggle"
             onClick={() => c.setHandOpen(!c.handOpen)}
             aria-expanded={c.handOpen}
           >
-            ▤ &nbsp; Рука · {c.hand.length} <span>{c.handOpen ? '⌄' : '⌃'}</span>
+            <Icon name="cards" /> Рука · {c.hand.length} <span>{c.handOpen ? '⌄' : '⌃'}</span>
           </button>
           <div className="hand-actions">
             <button
@@ -294,21 +307,21 @@ export function GameView(c: GameViewController) {
                     data-just-drawn={drawnIds.has(card.id) || undefined}
                     className={`game-card hand-card ${c.selected === card.id ? 'selected' : ''}`}
                     style={{ opacity: dragCard?.card.id === card.id ? 0 : 1 }}
-                    drag={canPlay}
+                    onPointerDown={(event) => {
+                      origin.current = event.currentTarget.getBoundingClientRect();
+                    }}
+                    drag={canPlay ? 'y' : false}
                     dragSnapToOrigin
                     dragMomentum={false}
                     onDragStart={(_, info) => {
-                      const el = document.querySelector<HTMLElement>(
-                        `[data-hand-card="${card.id}"]`,
-                      );
-                      if (el) {
-                        const r = el.getBoundingClientRect();
+                      const r = origin.current;
+                      if (r) {
                         dragX.set(info.offset.x);
                         dragY.set(info.offset.y);
                         setDragCard({
                           card,
-                          left: r.left - info.offset.x,
-                          top: r.top - info.offset.y,
+                          left: r.left,
+                          top: r.top,
                           width: r.width,
                           height: r.height,
                         });
@@ -320,11 +333,12 @@ export function GameView(c: GameViewController) {
                       dragX.set(info.offset.x);
                       dragY.set(info.offset.y);
                     }}
-                    onDragEnd={(_, info) => {
+                    onDragEnd={(event, info) => {
                       setDragging(false);
                       setDragCard(null);
                       const r = document.querySelector('.game-layout')?.getBoundingClientRect();
                       if (
+                        event.type === 'pointerup' &&
                         r &&
                         info.point.x >= r.left &&
                         info.point.x <= r.right &&
@@ -338,9 +352,11 @@ export function GameView(c: GameViewController) {
                     }}
                     whileDrag={{ zIndex: 20 }}
                     onClick={() => {
-                      if (!dragged.current) c.setSelected(card.id);
+                      if (dragged.current) return;
+                      if (c.selected === card.id) setDetailsSource('hand');
+                      else c.setSelected(card.id);
                     }}
-                    aria-label={`${card.name} · ${cardTypeLabels[card.type]}`}
+                    aria-label={`${card.name} · ${cardTypeLabels[card.type]} · ${card.description}`}
                     aria-pressed={c.selected === card.id}
                   >
                     <CardFace card={card} />
@@ -372,64 +388,28 @@ export function GameView(c: GameViewController) {
           </motion.div>,
           document.body,
         )}
-      <AnimatePresence>
-        {c.viewer && (
-          <motion.div
-            key="viewer"
-            initial={quiet ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={quiet ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.96 }}
-            className="viewer-screen"
-            role="dialog"
-            aria-modal="true"
-            aria-label={c.viewer.title}
-          >
-            <header className="viewer-header">
-              <div>
-                <small>{c.viewer.mode === 'view' ? 'Просмотр карт' : 'Выбор цели'}</small>
-                <h2>{c.viewer.title}</h2>
-              </div>
-              <button className="neo-button" onClick={() => c.setViewer(null)}>
-                Закрыть ✕
-              </button>
-            </header>
-            {active ? (
-              <>
-                <CardCarousel cards={c.viewer.cards} index={c.index} onChange={c.setIndex} />
-                <div className="viewer-actions">
-                  <button className="neo-button" onClick={() => setDetailsSource('viewer')}>
-                    Подробнее
-                  </button>
-                  {c.viewer.mode !== 'view' && (
-                    <button
-                      className="neo-button primary"
-                      disabled={c.busy}
-                      onClick={c.confirmTarget}
-                    >
-                      Выбрать карту
-                    </button>
-                  )}
-                </div>
-              </>
-            ) : (
-              <p className="empty-view">Здесь пока нет карт.</p>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <CardDetails
-        card={detailsCard ?? null}
-        onClose={() => setDetailsSource(null)}
-        onPlay={
-          detailsSource === 'hand' && canPlay && detailsCard
-            ? () => {
-                const id = detailsCard.id;
-                setDetailsSource(null);
-                c.play(id);
-              }
-            : undefined
-        }
-      />
+      {c.viewer && (
+        <CardBrowser
+          key={c.viewer.title}
+          title={c.viewer.title}
+          cards={c.viewer.cards}
+          mode={c.viewer.mode === 'view' ? 'view' : 'select'}
+          busy={c.busy}
+          onClose={() => c.setViewer(null)}
+          onSelect={(card) => c.confirmTarget(card.id)}
+        />
+      )}
+      {detailsSource === 'hand' && selectedCard && (
+        <CardBrowser
+          title="Карты в руке"
+          cards={c.hand}
+          mode="view"
+          initialIndex={c.hand.findIndex((card) => card.id === selectedCard.id)}
+          actionLabel={canPlay ? 'Сыграть карту' : undefined}
+          onClose={() => setDetailsSource(null)}
+          onSelect={(card) => { setDetailsSource(null); c.play(card.id); }}
+        />
+      )}
     </div>
   );
 }

@@ -20,7 +20,7 @@ import {
 } from 'react-router';
 import type { MetaFunction } from 'react-router';
 
-export const meta: MetaFunction = () => [{ title: 'Выход — EDIN GAME' }];
+export const meta: MetaFunction = () => [{ title: 'Выход — Единорожий переполох' }];
 
 /** Hidden form value that asks the POST to sign out of every account in this browser. */
 const SCOPE_ALL = 'all';

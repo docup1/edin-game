@@ -22,10 +22,14 @@ BEGIN
     v_tpl := (v->>'id')::bigint;
     ASSERT jsonb_array_length(v->'mechanics') = 1, 'механика не сохранена';
 
-    -- неподдерживаемая механика и неверные поля
-    ASSERT api_admin_upsert_card_template(NULL, 'API-плохая', 'o', 'adm-api://2',
-               jsonb_build_array(v_bad))->>'error' = 'unsupported_mechanics',
-           'неподдерживаемая механика принята';
+    -- Все механики поддерживаются, неизвестные идентификаторы отклоняются.
+    v := api_admin_upsert_card_template(NULL, 'API-уничтожение', 'описание', 'adm-api://2',
+                                         jsonb_build_array(v_bad));
+    ASSERT (v->>'error') IS NULL, 'механика уничтожения не принята';
+    ASSERT api_admin_upsert_card_template(NULL, 'API-плохая', 'o', 'adm-api://bad',
+               '[999999999]'::jsonb)->>'error' = 'invalid_mechanics', 'неизвестная механика принята';
+    ASSERT NOT EXISTS (SELECT 1 FROM jsonb_array_elements(fn_list_mechanics()) m
+                       WHERE m->>'supported' <> 'true'), 'не все механики поддерживаются';
     ASSERT api_admin_upsert_card_template(NULL, '   ', 'o', 'adm-api://3',
                '[]'::jsonb)->>'error' = 'invalid_card',
            'пустое имя принято';
@@ -57,9 +61,8 @@ BEGIN
            'механики не заменены';
     ASSERT api_admin_set_card_mechanics(999999, jsonb_build_array(v_uni))->>'error' = 'not_found',
            'замена механик несуществующей карты';
-    ASSERT api_admin_set_card_mechanics(v_tpl, jsonb_build_array(v_bad))->>'error'
-               = 'unsupported_mechanics',
-           'замена на неподдерживаемую механику принята';
+    ASSERT api_admin_set_card_mechanics(v_tpl, '[999999999]'::jsonb)->>'error'
+               = 'invalid_mechanics', 'неизвестная механика принята';
     ASSERT (SELECT count(*) FROM template_mechanics WHERE id_card_template = v_tpl) = 1,
            'неудачная замена изменила механики';
 

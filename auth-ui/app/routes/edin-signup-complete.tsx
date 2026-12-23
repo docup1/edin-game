@@ -7,7 +7,7 @@ import { providerForRequest } from '@/server/auth-context.server';
 import { assertCsrf, loaderCsrf } from '@/server/csrf';
 import { data, redirect, Form, useLoaderData, useActionData, useNavigation, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
 
-export const meta = () => [{ title: 'Установка пароля — EDIN GAME' }];
+export const meta = () => [{ title: 'Установка пароля — Единорожий переполох' }];
 export async function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const context = ceremonyParams(url.searchParams);

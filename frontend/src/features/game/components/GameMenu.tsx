@@ -1,9 +1,11 @@
+import { Icon } from '../../../core/ui/Icon';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Dialog } from '../../../core/ui/Dialog';
-export function GameMenu({ onLeave }: { onLeave: () => void }) {
+export function GameMenu({ onLeave, effectLog }: { onLeave: () => void; effectLog: string[] }) {
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [logOpen, setLogOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -34,16 +36,19 @@ export function GameMenu({ onLeave }: { onLeave: () => void }) {
         aria-controls="game-menu-actions"
         onClick={() => setOpen(!open)}
       >
-        ☰
+        <Icon name="menu" />
       </button>
       {open && (
         <nav id="game-menu-actions" className="game-menu-panel neo-panel" aria-label="Меню игры">
           <Link to="/information" onClick={() => setOpen(false)}>
-            Правила игры
+            <Icon name="book" /> Правила игры
           </Link>
           <Link to="/settings" onClick={() => setOpen(false)}>
-            Настройки
+            <Icon name="settings" /> Настройки
           </Link>
+          <button onClick={() => { setOpen(false); setLogOpen(true); }}>
+            <Icon name="book" /> Журнал эффектов
+          </button>
           <button
             className="game-leave"
             onClick={() => {
@@ -55,6 +60,11 @@ export function GameMenu({ onLeave }: { onLeave: () => void }) {
           </button>
         </nav>
       )}
+      <Dialog open={logOpen} title="Журнал эффектов" onClose={() => setLogOpen(false)}>
+        {effectLog.length ? (
+          <ol className="game-effect-log">{effectLog.map((entry, index) => <li key={index}>{entry}</li>)}</ol>
+        ) : <p>Эффектов пока нет.</p>}
+      </Dialog>
       <Dialog open={confirm} title="Покинуть игру?" onClose={() => setConfirm(false)}>
         <p>Карты из руки попадут в сброс. Ваше место и стойло сохранятся.</p>
         <div className="card-details-actions">

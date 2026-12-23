@@ -3,7 +3,7 @@ import { completeOidcLogout } from '@/resources/session';
 import { providerForRequest } from '@/server/auth-context.server';
 import { data, type LoaderFunctionArgs, type MetaFunction } from 'react-router';
 
-export const meta: MetaFunction = () => [{ title: 'Выход — EDIN GAME' }];
+export const meta: MetaFunction = () => [{ title: 'Выход — Единорожий переполох' }];
 
 // Complete the provider-side logout and clear the local session cookie.
 export async function loader({ request }: LoaderFunctionArgs) {

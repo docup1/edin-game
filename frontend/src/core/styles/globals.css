@@ -633,12 +633,6 @@
   height: clamp(32px, 7vh, 74px);
   flex: none;
 }
-.hand-card span:last-child {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
 .viewer-screen {
   height: 100dvh;
   overflow: hidden;
@@ -724,9 +718,6 @@
   .hand-card .card-art {
     height: 25px;
   }
-  .hand-card span:last-child {
-    -webkit-line-clamp: 1;
-  }
   .viewer-screen {
     padding: 8px 16px;
   }
@@ -779,10 +770,6 @@
     font-size: 12px;
     gap: 4px;
     padding: 7px;
-  }
-  .hand-card span:last-child {
-    font-size: 11px;
-    line-height: 1.2;
   }
 }
 /* Keep regular polygons in a square coordinate system. */
@@ -2382,17 +2369,13 @@ html[data-pref-dark] .game-menu-panel .game-leave {
 }
 
 .table-activity {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  width: max-content;
-  max-width: min(240px, 65vw);
-  margin: 0.5rem 0 0;
-  transform: translateX(-50%);
+  margin: 0 auto 6px;
+  max-width: 1200px;
+  min-height: 1.3em;
+  font-size: clamp(12px, 1.25vw, 15px);
+  line-height: 1.3;
   text-align: center;
-  font-size: 0.8rem;
-  line-height: 1.25;
-  pointer-events: none;
+  text-wrap: balance;
 }
 
 .motion-flight.table-card-flight {
@@ -2501,7 +2484,9 @@ html[data-pref-dark] .game-menu-panel .game-leave {
   color: var(--foreground);
   text-decoration: none;
   box-shadow: 2px 2px 0 var(--border);
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
 }
 
 .account-game-card:hover {
@@ -2551,4 +2536,622 @@ html[data-pref-dark] .game-menu-panel .game-leave {
     padding: 6px 8px;
     font-size: 11px;
   }
+}
+
+/* Единорожий переполох */
+.edin-icon,
+.deck-logo {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  flex: none;
+}
+.neo-button:has(.edin-icon),
+.game-menu-panel a {
+  gap: 0.55em;
+}
+.topbar .brand,
+.edin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    800 clamp(14px, 3.4vw, 22px)/1.05 Onest,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.topbar .brand img {
+  width: clamp(32px, 6vw, 46px);
+  flex: none;
+}
+.topbar .brand {
+  max-width: 75%;
+}
+.menu-page,
+.motion-flight.table-card-back {
+  background-color: #8ae5ff;
+  background-image: radial-gradient(#fff8 1.5px, transparent 1.6px);
+  background-size: 16px 16px;
+}
+html[data-pref-dark] .menu-page {
+  background-color: #1d2241;
+  background-image: radial-gradient(#ffffff24 1.5px, transparent 1.6px);
+}
+.menu-page .topbar {
+  background: var(--secondary-background);
+}
+.menu-content .menu-mark {
+  display: flex;
+  align-items: end;
+  width: 100%;
+  height: clamp(80px, 21dvh, 196px);
+  background: none;
+  box-shadow: none;
+  border: none;
+}
+.menu-mark img {
+  width: 33%;
+  height: 75%;
+  object-fit: contain;
+  transform: rotate(-14deg);
+  margin-right: -5%;
+}
+.menu-mark img:nth-child(2) {
+  z-index: 1;
+  height: 100%;
+  width: 47%;
+  transform: rotate(5deg);
+}
+.menu-mark img:last-child {
+  transform: rotate(12deg);
+  margin-right: 0;
+}
+.menu-content h1 {
+  font:
+    1000 clamp(28px, min(9.7vw, 6.6dvh), 50px)/0.98 system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  color: white;
+  transform: rotate(-3deg);
+  -webkit-text-stroke: 0.13em #120e1b;
+  paint-order: stroke fill;
+  text-shadow: 0 0.105em #120e1b;
+}
+.menu-content h1 em {
+  display: block;
+  font-style: normal;
+  color: #ffdf36;
+}
+.menu-content > p {
+  margin-top: 0.4em;
+}
+.menu-actions .primary {
+  background: #ffe04d;
+  color: #15111d;
+}
+.menu-actions .neo-button {
+  min-height: 48px;
+}
+@media (max-height: 520px) {
+  .menu-content .menu-mark {
+    height: 58px;
+  }
+  .menu-actions .neo-button {
+    min-height: 40px;
+  }
+  .menu-content h1 {
+    font-size: clamp(19px, 4vw, 28px);
+  }
+}
+.motion-flight.table-card-back {
+  background: url('/art/edin.webp') center / 85% auto no-repeat #8ae5ff;
+}
+.deck-browser summary {
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+.deck-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 18px;
+}
+.deck-gallery .game-card {
+  display: block;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 2/3;
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.deck-gallery button:is(:hover, :focus-visible) {
+  outline: 3px solid var(--main);
+  outline-offset: 3px;
+}
+.deck-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-block: 16px;
+}
+.card-art .printed-card {
+  container-type: inline-size;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 4%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 10% 18% 49% 23%;
+  overflow: hidden;
+  background: white;
+  color: #14111c;
+  text-align: center;
+  font-family: Onest, sans-serif;
+  white-space: normal;
+}
+.printed-card i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  line-height: 1.1;
+  min-height: 0;
+  overflow: hidden;
+}
+.printed-card .type-band {
+  background: var(--card-color);
+  font-size: 6.5cqw;
+  border-radius: 1.5cqw;
+  color: #111;
+}
+.printed-card .print-title {
+  font:
+    800 7.8cqw/1 system-ui,
+    sans-serif;
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+}
+.printed-card .print-effect {
+  font-size: 5.35cqw;
+  line-height: 1.13;
+  text-wrap: pretty;
+  padding-top: 2cqw;
+}
+.printed-card .starter-art {
+  position: relative;
+  isolation: isolate;
+  background-size: cover;
+  background-position: center;
+  border: 0.9cqw solid #14111c;
+  border-radius: 3cqw;
+}
+.starter-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff5;
+  z-index: -1;
+}
+.card-art .printed-card img.sticker {
+  width: 80%;
+  height: 94%;
+  position: absolute;
+  object-fit: contain;
+  left: 10%;
+  top: 3%;
+}
+.card-art .printed-card img.motif {
+  position: absolute;
+  top: 4%;
+  right: 3%;
+  width: 19%;
+  height: auto;
+  filter: drop-shadow(0 1px 1px #0005);
+}
+.starter-art b {
+  position: absolute;
+  bottom: 4%;
+  left: 3%;
+  background: #ffe250;
+  border: 1cqw solid #14111c;
+  border-radius: 50%;
+  padding: 2cqw;
+  display: grid;
+  font-size: 12cqw;
+}
+.starter-art [data-effect='steal'] {
+  background: #ff899e;
+}
+.starter-art [data-effect='cards'] {
+  background: #8ee4ff;
+}
+.starter-art [data-effect='shield'] {
+  background: #89f4b4;
+}
+.mini-cards .printed-card,
+.motion-flight .printed-card {
+  grid-template-rows: 100%;
+}
+.mini-cards .printed-card i:not(.starter-art),
+.motion-flight .printed-card i:not(.starter-art) {
+  display: none;
+}
+.table-wrap .mini-cards .card-art .printed-card {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  place-items: stretch;
+}
+.topbar .brand {
+  font-weight: 800 !important;
+}
+.game-page .game-layout {
+  padding: clamp(64px, 9dvh, 88px) clamp(16px, 4vw, 56px) clamp(20px, 3dvh, 36px);
+}
+.game-page .hand-drawer {
+  padding-inline: clamp(10px, 2vw, 24px);
+}
+.hand-cards .hand-card.selected {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+  box-shadow: 4px 4px var(--main);
+}
+.hand-card .printed-card,
+.drag-card-overlay .printed-card {
+  grid-template-rows: 10% 22% 68%;
+}
+.hand-card .print-effect,
+.drag-card-overlay .print-effect {
+  display: none;
+}
+.hand-card .printed-card .print-title,
+.drag-card-overlay .printed-card .print-title {
+  font-size: 8.8cqw;
+}
+.hand-bar .hand-toggle {
+  white-space: nowrap;
+}
+.hand-bar .hand-toggle span {
+  margin-left: 3px;
+}
+@media (max-width: 600px) {
+  .hand-bar,
+  .hand-actions {
+    gap: 6px;
+  }
+  .hand-bar .neo-button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .hand-toggle {
+    font-size: 13px;
+  }
+  .hand-toggle span {
+    padding: 2px 4px;
+  }
+  .game-page .game-layout {
+    padding-top: 96px;
+  }
+  .hand-bar {
+    flex-wrap: wrap;
+  }
+  .hand-actions {
+    margin-left: auto;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .game-page .game-layout {
+    padding-block: 18px;
+  }
+  .game-toolbar-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
+  .game-page .hand-drawer {
+    padding-block: 3px;
+  }
+  .hand-bar .neo-button {
+    min-height: 32px;
+    padding-block: 4px;
+  }
+  .table-activity {
+    margin-bottom: 2px;
+    font-size: 11px;
+  }
+}
+@media (min-height: 640px) {
+  .viewer-screen .carousel-track {
+    --carousel-height: min(57dvh, 105vw, 540px, calc(100dvh - 295px));
+  }
+}
+.game-page .table-wrap .deck-pile {
+  background: #98e3ff;
+  color: #14111c;
+  box-shadow:
+    2px 2px white,
+    3px 3px #14111c,
+    5px 5px white,
+    6px 6px #14111c;
+}
+.table-wrap .deck-logo {
+  width: 1.55em;
+  height: 1.55em;
+  object-fit: contain;
+}
+.table-wrap .pile small {
+  top: calc(100% + 8px);
+  color: #14111c;
+}
+.table-wrap .mini-cards .starter-art .motif {
+  display: none;
+}
+.table-wrap .mini-cards .starter-art img.sticker {
+  width: 100%;
+  left: 0;
+}
+.table-wrap .mini-cards .starter-art b {
+  font-size: 20cqw;
+}
+@media (max-width: 600px) and (min-height: 620px) {
+  .hand-cards .hand-card {
+    height: clamp(150px, 22dvh, 192px);
+  }
+  .hand-cards {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 6px;
+  }
+  .hand-cards .hand-card {
+    scroll-snap-align: start;
+  }
+}
+.hand-toggle span {
+  border-color: currentColor;
+}
+.hand-cards .hand-card {
+  scroll-margin-inline: 5px;
+}
+@media (min-width: 601px) and (min-height: 700px) {
+  .hand-cards .hand-card {
+    height: min(25dvh, 230px);
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) and (max-height: 619px) {
+  .hand-cards .hand-card {
+    height: 20dvh;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .table-wrap .pile small {
+    top: calc(100% + 4px);
+  }
+  .game-page .table-wrap .deck-pile {
+    box-shadow: 2px 2px #14111c;
+  }
+}
+
+/* Only the play area gets scenery. The table and controls stay opaque. */
+.game-layout {
+  position: relative;
+  isolation: isolate;
+}
+.game-landscape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  opacity: 0.84;
+}
+.game-landscape img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html[data-pref-dark] .game-landscape {
+  opacity: 0.46;
+}
+html[data-pref-contrast] .game-landscape {
+  opacity: 0.24;
+}
+@container (aspect-ratio < 3/2) {
+  .game-landscape[data-world='rainbow'] {
+    --sky: #98f1d7;
+  }
+  .game-landscape[data-world='candy'] {
+    --sky: #ffc2bc;
+  }
+  .game-landscape[data-world='space'] {
+    --sky: #241560;
+  }
+  .game-landscape[data-world='sea'] {
+    --sky: #60ceff;
+  }
+  .game-landscape[data-world='forest'] {
+    --sky: #9cf4d7;
+  }
+  .game-landscape[data-world='ice'] {
+    --sky: #89d2ff;
+  }
+  .game-landscape {
+    background-color: var(--sky);
+    background-image: radial-gradient(#fff6 1.5px, transparent 1.6px);
+    background-size: 24px 24px;
+  }
+  .game-landscape img {
+    position: absolute;
+    bottom: 0;
+    height: auto;
+    mask-image: linear-gradient(transparent, black 19%);
+  }
+}
+/* Use spare height above the table to reveal the characters below it. */
+@container (aspect-ratio < 3/2) {
+  .game-landscape + .table-wrap {
+    bottom: clamp(0px, (100cqh - 100cqw) / 2 - 20px, 12cqw);
+  }
+  .game-landscape + .table-wrap-two {
+    bottom: clamp(0px, (100cqh - 75cqw) / 2 - 18px, 15cqw);
+  }
+}
+@container (width > 540px) and (aspect-ratio < 3/2) {
+  .game-landscape + .table-wrap {
+    max-width: 68cqw;
+    bottom: clamp(0px, (100cqh - 68cqw) / 2 - 28px, 10cqw);
+  }
+  .game-landscape + .table-wrap-two {
+    bottom: clamp(0px, (100cqh - 51cqw) / 2 - 24px, 15cqw);
+  }
+}
+
+@container (width > 540px) and (aspect-ratio < 3/2) {
+  .game-landscape img {
+    bottom: -7cqw;
+  }
+}
+
+/* Session scenery surrounds opaque controls and panels. */
+html[data-world='rainbow'] {
+  --world-image: url('/landscapes/rainbow.webp');
+}
+html[data-world='candy'] {
+  --world-image: url('/landscapes/candy.webp');
+}
+html[data-world='space'] {
+  --world-image: url('/landscapes/space.webp');
+}
+html[data-world='sea'] {
+  --world-image: url('/landscapes/sea.webp');
+}
+html[data-world='forest'] {
+  --world-image: url('/landscapes/forest.webp');
+}
+html[data-world='ice'] {
+  --world-image: url('/landscapes/ice.webp');
+}
+html[data-world]:not([data-world-off]) body {
+  --world-wash: #ffffff26;
+  background-color: var(--background);
+  background-image: linear-gradient(var(--world-wash), var(--world-wash)), var(--world-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+html[data-world]:not([data-world-off]) .menu-page,
+html[data-world]:not([data-world-off]) .room-page {
+  background: transparent;
+}
+html[data-world]:not([data-world-off]) .menu-page {
+  background-image: radial-gradient(ellipse at center, var(--background) 0%, transparent 65%);
+}
+html[data-world]:not([data-world-off]) .menu-content > p,
+html[data-world]:not([data-world-off]) .room-section-heading,
+html[data-world]:not([data-world-off]) .room-sidebar {
+  background: var(--secondary-background);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+html[data-world]:not([data-world-off]) :is(.page, .settings-page, .information-page) {
+  background: color-mix(in srgb, var(--background) 94%, transparent);
+  border-radius: 8px;
+}
+html[data-pref-dark][data-world]:not([data-world-off]) body {
+  --world-wash: #151b2a80;
+}
+html[data-pref-dark][data-world]:not([data-world-off]) .room-page {
+  background: transparent;
+}
+html[data-pref-contrast][data-world]:not([data-world-off]) body {
+  --world-wash: var(--background);
+}
+@media (max-width: 700px) {
+  html[data-world]:not([data-world-off]) body {
+    background-size:
+      cover,
+      auto 65vh;
+    background-repeat: no-repeat;
+    background-position:
+      center,
+      center bottom;
+  }
+}
+@media (max-width: 700px) {
+  html[data-world='rainbow'] {
+    --world-sky: #98f1d7;
+  }
+  html[data-world='candy'] {
+    --world-sky: #ffc2bc;
+  }
+  html[data-world='space'] {
+    --world-sky: #241560;
+  }
+  html[data-world='sea'] {
+    --world-sky: #60ceff;
+  }
+  html[data-world='forest'] {
+    --world-sky: #9cf4d7;
+  }
+  html[data-world='ice'] {
+    --world-sky: #89d2ff;
+  }
+  html[data-world]:not([data-world-off]) body {
+    background-color: var(--world-sky);
+    background-image:
+      linear-gradient(to bottom, var(--world-sky) 0%, transparent 50%), var(--world-image);
+    background-size:
+      cover,
+      auto 65vh;
+  }
+  html[data-pref-dark][data-world]:not([data-world-off]) body {
+    --world-sky: #151b2a;
+    background-image:
+      linear-gradient(to bottom, var(--world-sky) 0%, #151b2a80 100%), var(--world-image);
+  }
+  html[data-pref-contrast][data-world]:not([data-world-off]) body {
+    background: var(--background);
+  }
+}
+
+.card-browser-select { z-index: 80; }
+.card-browser:focus { outline: none; }
+.card-browser-status { margin-top: .35rem; }
+.card-browser-details {
+  width: min(36rem, 100%);
+  padding: .75rem 1rem;
+  margin-top: .75rem;
+  border: 2px solid var(--border);
+  border-radius: .75rem;
+  background: var(--secondary-background);
+  color: var(--foreground);
+}
+.card-browser-caption { text-align: center; margin: .5rem 0; font-weight: 700; }
+.game-choice-wait {
+  color: var(--foreground);
+  background: var(--secondary-background);
+  border: 2px solid currentColor;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 6px 0 rgb(35 22 49 / 35%);
+}
+.game-choice-wait {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+}
+
+.game-effect-log { max-height: 55vh; overflow: auto; display: grid; gap: .5rem; }
+
+.game-choice-search {
+  width: min(32rem, 100%);
+  border: 2px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  padding: .5rem;
+  margin-bottom: .75rem;
+  border-radius: .5rem;
 }
