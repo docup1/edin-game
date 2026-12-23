@@ -100,7 +100,7 @@ export function AccountPage() {
     if (identity === null) {
       const destination = new URL(pathname + search, window.location.origin);
       window.location.replace(
-        `/auth/oauth2/zitadel?redirect_url=${encodeURIComponent(destination.href)}`,
+        `/id/start?redirect_url=${encodeURIComponent(destination.href)}`,
       );
     }
   }, [identity, pathname, search]);

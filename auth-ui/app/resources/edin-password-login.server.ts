@@ -49,7 +49,7 @@ export async function passwordSignInForUser(
       target = '/authorize?' + new URLSearchParams({ requestId: context.requestId, sessionId: session.id });
     } else if (switchAccount) {
       const origin = trustedAppOrigin(request);
-      const login = new URL('/auth/oauth2/zitadel', origin);
+      const login = new URL('/id/start', origin);
       login.searchParams.set('redirect_url', origin + '/');
       target = login.href;
     } else {

@@ -5,6 +5,9 @@
 		trusted_proxies static private_ranges
 		trusted_proxies_strict
 	}
+	servers 127.0.0.1:8082 {
+		trusted_proxies static 127.0.0.1/32
+	}
 	servers :8080 {
 		timeouts {
 			read_body_idle -1s
@@ -42,7 +45,7 @@
 		}
 		authorization policy users {
 			crypto key verify {env.CADDY_AUTH_SECRET}
-			set auth url /auth/oauth2/zitadel
+			set auth url /id/start
 			set token sources cookie
 			allow roles authp/user
 		}

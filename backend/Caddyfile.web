@@ -11,6 +11,18 @@
 		header Cache-Control "no-store"
 		redir {$PUBLIC_ORIGIN:https://localhost:8443}/?signed_out=1 303
 	}
+	# Relay failed OAuth callbacks to the game's recovery UI.
+	route /auth/oauth2/zitadel/authorization-code-callback {
+		reverse_proxy 127.0.0.1:8082 {
+			header_up X-Forwarded-Proto https
+			header_up X-Forwarded-Host {http.request.hostport}
+			@callback_failed status 400 401 403 500 503
+			handle_response @callback_failed {
+				header Cache-Control "no-store"
+				redir * /id/auth-recovery 303
+			}
+		}
+	}
 	route /auth/* {
 		authenticate with login
 	}
@@ -77,4 +89,10 @@
 		try_files {path} /index.html
 		file_server
 	}
+}
+
+# The callback and initiation share the same security portal in this process.
+http://:8082 {
+	bind 127.0.0.1
+	authenticate with login
 }

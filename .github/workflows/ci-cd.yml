@@ -40,7 +40,11 @@ jobs:
           TARGETARCH: amd64
         run: bash ops/build-native.sh
       - name: Test password sign-in
-        run: node --test tests/password-login.test.mjs tests/signup-login.test.mjs
+        run: node --test tests/password-login.test.mjs tests/signup-login.test.mjs tests/auth-recovery.test.mjs
+      - name: Test OAuth callback routing
+        env:
+          TARGETARCH: amd64
+        run: node --test tests/auth-recovery-caddy.test.mjs
       - name: Package release
         run: |
           release=$(readlink .build/linux-amd64/current)
