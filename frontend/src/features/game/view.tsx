@@ -26,6 +26,7 @@ export interface GameViewController {
   targetHint?: string;
   players: Player[];
   hand: Card[];
+  playableCardIds: string[];
   discard: Card[];
   deck: number;
   currentPlayerId: string;
@@ -82,6 +83,7 @@ export function GameView(c: GameViewController) {
   const playersInView =
     selfIndex < 0 ? c.players : [...c.players.slice(selfIndex), ...c.players.slice(0, selfIndex)];
   const canPlay = c.myTurn && c.actionsRemaining > 0 && !c.busy && !c.selfDisqualified;
+  const selectedPlayable = Boolean(c.selected && c.playableCardIds.includes(c.selected));
   const handActions = getHandActionState(c.hand.length, Boolean(c.selected), c.myTurn, c.busy);
   const sides = count === 2 ? 4 : count;
   const points =
@@ -248,7 +250,9 @@ export function GameView(c: GameViewController) {
       <section className={`hand-drawer ${c.handOpen ? 'is-open' : ''}`} inert={browserOpen}>
         <p className="table-activity" role="status">
           {selectedCard
-            ? [selectedCard.name, selectedCard.description, c.targetHint]
+            ? [selectedCard.name, selectedCard.description, c.targetHint,
+                c.myTurn && c.actionsRemaining > 0 && !selectedPlayable
+                  ? 'Эта карта сейчас недоступна для розыгрыша.' : undefined]
                 .filter(Boolean)
                 .join(' · ')
             : activityText?.join('. ') ||
@@ -285,7 +289,7 @@ export function GameView(c: GameViewController) {
             )}
             <button
               className="neo-button primary"
-              disabled={!canPlay || !c.selected}
+              disabled={!canPlay || !selectedPlayable}
               onClick={() => c.play()}
             >
               Сыграть
@@ -314,7 +318,7 @@ export function GameView(c: GameViewController) {
                     onPointerDown={(event) => {
                       origin.current = event.currentTarget.getBoundingClientRect();
                     }}
-                    drag={canPlay ? 'y' : false}
+                    drag={canPlay && c.playableCardIds.includes(card.id) ? 'y' : false}
                     dragSnapToOrigin
                     dragMomentum={false}
                     onDragStart={(_, info) => {
@@ -410,6 +414,7 @@ export function GameView(c: GameViewController) {
           mode="view"
           initialIndex={c.hand.findIndex((card) => card.id === selectedCard.id)}
           actionLabel={canPlay ? 'Сыграть карту' : undefined}
+          isActionDisabled={(card) => !c.playableCardIds.includes(card.id)}
           onClose={() => setDetailsSource(null)}
           onSelect={(card) => { setDetailsSource(null); c.play(card.id); }}
         />

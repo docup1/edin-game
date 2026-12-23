@@ -14,6 +14,7 @@ type Props = {
   busy?: boolean;
   initialIndex?: number;
   actionLabel?: string;
+  isActionDisabled?: (card: Card) => boolean;
   closeLabel?: string;
   captions?: Record<string, string>;
   emptyContent?: ReactNode;
@@ -21,7 +22,7 @@ type Props = {
   onSelect?: (card: Card) => void;
 };
 
-export function CardBrowser({ title, cards, mode, status, searchable, busy, initialIndex = 0, actionLabel, closeLabel, captions, emptyContent, onClose, onSelect }: Props) {
+export function CardBrowser({ title, cards, mode, status, searchable, busy, initialIndex = 0, actionLabel, isActionDisabled, closeLabel, captions, emptyContent, onClose, onSelect }: Props) {
   const screen = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(initialIndex);
   const [query, setQuery] = useState('');
@@ -65,7 +66,7 @@ export function CardBrowser({ title, cards, mode, status, searchable, busy, init
             <CardCarousel key={query} cards={visible} index={currentIndex} onChange={setIndex} />
             {captions?.[current.id] && <p className="card-browser-caption">{captions[current.id]}</p>}
             {(mode === 'select' || actionLabel) && <div className="viewer-actions">
-              <button className="neo-button primary" disabled={busy} onClick={() => onSelect?.(current)}>{actionLabel ?? 'Выбрать карту'}</button>
+              <button className="neo-button primary" disabled={busy || isActionDisabled?.(current)} onClick={() => onSelect?.(current)}>{actionLabel ?? 'Выбрать карту'}</button>
             </div>}
           </div>
           <CardMechanics key={current.id} card={current} />

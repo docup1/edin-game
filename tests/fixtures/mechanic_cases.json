@@ -1,0 +1,23 @@
+[
+  {"code":"MOVE_TO_DECK","card":41,"result":"Карта из стойла оказалась наверху колоды и была взята следующим игроком."},
+  {"code":"MOVE_TO_HAND","card":42,"result":"Выбранная карта из сброса перешла в руку игрока."},
+  {"code":"MOVE_TO_STABLE","card":43,"result":"Единорог из сброса появился в стойле игрока."},
+  {"code":"MOVE_TO_DISCARD","card":44,"result":"Карта из чужого стойла отправилась в сброс."},
+  {"code":"RETURN_TO_HAND","card":45,"result":"Карта вернулась в руку своего владельца."},
+  {"code":"DRAW_FROM_DECK","card":46,"result":"Игрок получил карту из колоды."},
+  {"code":"DISCARD_FROM_HAND","card":47,"result":"Следующий игрок выбрал карту своей руки и сбросил её."},
+  {"code":"SACRIFICE_FROM_STABLE","card":48,"result":"Выбранная карта своего стойла отправилась в сброс."},
+  {"code":"DESTROY_IN_STABLE","card":49,"result":"Выбранная карта чужого стойла отправилась в сброс."},
+  {"code":"STEAL_FROM_STABLE","card":50,"result":"Карта перешла из чужого стойла в стойло игрока."},
+  {"code":"SEARCH_IN_DECK","card":51,"result":"Выбранный единорог перешёл из колоды в руку."},
+  {"code":"SEARCH_IN_DISCARD","card":52,"result":"Выбранный единорог перешёл из сброса в руку."},
+  {"code":"SHUFFLE_DECK","card":53,"result":"Перемешивание отражено в журнале эффектов."},
+  {"code":"SKIP_PLAYER_TURN","card":54,"result":"Следующий игрок пропустил ход."},
+  {"code":"PROTECT_STABLE","card":76,"result":"Защищённое стойло отсутствует среди целей уничтожения."},
+  {"code":"RESTRICT_CARD_PLAY","card":100,"result":"Владелец штрафа не может разыграть карту с кражей."},
+  {"code":"TRIGGER_ON_TURN_START","card":34,"result":"В начале следующего хода сработал дополнительный добор."},
+  {"code":"TRIGGER_ON_ENTER_STABLE","card":19,"result":"При входе карты в стойло сработал добор."},
+  {"code":"TRIGGER_ON_LEAVE_STABLE","card":27,"play":48,"result":"При выходе карты из стойла сработал добор."},
+  {"code":"COUNT_AS_UNICORN","card":7,"result":"Седьмой единорог принёс победу."},
+  {"code":"EXTRA_ACTION","card":81,"result":"Бонус оставил дополнительное действие в текущем ходу."}
+]

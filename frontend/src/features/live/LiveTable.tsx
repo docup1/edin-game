@@ -361,6 +361,7 @@ export function LiveTable() {
         effectLog={snapshot.effect_log ?? []}
         players={players}
         hand={hand}
+        playableCardIds={snapshot.available.map((action) => String(action.card_id))}
         discard={discard}
         deck={snapshot.deck_count}
         currentPlayerId={String(snapshot.current_player_id)}

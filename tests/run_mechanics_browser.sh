@@ -17,7 +17,7 @@ cleanup() {
   if [ "$created" = 1 ]; then
     docker compose exec -T db sh -ec 'dropdb -U "$POSTGRES_USER" --if-exists "$1"' sh "$probe_db" >/dev/null || true
   fi
-  for file in probe.Caddyfile game.json; do
+  for file in probe.Caddyfile game.json report.json; do
     if [ -f "$probe_dir/$file" ]; then unlink "$probe_dir/$file"; fi
   done
   rmdir "$probe_dir" || true
@@ -95,4 +95,12 @@ docker compose exec -T db sh -ec 'psql -X -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USE
 
 if [ "${RUN_FULL_BROWSER_GAME:-0}" = 1 ]; then
   (cd frontend && node tests/multiplayer-full.mjs)
+fi
+
+if [ "${RUN_MECHANICS_REPORT:-0}" = 1 ]; then
+  export MECHANICS_REPORT_FILE="$probe_dir/report.json"
+  cases=$(python3 tests/mechanics_report_setup.py)
+  docker compose exec -T db sh -ec 'psql -X -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USER" -d "$1" -v cases="$2"' \
+    sh "$probe_db" "$cases" < tests/fixtures/mechanics_report.sql
+  (cd frontend && node tests/mechanics-report.mjs)
 fi

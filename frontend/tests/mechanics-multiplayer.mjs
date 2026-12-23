@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const fixture = JSON.parse(readFileSync(process.env.MECHANICS_GAME_FILE, 'utf8'));
 const base = process.env.MECHANICS_GATEWAY_URL ?? 'http://127.0.0.1:18083';
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROME_CHANNEL || undefined });
 const contexts = [];
 const errors = [];
 try {
@@ -62,7 +62,7 @@ try {
   await expect(active.getByRole('heading', { name: 'Выберите карту из колоды' })).toBeVisible();
   panel = active.getByRole('complementary', { name: 'Описание карты' });
   await expect(panel.getByRole('button').first()).toBeVisible();
-  await expect(observer.getByText(/выбирает/).first()).toBeVisible();
+  await expect(observer.getByRole('status').filter({ hasText: /выбирает/ })).toBeVisible();
   await active.getByRole('button', { name: 'Следующая карта' }).click();
   await active.getByRole('button', { name: 'Выбрать карту' }).click();
   await expect(active.getByRole('heading', { name: 'Выберите карту из колоды' })).toHaveCount(0);
