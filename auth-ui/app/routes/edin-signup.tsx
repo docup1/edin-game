@@ -1,4 +1,4 @@
-import { AuthPage, AuthError, AuthLink, ContextFields } from '@/components/edin/auth-page';
+import { AuthLoadingMark, AuthPage, AuthError, AuthLink, ContextFields } from '@/components/edin/auth-page';
 import { ceremonyParams } from '@/resources/edin-password-login.server';
 import { registerEmailLinkSignup } from '@/resources/signup';
 import { resolveOrg } from '@/resources/shared/resolve-org';
@@ -52,7 +52,7 @@ export default function Signup() {
       <ContextFields csrf={csrfToken} requestId={requestId} organization={organization} />
       <label>Email<input type="email" name="email" autoComplete="email" required maxLength={254} /></label>
       {result && 'error' in result && <AuthError>Проверьте адрес и попробуйте ещё раз.</AuthError>}
-      <button type="submit" disabled={busy}>Отправить письмо</button>
+      <button type="submit" disabled={busy}>{busy && <AuthLoadingMark />}Отправить письмо</button>
     </Form>
     <div className="edin-links"><Link className="edin-link" to={login}>Уже есть аккаунт</Link></div>
   </AuthPage>;

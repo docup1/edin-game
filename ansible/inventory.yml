@@ -1,0 +1,11 @@
+---
+all:
+  children:
+    edin:
+      hosts:
+        game:
+          ansible_host: "{{ lookup('env', 'SSH_HOST') }}"
+          ansible_user: "{{ lookup('env', 'SSH_USER') }}"
+          ansible_pipelining: true
+          ansible_ssh_use_tty: false
+          ansible_python_interpreter: /usr/bin/python3

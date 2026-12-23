@@ -1,0 +1,67 @@
+.citadel-profile, .citadel-profile-content {
+  color: #eee8db;
+  font-family: 'Onest', system-ui, sans-serif;
+}
+.citadel-profile {
+  min-height: 100vh;
+  background: #11141b;
+  padding: clamp(16px, 4vw, 48px) max(16px, calc((100vw - 1060px) / 2));
+}
+.citadel-profile h1 { font: 700 clamp(28px, 4vw, 42px) Georgia, serif; color: #f0dfbd; margin: 18px 0 24px; }
+.citadel-profile-content { background: #11141b; border-radius: 16px; padding: clamp(12px, 2.5vw, 26px); }
+.citadel-account-page, html[data-world]:not([data-world-off]) main.citadel-account-page {
+  background: #11141b; border-radius: 0; color: #eee8db; max-width: none;
+  min-height: 100vh; padding-inline: max(16px, calc((100vw - 1060px) / 2));
+}
+.citadel-account-page h1, .citadel-account-page .back-link { color: #e8d5ae; }
+.citadel-account-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.citadel-back { background: none; border: 0; color: #d3b985; text-decoration: none; cursor: pointer; }
+.citadel-hero {
+  position: relative; overflow: hidden; min-height: clamp(190px, 25vw, 290px);
+  display: flex; align-items: flex-end; border: 1px solid #806846; border-radius: 16px;
+  background: #292936 url('/art/citadel-profile.svg') center / cover no-repeat;
+}
+.citadel-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #12141be8, #12141b55 56%, transparent);
+}
+.citadel-hero-content { position: relative; display: flex; align-items: center; gap: clamp(12px, 2.5vw, 24px); padding: clamp(16px, 3vw, 30px); width: 100%; }
+.citadel-avatar {
+  width: clamp(64px, 10vw, 112px); aspect-ratio: 1; flex: none; display: grid; place-items: center;
+  border: 2px solid #d5af68; border-radius: 50%; overflow: hidden; background: #302b32;
+  box-shadow: 0 0 0 4px #22212a, 0 0 22px #b58b4655;
+  color: #ebcb89; font: 700 clamp(28px, 5vw, 54px) Georgia, serif;
+}
+.citadel-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.citadel-identity { min-width: 0; }
+.citadel-identity span { color: #d1b782; font-size: 13px; letter-spacing: .07em; }
+.citadel-identity h2 { color: #f5e5c4; font: 700 clamp(24px, 4vw, 44px)/1.12 Georgia, serif; overflow-wrap: anywhere; margin: 4px 0 0; }
+.citadel-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+  color: #f0dfbd; background: #292731; border: 1px solid #a68a56; border-radius: 8px;
+  padding: 10px 15px; text-decoration: none; font-weight: 650;
+}
+.citadel-hero .citadel-action { margin-left: auto; align-self: flex-end; }
+.citadel-action:hover { background: #38313a; border-color: #e2bd76; }
+.citadel-profile :focus-visible, .citadel-profile-content :focus-visible { outline: 2px solid #e8c47e; outline-offset: 3px; }
+.citadel-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.citadel-stat { background: #1d212a; border: 1px solid #42404a; border-radius: 10px; padding: 15px 12px; display: grid; gap: 3px; }
+.citadel-stat strong { color: #e5c581; font: 700 clamp(23px, 3vw, 34px)/1.1 Georgia, serif; }
+.citadel-stat span { color: #c4bfba; font-size: 13px; }
+.citadel-games .neo-panel { background: #1d212a; color: #eee8db; border: 1px solid #42404a; box-shadow: none; }
+.citadel-games h2 { color: #e8d5ae; font-family: Georgia, serif; }
+.citadel-games .account-game-card { background: #262933; color: #eee8db; border-color: #55505a; box-shadow: none; }
+.citadel-form { max-width: 560px; display: grid; gap: 16px; padding: clamp(16px, 3vw, 28px); background: #1d212a; border: 1px solid #42404a; border-radius: 14px; }
+.citadel-form label { display: grid; gap: 6px; color: #e8d5ae; font-weight: 600; }
+.citadel-form input:not([type=range]) { min-width: 0; width: 100%; padding: 10px; color: #eee8db; background: #151820; border: 1px solid #68606a; border-radius: 7px; }
+.citadel-form small { color: #bdb9b5; }
+.citadel-form [role=alert] { color: #ffb6a8; }
+.citadel-crop { width: min(200px, 100%); aspect-ratio: 1; border-radius: 50%; border: 2px solid #d5af68; }
+.profile-link { display: inline-flex; border-radius: 50%; color: inherit; text-decoration: none; }
+.seat-content { display: grid; justify-items: center; gap: 4px; background: none; color: inherit; border: 0; padding: 0; cursor: pointer; }
+.seat-profile-name { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 600px) {
+  .citadel-hero-content { flex-wrap: wrap; }
+  .citadel-hero .citadel-action { margin-left: 0; }
+  .citadel-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

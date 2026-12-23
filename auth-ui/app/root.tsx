@@ -5,7 +5,7 @@ import { ClientHintCheck } from "./components/misc/client-hints";
 import allianceFontRegularUrl from "./styles/fonts/AllianceNo1-Regular.woff2?url";
 import "./styles/root.css";
 import "./styles/edin.css";
-import { AuthPage, AuthLink } from "@/components/edin/auth-page";
+import { AuthPage, AuthLink, AuthNavigationLoading } from "@/components/edin/auth-page";
 import { RouteGatedRybbitAnalytics, resolveRybbitSiteId } from "@/modules/analytics/rybbit";
 import { MaxMindTracker } from "@/modules/fraud/maxmind-tracker";
 import { env } from "@/server/infra/env.server";
@@ -106,6 +106,7 @@ export default function App() {
     <>
       <MaxMindTracker accountId={data?.maxmindAccountId ?? ""} />
       <Outlet />
+      <AuthNavigationLoading />
     </>
   );
 }

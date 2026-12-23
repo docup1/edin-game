@@ -8,8 +8,7 @@ mkdir "$directory"
 printf 'Creating protected backup in %s\n' "$directory"
 docker compose exec -T db pg_dump -U zitadel -Fc zitadel > "$directory/zitadel.dump"
 docker compose exec -T db pg_restore --list < "$directory/zitadel.dump" > /dev/null
-docker compose run --rm -T --no-deps --entrypoint /bin/sh zitadel-setup \
-  -ec 'tar -C / -cf - bootstrap credentials' > "$directory/credentials.tar"
+bash ops/export-credentials.sh > "$directory/credentials.tar"
 tar -tf "$directory/credentials.tar" > /dev/null
 cp .env docker-compose.yml "$directory/"
 cp -R backend ops "$directory/"

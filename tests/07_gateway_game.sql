@@ -115,10 +115,12 @@ BEGIN
     IF result->>'error' IS DISTINCT FROM 'stale_turn' THEN
         RAISE EXCEPTION 'old turn must not end twice: %', result;
     END IF;
-    FOR cid IN SELECT id_card FROM cards c WHERE c.id_game = gid
+    FOR cid IN SELECT c.id_card FROM cards c WHERE c.id_game = gid
         AND NOT EXISTS (SELECT 1 FROM player_cards pc WHERE pc.id_card = c.id_card)
         AND NOT EXISTS (SELECT 1 FROM discard d WHERE d.id_card = c.id_card)
-        LIMIT 5 LOOP
+        AND EXISTS (SELECT 1 FROM template_mechanics tm JOIN mechanics m USING (id_mechanic)
+                    WHERE tm.id_card_template = c.id_card_template AND m.mechanic_name = 'COUNT_AS_UNICORN')
+        ORDER BY c.id_card LIMIT 5 LOOP
         PERFORM sp_move_card(pid, cid, 'stable');
     END LOOP;
     result := api_get_game_state(u1, gid);

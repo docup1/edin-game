@@ -1,7 +1,8 @@
 import { Icon } from '../core/ui/Icon';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ProfileGames } from './ProfileGames';
+import { OwnProfileContent } from './PlayerProfile';
+import { LoadingIndicator } from '../core/ui/Loading';
 
 type Identity = {
   name?: string;
@@ -44,12 +45,22 @@ function accountName(identity: Identity) {
 
 function Avatar({ identity }: { identity: Identity }) {
   const [failed, setFailed] = useState(false);
+  const [profile, setProfile] = useState<{ nickname: string; avatar: string | null } | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch('/api/profile/me', { signal: controller.signal, headers: { Accept: 'application/json' } })
+      .then((response) => response.ok ? response.json() : null)
+      .then((value: { nickname: string; avatar: string | null } | null) => { if (value) setProfile(value); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  const avatar = profile?.avatar || identity.picture;
   return (
     <span className="avatar account-avatar" aria-hidden="true">
-      {!failed && identity.picture?.startsWith('https://') ? (
-        <img src={identity.picture} alt="" onError={() => setFailed(true)} />
+      {!failed && avatar && (avatar.startsWith('/') || avatar.startsWith('https://')) ? (
+        <img src={avatar} alt="" onError={() => setFailed(true)} />
       ) : (
-        Array.from(accountName(identity).trim())[0]?.toLocaleUpperCase() || 'П'
+        Array.from((profile?.nickname || accountName(identity)).trim())[0]?.toLocaleUpperCase() || 'П'
       )}
     </span>
   );
@@ -95,7 +106,7 @@ export function AccountPage() {
   }, [identity, pathname, search]);
 
   return (
-    <main className="page">
+    <main className="page citadel-account-page">
       <Link className="back-link" to={returnTo}>
         <Icon name="back" /> Назад
       </Link>
@@ -106,31 +117,16 @@ export function AccountPage() {
       </div>
       {identity ? (
         <>
-          <section className="neo-panel account-panel">
-            <Avatar identity={identity} />
-            <div>
-              <h2>{accountName(identity)}</h2>
-              {identity.email && identity.email !== accountName(identity) && (
-                <p>{identity.email}</p>
-              )}
-            </div>
-            <a className="neo-button" href="/id/password/reset">
-              Восстановить пароль
-            </a>
-            <a className="neo-button" href="/auth/logout">
-              Выйти из аккаунта
-            </a>
-          </section>
-          <ProfileGames />
+          <OwnProfileContent />
+          <div className="citadel-account-actions">
+            <a className="neo-button" href="/id/password/reset">Восстановить пароль</a>
+            <a className="neo-button" href="/auth/logout">Выйти из аккаунта</a>
+          </div>
         </>
+      ) : unavailable ? (
+        <p role="alert">Не удалось загрузить профиль.</p>
       ) : (
-        <p role="status">
-          {unavailable
-            ? 'Не удалось загрузить профиль.'
-            : identity === null
-              ? 'Переходим ко входу…'
-              : 'Загружаем профиль…'}
-        </p>
+        <LoadingIndicator label={identity === null ? 'Переходим ко входу…' : 'Загружаем профиль…'} />
       )}
     </main>
   );

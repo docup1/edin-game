@@ -5,6 +5,7 @@ import type { Card } from '../../core/api/types';
 import { Icon } from '../../core/ui/Icon';
 import { starterNumber } from '../game/components/CardFace';
 import { CardBrowser } from '../game/components/CardBrowser';
+import { LoadingIndicator } from '../../core/ui/Loading';
 
 export function DeckGallery() {
   const [open, setOpen] = useState(false);
@@ -43,7 +44,7 @@ export function DeckGallery() {
               <p>Не удалось загрузить колоду.</p>
               <button className="neo-button" onClick={() => setFailed(false)}>Повторить</button>
             </div>
-          : <p className="empty-view" role="status">Загружаем колоду…</p>
+          : <LoadingIndicator label="Загружаем колоду…" />
           : cards.length === 0 ? <p className="empty-view">В стартовой колоде пока нет карт.</p> : undefined}
       />}
     </>

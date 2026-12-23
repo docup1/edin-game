@@ -1,9 +1,18 @@
 .env
 .local-backups/
 .DS_Store
+.openidea/
 .playwright-cli/
 .playwright-mcp/
 
 # Playwright artifacts
 frontend/test-results/
 frontend/playwright-report/
+
+# Native build artifacts
+.build/
+
+# Auth UI dependencies and generated output
+auth-ui/node_modules/
+auth-ui/build/
+auth-ui/.react-router/

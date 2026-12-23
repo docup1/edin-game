@@ -14,6 +14,8 @@
   try {
     const preferences = JSON.parse(localStorage.getItem('edin-game-preferences') || '{}');
     document.documentElement.toggleAttribute('data-world-off', preferences.backgrounds === false);
+    document.documentElement.toggleAttribute('data-pref-motion', preferences.motion === true);
+    document.documentElement.toggleAttribute('data-pref-dark', preferences.dark === true);
   } catch {
     // Use the default appearance when storage is unavailable.
   }

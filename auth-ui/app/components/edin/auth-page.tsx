@@ -1,5 +1,24 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigation } from 'react-router';
+
+function AuthLoadingArt() {
+  return <span className="edin-loading-art" aria-hidden="true">
+    <img className="edin-loading-motion" src="/id/images/loading/cards.svg" alt="" />
+    <img className="edin-loading-still" src="/id/images/loading/cards-still.svg" alt="" />
+  </span>;
+}
+
+export function AuthLoadingMark() {
+  return <span className="edin-loading-mark" aria-hidden="true"><AuthLoadingArt /></span>;
+}
+
+export function AuthNavigationLoading() {
+  const navigation = useNavigation();
+  if (navigation.state !== 'loading' || navigation.formData) return null;
+  return <div className="edin-loading-notice" role="status">
+    <AuthLoadingArt /><span>Загружаем страницу…</span>
+  </div>;
+}
 
 export function AuthPage({ title, description, children }: {
   title: string; description?: string; children: ReactNode;

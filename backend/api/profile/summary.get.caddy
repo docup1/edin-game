@@ -1,0 +1,24 @@
+  @own_summary {
+    method GET
+    path /api/profile/summary
+  }
+  handle @own_summary {
+    route {
+      sql_input identity {
+        model identity
+        bind issuer {env.OIDC_ISSUER}
+        bind subject header.X-Auth-Subject
+      }
+      sql_query summary {
+        database primary
+        query "SELECT fn_profile_summary(api_identity_uuid(:issuer, :subject)) AS data"
+        bind issuer input.identity.issuer
+        bind subject input.identity.subject
+        result row
+        model snapshot
+      }
+      header Content-Type application/json
+      header Cache-Control no-store
+      respond "{http.vars.sql.summary.json}"
+    }
+  }

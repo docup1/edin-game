@@ -1,6 +1,48 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* Delayed feedback avoids flashing during fast requests. */
+.loading-indicator, .loading-mark {
+  visibility: hidden;
+  animation: loading-reveal 0s 200ms forwards;
+}
+.loading-indicator {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 18px;
+  color: var(--foreground);
+  font-weight: 700;
+  text-align: center;
+}
+.loading-indicator .loading-art { width: min(132px, 40vw); height: auto; }
+.loading-indicator--page {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--background);
+}
+.loading-indicator--page .loading-art { width: min(240px, 62vw); }
+.loading-indicator--notice {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--ui-radius-md);
+  background: var(--background);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+.loading-indicator--notice .loading-art, .loading-mark .loading-art { width: 36px; height: auto; }
+.loading-mark { display: inline-flex; flex: none; align-items: center; vertical-align: middle; margin-right: 5px; }
+@keyframes loading-reveal { to { visibility: visible; } }
+
 @font-face {
   font-family: 'AA Logotyper';
   src:
@@ -1027,6 +1069,9 @@
 .room-footer > span {
   font-size: 14px;
 }
+.room-footer .room-settings-mobile-action {
+  display: none;
+}
 .room-footer .neo-button:disabled {
   opacity: 0.5;
   box-shadow: none;
@@ -1137,9 +1182,6 @@
     display: block;
     padding: 24px 20px 30px;
   }
-  .room-sidebar {
-    display: none;
-  }
   .room-section-heading {
     margin-bottom: 16px;
   }
@@ -1227,13 +1269,39 @@
   .room-content {
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
     padding-bottom: 12px;
   }
+  .room-sidebar {
+    display: block;
+    order: -1;
+    flex: none;
+  }
   .room-participants {
-    flex: 1;
+    flex: none;
+  }
+  .room-player-grid {
+    overflow: visible;
   }
   .room-footer {
     position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+  .room-footer > span {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .room-footer > div {
+    flex-wrap: wrap;
+  }
+  .room-settings-desktop-action {
+    display: none;
+  }
+  .room-footer .room-settings-mobile-action {
+    display: inline-flex;
+    margin-left: auto;
   }
 }
 /* Card categories mirror the game catalogue; the meaning is also written on each card. */
@@ -3099,18 +3167,6 @@ html[data-pref-dark][data-world]:not([data-world-off]) .room-page {
 html[data-pref-contrast][data-world]:not([data-world-off]) body {
   --world-wash: var(--background);
 }
-@media (max-width: 700px) {
-  html[data-world]:not([data-world-off]) body {
-    background-size:
-      cover,
-      auto 65vh;
-    background-repeat: no-repeat;
-    background-position:
-      center,
-      center bottom;
-  }
-}
-
 /* Keep the scenery visible beneath a full-screen wash on these pages. */
 html[data-world]:not([data-world-off]) body:has(:is(.settings-page, .information-page, .room-page, .games-page)) {
   --world-wash: #ffffffb8;
@@ -3133,38 +3189,32 @@ html[data-pref-dark][data-world]:not([data-world-off])
     var(--world-image);
 }
 @media (max-width: 700px) {
-  html[data-world='rainbow'] {
-    --world-sky: #98f1d7;
+  /* Keep the landscape tied to the viewport even when the page scrolls.
+     Mobile browsers may treat a fixed body background as a scrolling one. */
+  html[data-world]:not([data-world-off]) body,
+  html[data-world]:not([data-world-off]) body:has(:is(.settings-page, .information-page, .room-page, .games-page)),
+  html[data-pref-dark][data-world]:not([data-world-off]) body:has(:is(.settings-page, .information-page, .room-page, .games-page)) {
+    background: transparent;
+    isolation: isolate;
   }
-  html[data-world='candy'] {
-    --world-sky: #ffc2bc;
+  html[data-world]:not([data-world-off]) body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--background);
+    background-image: linear-gradient(var(--world-wash), var(--world-wash)), var(--world-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
-  html[data-world='space'] {
-    --world-sky: #241560;
-  }
-  html[data-world='sea'] {
-    --world-sky: #60ceff;
-  }
-  html[data-world='forest'] {
-    --world-sky: #9cf4d7;
-  }
-  html[data-world='ice'] {
-    --world-sky: #89d2ff;
-  }
-  html[data-world]:not([data-world-off]) body {
-    background-color: var(--world-sky);
+  html[data-pref-dark][data-world]:not([data-world-off]) body::before {
     background-image:
-      linear-gradient(to bottom, var(--world-sky) 0%, transparent 50%), var(--world-image);
-    background-size:
-      cover,
-      auto 65vh;
+      linear-gradient(var(--world-wash), var(--world-wash)),
+      linear-gradient(#151b2a80, #151b2a80), var(--world-image);
   }
-  html[data-pref-dark][data-world]:not([data-world-off]) body {
-    --world-sky: #151b2a;
-    background-image:
-      linear-gradient(to bottom, var(--world-sky) 0%, #151b2a80 100%), var(--world-image);
-  }
-  html[data-pref-contrast][data-world]:not([data-world-off]) body {
+  html[data-pref-contrast][data-world]:not([data-world-off]) body::before {
     background: var(--background);
   }
 }

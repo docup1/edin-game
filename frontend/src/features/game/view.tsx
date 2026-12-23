@@ -13,7 +13,7 @@ import { CardBrowser } from './components/CardBrowser';
 import { cardTypeLabels } from './model';
 import type { Card } from './model';
 import type { Player } from '../../core/api/types';
-import { AvatarImage, type PlayerProfiles } from '../../core/api/playerProfiles';
+import { ProfileAvatar, type PlayerProfiles } from '../../core/api/playerProfiles';
 import type { TableActivity } from './table-activity';
 import { getHandActionState } from './hand-action-policy.mjs';
 import { formatTurnCountdown, secondsUntil } from './turn-clock.mjs';
@@ -210,23 +210,23 @@ export function GameView(c: GameViewController) {
             </div>
           </div>
           {playersInView.map((p, i) => (
-            <button
+            <div
               key={p.id}
               className={`seat seat-${i}${p.disqualified ? ' is-disqualified' : ''}`}
               data-current={p.id === c.currentPlayerId || undefined}
               data-seat-player={p.id}
               data-disqualified={p.disqualified || undefined}
               style={{ left: `${positions[i][0]}%`, top: `${positions[i][1]}%` }}
-              onClick={() => c.open(`${p.name} · Стойло`, p.stable)}
-              aria-label={`${p.disqualified ? 'Выбыл. ' : ''}Открыть стойло: ${p.name}`}
             >
               <span className="seat-name">
-                <AvatarImage name={p.name} avatar={p.avatar} />
+                <ProfileAvatar name={p.name} avatar={p.avatar} playerId={p.profileId} />
                 <strong>{p.name}</strong>
                 {p.id === c.selfPlayerId && <small className="seat-self-badge">Вы</small>}
                 {p.disqualified && <small>{p.disqualificationReason === 'left' ? 'Вышел' : 'Дисквалифицирован'}</small>}
                 {p.id === c.currentPlayerId && <i aria-label="Текущий ход" />}
               </span>
+              <button className="seat-content" onClick={() => c.open(`${p.name} · Стойло`, p.stable)}
+                aria-label={`${p.disqualified ? 'Выбыл. ' : ''}Открыть стойло: ${p.name}`}>
               <span className="seat-count">
                 Рука {p.id === c.selfPlayerId ? c.hand.length : p.handCount} · Стойло{' '}
                 {p.stable.length}
@@ -243,7 +243,8 @@ export function GameView(c: GameViewController) {
                   </span>
                 ))}
               </span>
-            </button>
+              </button>
+            </div>
           ))}
         </motion.div>
       </main>

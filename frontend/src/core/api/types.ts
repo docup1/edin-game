@@ -59,6 +59,7 @@ export type Player = {
   id: string;
   name: string;
   avatar?: string | null;
+  profileId?: string;
   handCount: number;
   stable: Card[];
   disqualified?: boolean;

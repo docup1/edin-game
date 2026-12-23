@@ -4,6 +4,7 @@ import { InformationFeature } from '../features/information';
 import { SettingsFeature } from '../features/settings';
 import { AppShell } from './AppShell';
 import { AccountPage } from './Account';
+import { ProfileEditPage, PublicPlayerPage } from './PlayerProfile';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { LiveGame } from '../features/live';
 import { GamesPage } from './pages/GamesPage';
@@ -14,6 +15,8 @@ export const appRouter = createBrowserRouter([
     children: [
       { path: '/', element: <MenuFeature /> },
       { path: '/profile', element: <AccountPage /> },
+      { path: '/profile/edit', element: <ProfileEditPage /> },
+      { path: '/players/:id', element: <PublicPlayerPage /> },
       {
         element: <AppShell />,
         children: [

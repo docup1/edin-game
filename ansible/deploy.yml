@@ -1,0 +1,97 @@
+---
+- name: Deploy Edin Game
+  hosts: edin
+  gather_facts: false
+  vars:
+    app_root: /home/docup/edin-game
+    release_dir: "{{ app_root }}/releases/{{ release_sha }}"
+    shared_dir: "{{ app_root }}/shared"
+  tasks:
+    - name: Validate release identifier
+      ansible.builtin.assert:
+        that:
+          - release_sha is match('^[a-f0-9]{40}$')
+          - release_archive is defined
+
+    - name: Create persistent directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0700"
+      loop:
+        - "{{ app_root }}"
+        - "{{ app_root }}/releases"
+        - "{{ shared_dir }}"
+
+    - name: Initialize persistent environment if absent
+      ansible.builtin.script:
+        cmd: "../ops/init-production-env.py {{ shared_dir }}/.env"
+        executable: python3
+      environment:
+        APP_CREDENTIALS: "{{ lookup('env', 'APP_CREDENTIALS') }}"
+        SMTP_CREDENTIALS: "{{ lookup('env', 'SMTP_CREDENTIALS') }}"
+      no_log: true
+      register: init_env
+      changed_when: "'Keeping existing' not in init_env.stdout"
+
+    - name: Create release directory
+      ansible.builtin.file:
+        path: "{{ release_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Check release completion marker
+      ansible.builtin.stat:
+        path: "{{ release_dir }}/.release-complete"
+      register: release_complete
+
+    - name: Extract release archive
+      ansible.builtin.unarchive:
+        src: "{{ release_archive }}"
+        dest: "{{ release_dir }}"
+      when: not release_complete.stat.exists
+
+    - name: Mark extracted release complete
+      ansible.builtin.file:
+        path: "{{ release_dir }}/.release-complete"
+        state: touch
+        mode: "0644"
+      when: not release_complete.stat.exists
+
+    - name: Check for previous release
+      ansible.builtin.stat:
+        path: "{{ app_root }}/current"
+      register: previous
+
+    - name: Start release and switch current pointer
+      block:
+        - name: Apply migrations and start application
+          ansible.builtin.command: bash ops/deploy-compose.sh
+          args:
+            chdir: "{{ release_dir }}"
+          environment:
+            EDIN_SHARED_DIR: "{{ shared_dir }}"
+            TARGETARCH: amd64
+          register: deploy_result
+          changed_when: true
+
+        - name: Select successful release
+          ansible.builtin.file:
+            src: "{{ release_dir }}"
+            dest: "{{ app_root }}/current"
+            state: link
+            force: true
+      rescue:
+        - name: Restore previous application if available
+          ansible.builtin.command: bash ops/deploy-compose.sh --app-only
+          args:
+            chdir: "{{ app_root }}/current"
+          environment:
+            EDIN_SHARED_DIR: "{{ shared_dir }}"
+            TARGETARCH: amd64
+          when: previous.stat.exists
+          changed_when: true
+
+        - name: Report deployment failure
+          ansible.builtin.fail:
+            msg: Deployment failed. Database migrations remain applied. Inspect the failed release and database before retrying.

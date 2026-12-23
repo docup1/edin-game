@@ -1,4 +1,4 @@
-import { AuthPage, AuthError, AuthLink, ContextFields } from '@/components/edin/auth-page';
+import { AuthLoadingMark, AuthPage, AuthError, AuthLink, ContextFields } from '@/components/edin/auth-page';
 import { ceremonyParams } from '@/resources/edin-password-login.server';
 import { submitNewPassword } from '@/resources/password';
 import { resolveOrg } from '@/resources/shared/resolve-org';
@@ -41,7 +41,7 @@ export default function NewPassword() {
       <label>Новый пароль<input type="password" name="password" autoComplete="new-password" required maxLength={1024} /></label>
       <label>Повторите пароль<input type="password" name="confirm" autoComplete="new-password" required maxLength={1024} /></label>
       {result && <AuthError>Проверьте совпадение паролей и требования к паролю.</AuthError>}
-      <button type="submit" disabled={busy}>Сохранить пароль</button>
+      <button type="submit" disabled={busy}>{busy && <AuthLoadingMark />}Сохранить пароль</button>
     </Form>
   </AuthPage>;
 }

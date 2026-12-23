@@ -1,0 +1,51 @@
+---
+# Run once with --ask-become-pass on the native Caddy host.
+- name: Add the game site to native Caddy
+  hosts: edin
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Check existing site fragment
+      ansible.builtin.stat:
+        path: /etc/caddy/Caddyfile.d/edin-game.caddyfile
+      register: existing
+
+    - name: Install and validate site
+      block:
+        - name: Install game site
+          ansible.builtin.copy:
+            src: edin-game.caddyfile
+            dest: /etc/caddy/Caddyfile.d/edin-game.caddyfile
+            owner: root
+            group: root
+            mode: "0644"
+            backup: true
+          register: site
+
+        - name: Validate full native Caddy configuration
+          ansible.builtin.command: /usr/bin/caddy validate --config /etc/caddy/Caddyfile
+          changed_when: false
+
+        - name: Reload native Caddy
+          ansible.builtin.systemd_service:
+            name: caddy
+            state: reloaded
+          when: site.changed
+      rescue:
+        - name: Restore previous fragment
+          ansible.builtin.copy:
+            src: "{{ site.backup_file }}"
+            dest: /etc/caddy/Caddyfile.d/edin-game.caddyfile
+            remote_src: true
+            mode: "0644"
+          when: existing.stat.exists and site.backup_file is defined
+
+        - name: Remove newly added fragment
+          ansible.builtin.file:
+            path: /etc/caddy/Caddyfile.d/edin-game.caddyfile
+            state: absent
+          when: not existing.stat.exists
+
+        - name: Report validation failure
+          ansible.builtin.fail:
+            msg: Native Caddy configuration was restored. Inspect the validation error.

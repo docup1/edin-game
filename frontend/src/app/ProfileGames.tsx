@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { apiClient } from '../core/api/httpClient';
+import { LoadingIndicator } from '../core/ui/Loading';
 import type {
   ProfileActiveGame,
   ProfileCompletedGame,
@@ -78,7 +79,7 @@ export function ProfileGames() {
     return () => controller.abort();
   }, []);
 
-  if (state.loading) return <p role="status">Загружаем ваши партии…</p>;
+  if (state.loading) return <LoadingIndicator label="Загружаем ваши партии…" />;
   if (state.error) return <p role="alert">{state.error}</p>;
   if (!state.data) return null;
 

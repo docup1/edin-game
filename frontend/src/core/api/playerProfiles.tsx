@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { apiClient } from './httpClient';
 
-type Profile = { id: number; name: string | null; avatar: string | null };
+type Profile = { id: number; name: string | null; avatar: string | null; playerId?: string };
 export type PlayerProfiles = Map<number, Profile>;
 
 export function usePlayerProfiles(gameId: number | undefined, membersKey: string): PlayerProfiles {
@@ -48,4 +49,10 @@ export function AvatarImage({ name, avatar }: { name: string; avatar?: string | 
       ? <img src={avatar} alt="" referrerPolicy="no-referrer" onError={() => setFailed(avatar)} />
       : initials}
   </span>;
+}
+export function ProfileAvatar({ name, avatar, playerId }: { name: string; avatar?: string | null; playerId?: string }) {
+  const image = <AvatarImage name={name} avatar={avatar} />;
+  return playerId ? <Link className="profile-link" to={'/players/' + playerId} aria-label={'Профиль игрока ' + name}>
+    {image}
+  </Link> : image;
 }

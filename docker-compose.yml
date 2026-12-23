@@ -1,127 +1,51 @@
 services:
-  caddy-build:
-    image: caddy:2.11.9-builder-alpine
-    # Keep temporary compilation files out of the Docker disk image on local builds.
-    environment:
-      GOMAXPROCS: "2"
-      GOFLAGS: "-p=2"
-      # Keep downloaded Go modules on tmpfs alongside the build workspace.
-      GOPATH: /tmp/go
-    tmpfs:
-      - /tmp:size=5g
-      - /root/.cache/go-build:size=1536m
-    entrypoint: ["/bin/sh", "-ec"]
-    command:
-      - |
-        sql_version=f62a6adb4105bf2e1e84112130c0bbaea8128dee
-        auth_version=v1.8.1
-        if [ -x /release/caddy ] && grep -q 'reactive_sql .*f62a6adb4105' /release/modules && grep -q "security $$auth_version" /release/modules; then exit 0; fi
-        for attempt in 1 2 3; do
-          if xcaddy build v2.11.9 \
-            --with github.com/docup1/caddy-reactive-sql/caddy@$$sql_version \
-            --with github.com/greenpau/caddy-security@$$auth_version \
-            --output /release/caddy-next; then break; fi
-          if [ "$$attempt" = 3 ]; then exit 1; fi
-          sleep 2
-        done
-        /release/caddy-next list-modules --versions > /release/modules-next
-        grep -q 'reactive_sql .*f62a6adb4105' /release/modules-next
-        grep -q "security $$auth_version" /release/modules-next
-        mv -f /release/caddy-next /release/caddy
-        mv -f /release/modules-next /release/modules
-    volumes:
-      - caddy_binary:/release
-    profiles: [app]
-
-  db-update:
-    image: postgres:17-alpine
-    entrypoint: ["/bin/sh", "-ec"]
-    command:
-      - |
-        for file in /updates/09_mechanics_schema.sql /updates/10_mechanic_seed.sql /updates/11_starter_catalog.sql /updates/22_functions_admin.sql /updates/23_gateway_lobby.sql /updates/24_gateway_game.sql /updates/25_gateway_admin.sql /updates/26_game_turn_timeout.sql /updates/27_profile_games.sql /updates/28_game_mechanics.sql; do
-          psql -h db -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -v ON_ERROR_STOP=1 -f "$$file"
-        done
-    environment:
-      PGPASSWORD: ${POSTGRES_PASSWORD:-edin}
-      POSTGRES_USER: ${POSTGRES_USER:-edin}
-      POSTGRES_DB: ${POSTGRES_DB:-edin}
-    volumes:
-      - ./db:/updates:ro
-    networks: [private]
-    depends_on:
-      db:
-        condition: service_healthy
-    profiles: [app]
-
   caddy:
-    image: caddy:2.11.9-alpine
-    labels:
-      io.edin-game.reactive-sql-revision: f62a6adb4105bf2e1e84112130c0bbaea8128dee
-    entrypoint: ["/bin/sh", "-ec"]
-    command:
-      - |
-        export OIDC_CLIENT_ID="$$(cat /credentials/client-id)"
-        export OIDC_CLIENT_SECRET="$$(cat /credentials/client-secret)"
-        test -n "$$OIDC_CLIENT_ID" && test -n "$$OIDC_CLIENT_SECRET" && test -n "$$CADDY_AUTH_SECRET"
-        exec /release/caddy run --config /etc/caddy/Caddyfile
+    # Runtime only. All application artifacts are built on the host by make.
+    image: node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+    platform: linux/${TARGETARCH:-arm64}
+    user: "0"
+    entrypoint: ["node", "/opt/edin/ops/run-app.mjs"]
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-edin}:${POSTGRES_PASSWORD:-edin}@db:5432/${POSTGRES_DB:-edin}?sslmode=disable
       OIDC_ISSUER: https://localhost:8443
-      # The OIDC token request goes through the same local TLS listener.
+      XDG_DATA_HOME: /data
       SSL_CERT_FILE: /data/caddy/pki/authorities/local/root.crt
-      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
-      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
-      CADDY_AUTH_SECRET: ${CADDY_AUTH_SECRET:-}
+      CADDY_AUTH_SECRET: ${CADDY_AUTH_SECRET:?Run make up to initialize .env}
+      AUTH_UI_SESSION_SECRET: ${AUTH_UI_SESSION_SECRET:?Run make up to initialize .env}
+      ZITADEL_ENDPOINT: http://zitadel:8081
     volumes:
+      - ./.build/linux-${TARGETARCH:-arm64}/current:/opt/edin/runtime:ro
+      - ./.build/linux-${TARGETARCH:-arm64}/current/frontend:/srv:ro
       - ./backend:/etc/caddy:ro
-      - frontend_dist:/srv:ro
+      - ./backend/profiles:/opt/edin/profiles:ro
+      - ./ops:/opt/edin/ops:ro
+      - zitadel_bootstrap:/bootstrap
+      - oidc_credentials:/credentials
+      - profile_reader_credentials:/reader-credentials
+      - profile_writer_credentials:/writer-credentials
+      - profile_signup_credentials:/signup
+      - profile_avatars:/avatars
       - caddy_data:/data
-      - oidc_credentials:/credentials:ro
-      - caddy_binary:/release:ro
     ports:
       - "8443:8443"
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/health/ready >/dev/null"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
-      timeout: 3s
-      retries: 5
-      start_period: 30s
-    networks:
-      default: {}
-      private: {}
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    networks: [default, private]
     depends_on:
-      db-update:
-        condition: service_completed_successfully
-      caddy-build:
-        condition: service_completed_successfully
-      frontend-build:
-        condition: service_completed_successfully
-      zitadel-setup:
-        condition: service_completed_successfully
-      zitadel-jwks:
-        condition: service_completed_successfully
-      auth-ui:
+      db:
         condition: service_healthy
-      profile-reader:
+      zitadel:
         condition: service_healthy
-    profiles: [app]
 
-  frontend-build:
-    image: node:22-alpine
-    working_dir: /app
-    entrypoint: ["/bin/sh", "-ec"]
-    command:
-      - |
-        npm ci
-        npm run build
-        mkdir -p /dist
-        rm -rf /dist/*
-        cp -R dist/. /dist/
-    volumes:
-      - ./frontend:/app
-      - frontend_node_modules:/app/node_modules
-      - frontend_dist:/dist
-    profiles: [app]
+  mailpit:
+    image: axllent/mailpit:v1.24
+    ports:
+      - "127.0.0.1:8025:8025"
+    profiles: [mail]
 
   zitadel:
     image: ghcr.io/zitadel/zitadel:v4.22.0@sha256:03f2e7d52ca60eee277cc8938b2fe65c4d72c19fe86fa9bfc43710e92939d322
@@ -163,137 +87,12 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      mailpit:
-        condition: service_started
     healthcheck:
       test: ["CMD", "/app/zitadel", "ready"]
       interval: 10s
       timeout: 30s
       retries: 20
       start_period: 30s
-    profiles: [app]
-
-  auth-ui-credentials:
-    image: node:22-alpine
-    entrypoint: ["/bin/sh", "-ec"]
-    command:
-      - |
-        test -s /bootstrap/login-client.pat
-        cp /bootstrap/login-client.pat /credentials/login-client.pat
-        chown 1001:1001 /credentials/login-client.pat
-        chmod 0400 /credentials/login-client.pat
-    volumes:
-      - zitadel_bootstrap:/bootstrap:ro
-      - auth_ui_credentials:/credentials
-    depends_on:
-      zitadel:
-        condition: service_healthy
-    profiles: [app]
-
-  auth-ui:
-    image: edin-game-auth-ui:1.7.0-edin.1
-    build: ./auth-ui
-    entrypoint: ["/bin/sh", "-ec"]
-    command:
-      - |
-        export ZITADEL_SERVICE_USER_TOKEN="$$(cat /credentials/login-client.pat)"
-        test -n "$$ZITADEL_SERVICE_USER_TOKEN" && test -n "$$SESSION_SECRET"
-        exec node ./build/server/index.js
-    environment:
-      NODE_ENV: production
-      AUTH_PROVIDER: zitadel
-      ZITADEL_API_URL: http://zitadel:8081
-      ZITADEL_CUSTOM_REQUEST_HEADERS: Host:localhost:8443,x-zitadel-public-host:localhost:8443,x-zitadel-public-proto:https
-      PUBLIC_ORIGIN: https://localhost:8443
-      SESSION_SECRET: ${AUTH_UI_SESSION_SECRET:-}
-      AUTH_EMAIL_DELIVERY_ENABLED: "true"
-      AUTH_EMAIL_VERIFICATION_REQUIRED: "true"
-      POST_LOGOUT_ALLOWLIST: https://localhost:8443
-      DEFAULT_APP_URL: https://localhost:8443/
-    volumes:
-      - auth_ui_credentials:/credentials:ro
-    healthcheck:
-      # /readyz alone does not check the login UI's ZITADEL instance routing.
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/id/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
-      start_period: 30s
-    depends_on:
-      auth-ui-credentials:
-        condition: service_completed_successfully
-    profiles: [app]
-
-  mailpit:
-    image: axllent/mailpit:v1.24
-    ports:
-      - "127.0.0.1:8025:8025"
-    profiles: [app]
-
-  profile-reader-setup:
-    image: node:22-alpine
-    command: node /setup/setup-profile-reader.mjs
-    environment:
-      ZITADEL_ENDPOINT: http://zitadel:8081
-    volumes:
-      - ./ops/setup-profile-reader.mjs:/setup/setup-profile-reader.mjs:ro
-      - zitadel_bootstrap:/bootstrap:ro
-      - profile_reader_credentials:/credentials
-    depends_on:
-      zitadel:
-        condition: service_healthy
-    profiles: [app]
-
-  profile-reader:
-    image: node:22-alpine
-    command: node /app/service.mjs
-    environment:
-      OIDC_ISSUER: https://localhost:8443
-      ZITADEL_ENDPOINT: http://zitadel:8081
-    volumes:
-      - ./backend/profiles/service.mjs:/app/service.mjs:ro
-      - profile_reader_credentials:/credentials:ro
-    networks: [private]
-    depends_on:
-      profile-reader-setup:
-        condition: service_completed_successfully
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
-    profiles: [app]
-
-  zitadel-setup:
-    image: node:22-alpine
-    command: node /setup/setup-zitadel.mjs
-    environment:
-      ZITADEL_ENDPOINT: http://zitadel:8081
-    volumes:
-      - ./ops/setup-zitadel.mjs:/setup/setup-zitadel.mjs:ro
-      - ./ops/zitadel-setup-http.mjs:/setup/zitadel-setup-http.mjs:ro
-      - zitadel_bootstrap:/bootstrap:ro
-      - oidc_credentials:/credentials
-    depends_on:
-      zitadel:
-        condition: service_healthy
-    profiles: [app]
-
-  zitadel-jwks:
-    image: node:22-alpine
-    command: node /setup/prepare-zitadel-jwks.mjs
-    environment:
-      ZITADEL_ENDPOINT: http://zitadel:8081
-      ZITADEL_PUBLIC_HOST: localhost:8443
-      OIDC_CREDENTIALS_DIR: /credentials
-    volumes:
-      - ./ops/prepare-zitadel-jwks.mjs:/setup/prepare-zitadel-jwks.mjs:ro
-      - oidc_credentials:/credentials
-    networks: [default]
-    depends_on:
-      zitadel:
-        condition: service_healthy
-    profiles: [app]
 
   db:
     image: postgres:17-alpine
@@ -319,15 +118,15 @@ services:
       timeout: 3s
       retries: 30
 
+
 volumes:
+  profile_writer_credentials:
+  profile_signup_credentials:
+  profile_avatars:
   zitadel_pgdata:
   zitadel_bootstrap:
-  auth_ui_credentials:
   caddy_data:
-  frontend_node_modules:
-  frontend_dist:
   oidc_credentials:
-  caddy_binary:
   profile_reader_credentials:
 
 networks:

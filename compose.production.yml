@@ -1,0 +1,41 @@
+services:
+  caddy:
+    environment:
+      OIDC_ISSUER: https://game.onix.fun
+      PUBLIC_ORIGIN: https://game.onix.fun
+      PUBLIC_HOST: game.onix.fun
+      PUBLIC_LOGOUT_REDIRECT: https%3A%2F%2Fgame.onix.fun%2Fauth%2Fsigned-out
+      EDIN_AUTH_CONFIG: Caddyfile.production
+      SMTP_HOST: mail.hosting.reg.ru:465
+      SMTP_USER: ${SMTP_USER:?Set SMTP_USER}
+      SMTP_PASSWORD_B64: ${SMTP_PASSWORD_B64:?Set SMTP_PASSWORD_B64}
+      SMTP_TLS: "true"
+      SMTP_FROM: ${SMTP_USER:?Set SMTP_USER}
+      SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+    extra_hosts:
+      - game.onix.fun:host-gateway
+    ports: !override
+      - "127.0.0.1:18443:8443"
+    volumes:
+      - ./.build/linux-${TARGETARCH:-amd64}/current:/opt/edin/runtime:ro,z
+      - ./.build/linux-${TARGETARCH:-amd64}/current/frontend:/srv:ro,z
+      - ./backend:/etc/caddy:ro,z
+      - ./backend/profiles:/opt/edin/profiles:ro,z
+      - ./ops:/opt/edin/ops:ro,z
+  zitadel:
+    environment:
+      ZITADEL_EXTERNALDOMAIN: game.onix.fun
+      ZITADEL_EXTERNALPORT: 443
+      ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_BASEURI: https://game.onix.fun/id/
+      ZITADEL_OIDC_DEFAULTLOGINURLV2: https://game.onix.fun/id/login?authRequest=
+      ZITADEL_OIDC_DEFAULTLOGOUTURLV2: https://game.onix.fun/id/logout?post_logout_redirect=
+      ZITADEL_DEFAULTINSTANCE_SMTPCONFIGURATION_FROM: ${SMTP_USER:?Set SMTP_USER}
+  db:
+    environment:
+      GAME_MIGRATIONS_MODE: atlas
+    ports: !reset []
+    volumes:
+      - ./ops/init-shared-postgres.sh:/docker-entrypoint-initdb.d/10-game.sh:ro,z
+      - ./ops/create-game-database.sh:/opt/edin/create-game-database.sh:ro,z
+      - ./init.sql:/opt/edin/init.sql:ro,z
+      - ./db:/opt/edin/db:ro,z

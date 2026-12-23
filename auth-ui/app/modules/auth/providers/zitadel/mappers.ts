@@ -195,9 +195,11 @@ export function toUser(proto: {
   type?: { case?: string; value?: Record<string, unknown> | null };
 }): User {
   const humanValue = proto.type?.case === 'human' ? proto.type.value : undefined;
+  const email = humanValue?.email as { email?: unknown; isVerified?: unknown } | undefined;
   return {
     id: proto.userId ?? '',
     loginName: proto.preferredLoginName ?? '',
+    verifiedEmail: email?.isVerified === true && typeof email.email === 'string' ? email.email : undefined,
     orgId: proto.details?.resourceOwner,
     mfaInitSkippedAt: mfaInitSkippedToIso(humanValue?.mfaInitSkipped),
   };

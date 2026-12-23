@@ -2,6 +2,7 @@ import { Icon } from '../../core/ui/Icon';
 import { Link } from 'react-router';
 import { Button } from '../../core/ui/Button';
 import { TextField } from '../../core/ui/TextField';
+import { LoadingIndicator, LoadingMark } from '../../core/ui/Loading';
 import type { useLobbyController } from './controller';
 export function LobbyView({
   search,
@@ -11,6 +12,7 @@ export function LobbyView({
   games,
   loading,
   busy,
+  pendingAction,
   notice,
   error,
   passwords,
@@ -27,7 +29,7 @@ export function LobbyView({
         <h1>
           <Icon name="search" /> Поиск игры
         </h1>
-        <Button disabled={busy} onClick={() => void createGame()}>
+        <Button disabled={busy} loading={pendingAction === 'create'} onClick={() => void createGame()}>
           <Icon name="plus" /> Создать игру
         </Button>
       </div>
@@ -51,7 +53,7 @@ export function LobbyView({
         <span>Актуальный список</span>
       </div>
       {loading ? (
-        <p role="status">Загружаем партии…</p>
+        <LoadingIndicator label="Загружаем партии…" />
       ) : (
         <div className="game-list">
           {games.map((g) => (
@@ -104,7 +106,7 @@ export function LobbyView({
                   disabled={busy}
                   onClick={() => void joinGame(g)}
                 >
-                  Присоединиться
+                  {pendingAction === String(g.id) && <LoadingMark />}Присоединиться
                 </button>
               )}
             </article>

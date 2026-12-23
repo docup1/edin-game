@@ -1,0 +1,84 @@
+name: CI and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edin-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - name: Install build tools
+        run: go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7
+      - name: Install Atlas
+        run: bash ops/install-atlas.sh amd64
+      - name: Validate migrations
+        run: .build/tools/atlas-amd64 migrate validate --dir file://migrations
+      - name: Check application
+        run: make init check
+      - name: Test migrations on PostgreSQL
+        run: bash tests/atlas-integration.sh
+      - name: Build Linux release
+        env:
+          TARGETARCH: amd64
+        run: bash ops/build-native.sh
+      - name: Test password sign-in
+        run: node --test tests/password-login.test.mjs tests/signup-login.test.mjs
+      - name: Package release
+        run: |
+          release=$(readlink .build/linux-amd64/current)
+          tar -czf edin-release.tar.gz backend ops migrations db init.sql docker-compose.yml compose.production.yml \
+            .build/linux-amd64/current ".build/linux-amd64/$release" .build/tools/atlas-amd64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edin-release
+          path: edin-release.tar.gz
+          compression-level: 0
+          retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: edin-release
+      - name: Configure SSH
+        env:
+          SSH_CREDENTIALS: ${{ secrets.SSH_CREDENTIALS }}
+        run: python3 ops/configure-ci-ssh.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Ansible
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install 'ansible-core==2.19.5'
+      - name: Deploy
+        env:
+          APP_CREDENTIALS: ${{ secrets.APP_CREDENTIALS }}
+          SMTP_CREDENTIALS: ${{ secrets.SMTP_CREDENTIALS }}
+        run: |
+          .venv/bin/ansible-playbook -i ansible/inventory.yml ansible/deploy.yml \
+            --private-key ~/.ssh/edin_deploy \
+            -e "release_sha=$GITHUB_SHA" -e "release_archive=$PWD/edin-release.tar.gz"

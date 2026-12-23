@@ -44,8 +44,7 @@ docker exec -i "$game" pg_restore --list < "$directory/game.dump" >/dev/null
 docker exec -i "$identity" pg_restore --list < "$directory/zitadel.dump" >/dev/null
 docker exec "$game" sh -ec 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -qtAX -c "SELECT (SELECT count(*) FROM games), (SELECT count(*) FROM players), (SELECT count(*) FROM cards)"' > "$directory/game-counts.txt"
 cp .env "$directory/.env"
-docker compose --profile app run --rm -T --no-deps --entrypoint /bin/sh zitadel-setup \
-  -ec 'tar -C / -cf - bootstrap credentials' > "$directory/credentials.tar"
+bash ops/export-credentials.sh > "$directory/credentials.tar"
 tar -tf "$directory/credentials.tar" >/dev/null
 
 docker stop "$game" "$identity" >/dev/null
@@ -63,6 +62,6 @@ docker compose exec -T db sh /opt/edin/create-game-database.sh
 docker compose exec -T db sh -ec 'pg_restore --exit-on-error --no-owner --no-acl -U "$GAME_DB_USER" -d "$GAME_DB_NAME"' < "$directory/game.dump"
 docker compose exec -T db sh -ec 'psql -U "$GAME_DB_USER" -d "$GAME_DB_NAME" -qtAX -c "SELECT (SELECT count(*) FROM games), (SELECT count(*) FROM players), (SELECT count(*) FROM cards)"' > "$directory/restored-counts.txt"
 cmp "$directory/game-counts.txt" "$directory/restored-counts.txt"
-docker compose --profile app run --rm -T --no-deps db-update
+bash ops/apply-migrations.sh
 trap - EXIT
-echo "Migration verified. Start the stack with: docker compose --profile app up -d --remove-orphans"
+echo "Migration verified. Start the stack with: make up"

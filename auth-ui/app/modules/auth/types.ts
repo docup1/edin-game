@@ -61,6 +61,7 @@ export interface Factors {
 export interface User {
   id: string;
   loginName: string;
+  verifiedEmail?: string;
   displayName?: string;
   orgId?: string;
   mfaInitSkippedAt?: string | null; // last forced-MFA-setup skip (ISO timestamp); written via setMfaInitSkipped  // P5

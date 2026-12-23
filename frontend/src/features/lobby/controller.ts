@@ -17,6 +17,7 @@ export function useLobbyController() {
   const [mineIds, setMineIds] = useState<Set<string>>(new Set());
   const [passwords, setPasswords] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const [pendingAction, setPendingAction] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
@@ -78,6 +79,7 @@ export function useLobbyController() {
   );
 
   async function createGame() {
+    setPendingAction('create');
     setBusy(true);
     setNotice('');
     try {
@@ -90,10 +92,12 @@ export function useLobbyController() {
       setNotice(errorMessage(cause));
     } finally {
       setBusy(false);
+      setPendingAction(null);
     }
   }
 
   async function joinGame(game: LobbyGame) {
+    setPendingAction(String(game.id));
     setBusy(true);
     setNotice('');
     try {
@@ -105,6 +109,7 @@ export function useLobbyController() {
       setNotice(errorMessage(cause));
     } finally {
       setBusy(false);
+      setPendingAction(null);
     }
   }
 
@@ -116,6 +121,7 @@ export function useLobbyController() {
     games: visibleGames,
     loading: games === null,
     busy,
+    pendingAction,
     notice,
     error,
     passwords,

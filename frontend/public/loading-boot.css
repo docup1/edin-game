@@ -1,0 +1,32 @@
+.boot-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background-color: #fff3fa;
+  background-image: radial-gradient(ellipse at center, #efd9ff 0%, transparent 45%),
+    radial-gradient(#d8bdd9 1px, transparent 1px);
+  background-size: auto, 28px 28px;
+  color: #242033;
+  font: 700 16px/1.4 system-ui, sans-serif;
+  visibility: hidden;
+  animation: boot-loading-reveal 0s 200ms forwards;
+}
+.boot-loading img { width: min(240px, 62vw); height: auto; }
+.boot-loading .loading-still { display: none; }
+html[data-pref-dark] .boot-loading {
+  background-color: #222039;
+  background-image: radial-gradient(ellipse at center, #40345d 0%, transparent 45%),
+    radial-gradient(#514467 1px, transparent 1px);
+  color: #fff3fa;
+}
+html[data-pref-motion] .boot-loading .loading-motion { display: none; }
+html[data-pref-motion] .boot-loading .loading-still { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .boot-loading .loading-motion { display: none; }
+  .boot-loading .loading-still { display: block; }
+}
+@keyframes boot-loading-reveal { to { visibility: visible; } }

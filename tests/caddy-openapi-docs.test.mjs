@@ -5,7 +5,7 @@ import test from 'node:test';
 const caddyfile = await readFile(new URL('../backend/Caddyfile', import.meta.url), 'utf8');
 const openapi = await readFile(new URL('../backend/api/docs/openapi.get.caddy', import.meta.url), 'utf8');
 const swagger = await readFile(new URL('../backend/api/docs/swagger.get.caddy', import.meta.url), 'utf8');
-const auth = await readFile(new URL('../backend/Caddyfile.auth', import.meta.url), 'utf8');
+const auth = await readFile(new URL('../backend/Caddyfile.web', import.meta.url), 'utf8');
 
 test('API docs are served by Caddy', () => {
   assert.match(caddyfile, /import \/etc\/caddy\/api\/docs\/\*\.caddy/);

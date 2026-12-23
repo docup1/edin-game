@@ -20,14 +20,7 @@ trap 'exit 130' INT TERM
 
 docker compose exec -T db sh -ec 'createdb -U "$POSTGRES_USER" -O "$GAME_DB_USER" "$1"' sh "$probe_db"
 database_created=1
-docker compose exec -T db sh -ec '
-  psql -X -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USER" -d "$1" -f /opt/edin/init.sql
-  for file in 09_mechanics_schema 10_mechanic_seed 11_starter_catalog 20_functions_game \
-    21_functions_lobby 22_functions_admin 23_gateway_lobby 24_gateway_game 25_gateway_admin \
-    26_game_turn_timeout 27_profile_games 28_game_mechanics; do
-    psql -X -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USER" -d "$1" -f "/opt/edin/db/$file.sql"
-  done
-' sh "$probe_db"
+bash ops/apply-migrations.sh "$probe_db"
 
 python3 - "$probe_dir/probe.Caddyfile" <<'PY'
 from pathlib import Path
@@ -47,10 +40,10 @@ http://:8080 {
 """
 Path(sys.argv[1]).write_text(config)
 PY
-docker compose --profile app run -d --no-deps --name "$probe_db" \
+docker compose run -d --no-deps --name "$probe_db" \
   --publish "127.0.0.1:$probe_port:8080" --volume "$probe_dir/probe.Caddyfile:/tmp/probe.Caddyfile:ro" \
   --env "PROBE_DB=$probe_db" --entrypoint /bin/sh caddy -ec \
-  'export DATABASE_URL="${DATABASE_URL%/*}/${PROBE_DB}?sslmode=disable"; exec /release/caddy run --config /tmp/probe.Caddyfile --adapter caddyfile' >/dev/null
+  'export DATABASE_URL="${DATABASE_URL%/*}/${PROBE_DB}?sslmode=disable"; exec /opt/edin/runtime/caddy run --config /tmp/probe.Caddyfile --adapter caddyfile' >/dev/null
 gateway_created=1
 ready=0
 for _ in $(seq 1 30); do

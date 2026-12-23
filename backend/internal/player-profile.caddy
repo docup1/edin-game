@@ -1,0 +1,23 @@
+  @player_summary {
+    method GET
+    path_regexp player_summary ^/internal/player-profile/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$
+  }
+  handle @player_summary {
+    route {
+      sql_input identity {
+        model identity
+        bind issuer {env.OIDC_ISSUER}
+        bind subject {http.regexp.player_summary.1}
+      }
+      sql_query summary {
+        database primary
+        query "SELECT CASE WHEN EXISTS (SELECT 1 FROM players WHERE user_id = CAST(:subject AS uuid)) THEN fn_profile_summary(CAST(:subject AS uuid)) ELSE jsonb_build_object('missing', true) END AS data"
+        bind subject input.identity.subject
+        result row
+        model snapshot
+      }
+      header Content-Type application/json
+      header Cache-Control no-store
+      respond "{http.vars.sql.summary.json}"
+    }
+  }

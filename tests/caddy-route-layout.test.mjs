@@ -21,7 +21,7 @@ async function fragments(directory = root) {
 
 test('each Caddy SQL route lives in one method-specific file under one domain zone', async () => {
   const files = await fragments();
-  assert.equal(files.length, 24);
+  assert.equal(files.length, 25);
 
   const endpoints = [];
   for (const file of files) {

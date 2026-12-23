@@ -1,6 +1,6 @@
 @auth_ui path /id /id/* /ui/v2/login /ui/v2/login/*
 route @auth_ui {
-	reverse_proxy auth-ui:3000 {
+	reverse_proxy 127.0.0.1:3000 {
 		header_up -X-Zitadel-Forward-Host
 	}
 }

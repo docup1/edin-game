@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <script src="/appearance.js"></script>
+    <link rel="stylesheet" href="/loading-boot.css" />
     <link rel="icon" href="/art/edin.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -12,7 +13,14 @@
     <title>Единорожий переполох</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-loading" role="status">
+        <img class="loading-motion" src="/art/loading/cards.svg" alt="" />
+        <img class="loading-still" src="/art/loading/cards-still.svg" alt="" />
+        <span>Загружаем игру…</span>
+      </div>
+    </div>
+    <noscript><style>.boot-loading { display: none }</style>Для игры нужен JavaScript.</noscript>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

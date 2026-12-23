@@ -4,6 +4,7 @@ import type { Card } from '../model';
 import { CardCarousel } from './CardCarousel';
 import { Icon } from '../../../core/ui/Icon';
 import { CardMechanics } from './CardMechanics';
+import { LoadingMark } from '../../../core/ui/Loading';
 
 type Props = {
   title: string;
@@ -66,7 +67,7 @@ export function CardBrowser({ title, cards, mode, status, searchable, busy, init
             <CardCarousel key={query} cards={visible} index={currentIndex} onChange={setIndex} />
             {captions?.[current.id] && <p className="card-browser-caption">{captions[current.id]}</p>}
             {(mode === 'select' || actionLabel) && <div className="viewer-actions">
-              <button className="neo-button primary" disabled={busy || isActionDisabled?.(current)} onClick={() => onSelect?.(current)}>{actionLabel ?? 'Выбрать карту'}</button>
+              <button className="neo-button primary" disabled={busy || isActionDisabled?.(current)} onClick={() => onSelect?.(current)}>{busy && <LoadingMark />}{actionLabel ?? 'Выбрать карту'}</button>
             </div>}
           </div>
           <CardMechanics key={current.id} card={current} />

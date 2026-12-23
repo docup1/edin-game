@@ -42,7 +42,7 @@ BEGIN
         'справочник должен содержать все механики enum';
     ASSERT jsonb_array_length(fn_list_card_templates()) >= 12, 'каталог пуст';
     ASSERT (SELECT count(*) FROM jsonb_array_elements(fn_list_card_templates()) e
-            WHERE e->>'img_link' LIKE 'demo://%') >= 12, 'демо-шаблоны не загрузились';
+            WHERE e->>'img_link' ~ '^starter://[0-9]+$') = 100, 'стартовый каталог не загрузился';
 
     RAISE NOTICE 'smoke OK';
 END $$;

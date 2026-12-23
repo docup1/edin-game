@@ -14,7 +14,7 @@ if [[ "${1:-}" == "reset" ]]; then
 fi
 
 echo ">> docker compose up -d"
-docker compose up -d
+docker compose up -d db
 
 echo ">> waiting for postgres"
 # На свежем volume entrypoint сначала поднимает временный сервер, прогоняет
@@ -44,6 +44,8 @@ if [[ "$ready" != "1" ]]; then
     echo "!! postgres не поднялся - смотри docker compose logs db"
     exit 1
 fi
+
+bash ops/apply-migrations.sh
 
 fail=0
 for f in tests/*.sql; do

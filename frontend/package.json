@@ -16,7 +16,9 @@
     "format:check": "oxfmt --check .",
     "test:art": "node --test ../tests/starter-art.test.mjs",
     "test:mechanics": "node --test ../tests/mechanics.test.mjs",
-    "test:mechanics:browser": "playwright test"
+    "test:mechanics:browser": "playwright test",
+    "test:loading": "node tests/loading-ui.mjs",
+    "test:loading:auth": "node tests/loading-auth-ui.mjs"
   },
   "dependencies": {
     "@fontsource/onest": "^5.3.1",

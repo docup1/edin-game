@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { isNoChangesResponse } from './zitadel-setup-http.mjs';
 
+const publicOrigin = process.env.OIDC_ISSUER ?? 'https://localhost:8443';
+const publicHost = new URL(publicOrigin).host;
 const directory = process.env.OIDC_CREDENTIALS_DIR ?? '/credentials';
 const endpoint = process.env.ZITADEL_ENDPOINT ?? 'http://zitadel:8081';
 const token = (await readFile('/bootstrap/admin.pat', 'utf8')).trim();
@@ -15,8 +17,8 @@ async function request(method, path, body) {
         headers: {
           authorization: `Bearer ${token}`,
           'content-type': 'application/json',
-          host: 'localhost:8443',
-          'x-forwarded-host': 'localhost:8443',
+          host: publicHost,
+          'x-forwarded-host': publicHost,
           'x-forwarded-proto': 'https',
         },
         body: JSON.stringify(body),
@@ -30,7 +32,7 @@ async function request(method, path, body) {
   if (!response.ok) {
     const detail = await response.text();
     if (isNoChangesResponse(response.status, detail)) return {};
-    throw new Error(`Zitadel setup failed: ${path} returned ${response.status}: ${detail}`);
+    throw new Error(`Zitadel setup failed: ${path} returned ${response.status}`);
   }
   return response.json();
 }
@@ -43,24 +45,46 @@ async function readOptional(path) {
   }
 }
 
-// First-instance environment settings do not update an existing SMTP provider.
-// Keep other providers available for rollback and activate the local Mailpit one.
+// Keep the local Mailpit provider for development. Production supplies SMTP credentials.
+const smtpHost = process.env.SMTP_HOST ?? 'mailpit:1025';
+const smtpUser = process.env.SMTP_USER;
+const smtpPassword = process.env.SMTP_PASSWORD_B64
+  ? Buffer.from(process.env.SMTP_PASSWORD_B64, 'base64').toString('utf8')
+  : process.env.SMTP_PASSWORD;
+if (smtpUser && !smtpPassword) throw new Error('SMTP password is required');
+const smtpConfig = {
+  senderAddress: process.env.SMTP_FROM ?? 'edin@localhost',
+  senderName: 'Edin Game',
+  host: smtpHost,
+  tls: process.env.SMTP_TLS === 'true',
+  ...(smtpUser ? { user: smtpUser, plain: { password: smtpPassword } } : { none: {} }),
+  description: smtpUser ? 'Edin production SMTP' : 'Edin local Mailpit',
+};
 const { result: emailProviders = [] } = await request('POST', '/admin/v1/email/_search', {});
-let mailpit = emailProviders.find((provider) => provider.smtp?.host === 'mailpit:1025');
-if (!mailpit) {
-  const created = await request('POST', '/admin/v1/email/smtp', {
-    senderAddress: 'edin@localhost',
-    senderName: 'Edin Game',
-    host: 'mailpit:1025',
-    tls: false,
-    none: {},
-    description: 'Edin local Mailpit',
-  });
-  mailpit = { id: created.id };
+let provider = emailProviders.find((item) => item.smtp?.host === smtpHost);
+if (!provider) {
+  const created = await request('POST', '/admin/v1/email/smtp', smtpConfig);
+  provider = { id: created.id };
+} else if (smtpUser) {
+  await request('PUT', `/admin/v1/email/smtp/${provider.id}`, smtpConfig);
 }
-if (!mailpit.id) throw new Error('Zitadel did not return the Mailpit provider ID');
-if (mailpit.state !== 'EMAIL_PROVIDER_ACTIVE') {
-  await request('POST', `/admin/v1/email/${mailpit.id}/_activate`, {});
+if (!provider.id) throw new Error('Zitadel did not return the SMTP provider ID');
+if (provider.state !== 'EMAIL_PROVIDER_ACTIVE') {
+  await request('POST', `/admin/v1/email/${provider.id}/_activate`, {});
+}
+
+// Keep the instance password policy aligned with the game form.
+const passwordPolicy = {
+  minLength: 8,
+  hasUppercase: false,
+  hasLowercase: false,
+  hasNumber: false,
+  hasSymbol: false,
+};
+const { policy: currentPasswordPolicy } = await request('GET', '/admin/v1/policies/password/complexity');
+if (!currentPasswordPolicy || Number(currentPasswordPolicy.minLength) !== 8 ||
+    ['hasUppercase', 'hasLowercase', 'hasNumber', 'hasSymbol'].some((key) => currentPasswordPolicy[key])) {
+  await request('PUT', '/admin/v1/policies/password/complexity', passwordPolicy);
 }
 
 // Edin uses passwords and email recovery. Existing WebAuthn credentials remain
@@ -92,7 +116,7 @@ for (const factor of multiFactors ?? []) {
 
 // Existing instances persist the Login V2 base URL across container updates.
 await request('PUT', '/v2/features/instance', {
-  loginV2: { required: true, baseUri: 'https://localhost:8443/id/' },
+  loginV2: { required: true, baseUri: publicOrigin + '/id/' },
 });
 
 let projectId = await readOptional('project-id');
@@ -111,14 +135,14 @@ await request('PUT', `/management/v1/projects/${projectId}`, {
 let clientId = await readOptional('client-id');
 let clientSecret = await readOptional('client-secret');
 const oidcConfig = {
-  redirectUris: ['https://localhost:8443/auth/oauth2/zitadel/authorization-code-callback'],
-  postLogoutRedirectUris: ['https://localhost:8443/auth/signed-out'],
+  redirectUris: [publicOrigin + '/auth/oauth2/zitadel/authorization-code-callback'],
+  postLogoutRedirectUris: [publicOrigin + '/auth/signed-out'],
   responseTypes: ['OIDC_RESPONSE_TYPE_CODE'],
   grantTypes: ['OIDC_GRANT_TYPE_AUTHORIZATION_CODE'],
   appType: 'OIDC_APP_TYPE_WEB',
   authMethodType: 'OIDC_AUTH_METHOD_TYPE_BASIC',
   idTokenUserinfoAssertion: true,
-  devMode: true,
+  devMode: publicOrigin.startsWith('https://localhost'),
 };
 
 if (!clientId || !clientSecret) {

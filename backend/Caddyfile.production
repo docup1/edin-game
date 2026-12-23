@@ -1,0 +1,5 @@
+import /etc/caddy/Caddyfile.web
+
+http://game.onix.fun:8443 {
+	import edin_web_routes
+}

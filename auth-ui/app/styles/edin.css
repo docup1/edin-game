@@ -52,6 +52,27 @@
 .edin-icon-credits { padding: 8px 20px; font-size: 12px; color: var(--muted); text-align: center; }
 .edin-icon-credits a { text-decoration: underline; }
 .edin-card button:disabled { opacity: .65; cursor: wait; }
+.edin-loading-mark, .edin-loading-notice {
+  visibility: hidden;
+  animation: edin-loading-reveal 0s 200ms forwards;
+}
+.edin-loading-art img { display: block; width: 100%; height: auto; }
+.edin-loading-art .edin-loading-still { display: none; }
+.edin-loading-mark { display: inline-flex; width: 36px; margin-right: 6px; vertical-align: middle; }
+.edin-loading-notice {
+  position: fixed; right: 16px; bottom: 16px; z-index: 1000; display: flex;
+  align-items: center; gap: 6px; padding: 5px 12px; background: var(--surface);
+  color: var(--text); font-weight: 700; border: 2px solid var(--line);
+  border-radius: var(--ui-radius-md); box-shadow: 4px 4px 0 var(--line); pointer-events: none;
+}
+.edin-loading-notice .edin-loading-art { width: 36px; }
+html[data-pref-motion] .edin-loading-art .edin-loading-motion { display: none; }
+html[data-pref-motion] .edin-loading-art .edin-loading-still { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .edin-loading-art .edin-loading-motion { display: none; }
+  .edin-loading-art .edin-loading-still { display: block; }
+}
+@keyframes edin-loading-reveal { to { visibility: visible; } }
 .edin-card :focus-visible, .edin-header :focus-visible { outline: 3px solid #2eb8e5; outline-offset: 3px; }
 .edin-links { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 22px; }
 .edin-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }

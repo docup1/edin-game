@@ -1,18 +1,16 @@
-import { createHash } from 'node:crypto';
+import { identityUuid } from './policy.mjs';
+export { identityUuid } from './policy.mjs';
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import http from 'node:http';
 import { pathToFileURL } from 'node:url';
-
-export function identityUuid(issuer, subject) {
-  const hash = createHash('sha256').update(`${[...issuer].length}:${issuer}${subject}`).digest('hex').slice(0, 32);
-  return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-${hash.slice(12, 16)}-${hash.slice(16, 20)}-${hash.slice(20)}`;
-}
+const publicHost = new URL(process.env.OIDC_ISSUER ?? 'https://localhost:8443').host;
 
 export function publicProfile(user, issuer) {
   const profile = user.human?.profile;
   if (!profile) return null;
   const safeName = (value) => typeof value === 'string' && !value.includes('@') ? value.trim().slice(0, 80) : '';
-  const name = safeName(profile.displayName) || safeName(profile.nickName);
+  const name = safeName(profile.nickName) || safeName(user.username);
   let avatar = null;
   try {
     const url = new URL(profile.avatarUrl, issuer);
@@ -67,8 +65,9 @@ export function createResolver({ issuer, orgId, zitadelRequest, now = Date.now }
 async function main() {
   const issuer = process.env.OIDC_ISSUER ?? 'https://localhost:8443';
   const endpoint = process.env.ZITADEL_ENDPOINT ?? 'http://zitadel:8081';
-  const token = (await readFile('/credentials/token', 'utf8')).trim();
-  const orgId = (await readFile('/credentials/org-id', 'utf8')).trim();
+  const credentials = process.env.PROFILE_CREDENTIALS_DIR ?? '/credentials';
+  const token = (await readFile(`${credentials}/token`, 'utf8')).trim();
+  const orgId = (await readFile(`${credentials}/org-id`, 'utf8')).trim();
   if (!token || !orgId) throw new Error('Profile reader credentials missing');
   const resolve = createResolver({
     issuer, orgId,
@@ -77,7 +76,7 @@ async function main() {
         method: 'POST',
         headers: {
           authorization: `Bearer ${token}`, 'content-type': 'application/json',
-          host: 'localhost:8443', 'x-forwarded-host': 'localhost:8443', 'x-forwarded-proto': 'https',
+          host: publicHost, 'x-forwarded-host': publicHost, 'x-forwarded-proto': 'https',
           'x-zitadel-orgid': orgId,
         },
         body: JSON.stringify(body), signal: AbortSignal.timeout(10000),
@@ -86,10 +85,30 @@ async function main() {
       return response.json();
     },
   });
+  const withLocalAvatar = (profile, userId) => ({
+    ...profile,
+    playerId: userId,
+    avatar: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(userId) &&
+      existsSync('/avatars/' + userId + '.jpg') ? '/api/profile/avatars/' + userId : profile.avatar,
+  });
   http.createServer(async (req, res) => {
     res.setHeader('content-type', 'application/json');
     res.setHeader('cache-control', 'no-store');
     if (req.url === '/health' && req.method === 'GET') { res.end('{}'); return; }
+    const player = /^\/api\/players\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/profile$/.exec(req.url ?? '');
+    if (player && req.method === 'GET' && typeof req.headers['x-auth-subject'] === 'string') {
+      try {
+        const access = await fetch((process.env.GAME_MEMBERS_URL ?? 'http://caddy:8080') +
+          '/internal/player-profile/' + player[1], { signal: AbortSignal.timeout(5000) });
+        if (!access.ok) throw new Error('Summary unavailable');
+        const { data } = await access.json();
+        if (!data || data.missing) { res.writeHead(404).end('{}'); return; }
+        const [profile] = await resolve([{ id_player: 0, user_id: player[1] }]);
+        if (!profile.name) { res.writeHead(404).end('{}'); return; }
+        res.end(JSON.stringify({ data: { ...withLocalAvatar(profile, player[1]), stats: data } }));
+      } catch { res.writeHead(503).end('{}'); }
+      return;
+    }
     const match = /^\/api\/games\/(\d+)\/profiles$/.exec(req.url ?? '');
     const subject = req.headers['x-auth-subject'];
     if (req.method !== 'GET' || !match || typeof subject !== 'string' || !subject || subject.length > 512) {
@@ -102,11 +121,12 @@ async function main() {
       if (!access.ok) { res.writeHead(access.status === 403 ? 403 : 502).end('{}'); return; }
       const { data } = await access.json();
       if (!Array.isArray(data?.players)) throw new Error('Invalid membership response');
-      res.end(JSON.stringify({ data: await resolve(data.players) }));
+      const profiles = await resolve(data.players);
+      res.end(JSON.stringify({ data: profiles.map((profile, i) => withLocalAvatar(profile, data.players[i].user_id)) }));
     } catch (error) {
       console.error('Profile lookup failed:', error.message);
       res.writeHead(503).end('{}');
     }
-  }).listen(3000, '0.0.0.0');
+  }).listen(Number(process.env.PORT ?? 3000), '127.0.0.1');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

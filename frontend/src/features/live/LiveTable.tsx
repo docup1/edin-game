@@ -1,6 +1,7 @@
 import { GameChoicePrompt, type GameChoice } from './GameChoice';
 import { Icon } from '../../core/ui/Icon';
-import { AvatarImage, playerName, usePlayerProfiles } from '../../core/api/playerProfiles';
+import { LoadingIndicator, LoadingMark } from '../../core/ui/Loading';
+import { AvatarImage, ProfileAvatar, playerName, usePlayerProfiles } from '../../core/api/playerProfiles';
 import { asCard, type Template, type RawCard } from '../../core/api/gameCard';
 import { AccountButton } from '../../app/Account';
 import { Dialog } from '../../core/ui/Dialog';
@@ -236,6 +237,7 @@ export function LiveTable() {
     id: String(player.id_player),
     name: playerName(player.id_player, profiles),
     avatar: profiles.get(player.id_player)?.avatar,
+    profileId: profiles.get(player.id_player)?.playerId,
     handCount: player.hand_count,
     stable: player.stable.map((card) => asCard(card, byTemplate)),
     disqualified: player.disqualified,
@@ -332,7 +334,7 @@ export function LiveTable() {
     return (
       <main className="page">
         <Link to="/games"><Icon name="back" /> К партиям</Link>
-        <p role="status">{error || 'Подключаемся к партии…'}</p>
+        {error ? <p role="alert">{error}</p> : <LoadingIndicator label="Подключаемся к партии…" />}
       </main>
     );
   if (!snapshot.started)
@@ -447,11 +449,7 @@ export function LiveTable() {
           </section>
         </div>
       )}
-      {busy && (
-        <span className="sr-only" role="status">
-          Отправляем действие…
-        </span>
-      )}
+      {busy && <LoadingIndicator variant="notice" label="Отправляем действие…" />}
     </>
   );
 }
@@ -525,7 +523,7 @@ function InviteLobby({ id, onJoined }: { id: string; onJoined: () => void }) {
       <main className="invite-content">
         <section className="neo-panel invite-panel" aria-live="polite">
           {loading ? (
-            <p role="status">Загружаем приглашение…</p>
+            <LoadingIndicator label="Загружаем приглашение…" />
           ) : loadError ? (
             <>
               <p role="alert">{loadError}</p>
@@ -570,7 +568,7 @@ function InviteLobby({ id, onJoined }: { id: string; onJoined: () => void }) {
                     disabled={busy}
                     onClick={() => void join()}
                   >
-                    {busy ? 'Подключаемся…' : 'Присоединиться'}
+                    {busy && <LoadingMark />}{busy ? 'Подключаемся…' : 'Присоединиться'}
                   </button>
                 </>
               ) : (
@@ -615,6 +613,12 @@ function LiveRoom({
   const [password, setPassword] = useState('');
   const self = snapshot.players.find((p) => p.id_player === snapshot.self_player_id);
   const free = Math.max(0, snapshot.seats - snapshot.players.length);
+  const openSettings = () => {
+    setSeats(snapshot.seats);
+    setPasswordSet(snapshot.needs_password);
+    setPassword('');
+    setModal(true);
+  };
   const save = async () => {
     const passwordChanged =
       passwordSet !== snapshot.needs_password || (passwordSet && password.length > 0);
@@ -675,7 +679,8 @@ function LiveRoom({
                 key={p.id_player}
                 className={`room-player ${p.id_player === snapshot.self_player_id ? 'is-self' : ''}`}
               >
-                <AvatarImage name={playerName(p.id_player, profiles)} avatar={profiles.get(p.id_player)?.avatar} />
+                <ProfileAvatar name={playerName(p.id_player, profiles)} avatar={profiles.get(p.id_player)?.avatar}
+                  playerId={profiles.get(p.id_player)?.playerId} />
                 <strong>{playerName(p.id_player, profiles)}</strong>
                 <div className="room-player-roles">
                   {p.id_player === snapshot.self_player_id && <span className="room-role">Вы</span>}
@@ -700,17 +705,9 @@ function LiveRoom({
               </div>
             </dl>
             {self?.is_host && (
-              <>
-                <button className="neo-button" onClick={() => setModal(true)}>
-                  Настройки партии
-                </button>
-                <button
-                  className="neo-button"
-                  onClick={() => void navigator.clipboard.writeText(location.href)}
-                >
-                  Копировать приглашение
-                </button>
-              </>
+              <button className="neo-button room-settings-desktop-action" onClick={openSettings}>
+                Настройки партии
+              </button>
             )}
           </div>
         </aside>
@@ -748,6 +745,11 @@ function LiveRoom({
         <span>
           {snapshot.players.length >= 2 ? 'Все участники подключены.' : 'Ожидаем ещё игроков.'}
         </span>
+        {self?.is_host && (
+          <button className="neo-button room-settings-mobile-action" onClick={openSettings}>
+            Настройки партии
+          </button>
+        )}
       </footer>
       <Dialog
         open={cancelOpen}
@@ -771,11 +773,12 @@ function LiveRoom({
             className="room-dialog neo-panel"
             role="dialog"
             aria-modal="true"
+            aria-labelledby="room-settings-title"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="room-dialog-heading">
-              <h2>Настройки партии</h2>
-              <button className="neo-button" onClick={() => setModal(false)}>
+              <h2 id="room-settings-title">Настройки партии</h2>
+              <button className="neo-button" aria-label="Закрыть настройки" onClick={() => setModal(false)}>
                 ×
               </button>
             </div>

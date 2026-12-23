@@ -1,6 +1,7 @@
+const publicHost = new URL(process.env.OIDC_ISSUER ?? 'https://localhost:8443').host;
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
-const directory = '/credentials';
+const directory = process.env.PROFILE_CREDENTIALS_DIR ?? '/credentials';
 const endpoint = process.env.ZITADEL_ENDPOINT ?? 'http://zitadel:8081';
 const adminToken = (await readFile('/bootstrap/admin.pat', 'utf8')).trim();
 await mkdir(directory, { recursive: true, mode: 0o700 });
@@ -14,8 +15,8 @@ async function request(method, path, body) {
     headers: {
       authorization: `Bearer ${adminToken}`,
       'content-type': 'application/json',
-      host: 'localhost:8443',
-      'x-forwarded-host': 'localhost:8443',
+      host: publicHost,
+      'x-forwarded-host': publicHost,
       'x-forwarded-proto': 'https',
     },
     body: body === undefined ? undefined : JSON.stringify(body),

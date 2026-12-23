@@ -1,4 +1,4 @@
-import { AuthPage, AuthError, AuthLink, ContextFields } from '@/components/edin/auth-page';
+import { AuthLoadingMark, AuthPage, AuthError, AuthLink, ContextFields } from '@/components/edin/auth-page';
 import { ceremonyParams } from '@/resources/edin-password-login.server';
 import { requestPasswordReset } from '@/resources/password';
 import { providerForRequest } from '@/server/auth-context.server';
@@ -34,7 +34,7 @@ export default function Reset() {
       <ContextFields csrf={csrfToken} requestId={requestId} organization={organization} />
       <label>Email<input type="email" name="loginName" autoComplete="email" required maxLength={254} /></label>
       {result && 'error' in result && <AuthError>Проверьте email и попробуйте ещё раз.</AuthError>}
-      <button type="submit" disabled={busy}>Отправить письмо</button>
+      <button type="submit" disabled={busy}>{busy && <AuthLoadingMark />}Отправить письмо</button>
     </Form>
     <div className="edin-links"><AuthLink to="/login">Вернуться ко входу</AuthLink></div>
   </AuthPage>;

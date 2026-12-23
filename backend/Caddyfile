@@ -1,6 +1,10 @@
 {
 	admin off
 	auto_https disable_redirects
+	servers :8443 {
+		trusted_proxies static private_ranges
+		trusted_proxies_strict
+	}
 	servers :8080 {
 		timeouts {
 			read_body_idle -1s
@@ -13,8 +17,8 @@
 			driver generic
 			base_auth_url {env.OIDC_ISSUER}
 			issuer {env.OIDC_ISSUER}
-			authorization_url https://localhost:8443/oauth/v2/authorize
-			token_url https://localhost:8443/oauth/v2/token
+			authorization_url {$PUBLIC_ORIGIN:https://localhost:8443}/oauth/v2/authorize
+			token_url {$PUBLIC_ORIGIN:https://localhost:8443}/oauth/v2/token
 			disable metadata discovery
 			import /credentials/zitadel-jwks.caddy
 			client_id {env.OIDC_CLIENT_ID}
@@ -24,8 +28,8 @@
 		authentication portal login {
 			enable identity provider zitadel
 			crypto key sign-verify {env.CADDY_AUTH_SECRET}
-			trust login redirect uri domain exact localhost:8443 path prefix /
-			trust logout redirect uri domain exact localhost:8443 path prefix /
+			trust login redirect uri domain exact {$PUBLIC_HOST:localhost:8443} path prefix /
+			trust logout redirect uri domain exact {$PUBLIC_HOST:localhost:8443} path prefix /
 			transform user {
 				match realm zitadel
 				action add role authp/user
@@ -332,4 +336,4 @@
 	}
 }
 
-import /etc/caddy/Caddyfile.auth
+import /etc/caddy/{$EDIN_AUTH_CONFIG:Caddyfile.auth}
