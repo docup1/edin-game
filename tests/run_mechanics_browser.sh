@@ -87,6 +87,14 @@ docker compose exec -T db sh -ec 'psql -X -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USE
   sh "$probe_db" "$game" "$actor" "$observer" < tests/fixtures/mechanics_browser.sql
 (cd frontend && node tests/mechanics-multiplayer.mjs)
 
+# Use a fresh game so the turn start check does not depend on earlier actions.
+read -r game actor observer <<VALUES
+$(python3 tests/mechanics_browser_setup.py)
+VALUES
+docker compose exec -T db sh -ec 'psql -X -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USER" -d "$1" -v game="$2" -v actor="$3"' \
+  sh "$probe_db" "$game" "$observer" < tests/fixtures/automatic_turn_start.sql
+(cd frontend && node tests/automatic-turn-start.mjs)
+
 if [ "${RUN_FULL_BROWSER_GAME:-0}" = 1 ]; then
   (cd frontend && node tests/multiplayer-full.mjs)
 fi

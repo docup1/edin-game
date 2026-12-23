@@ -34,28 +34,27 @@ BEGIN
     a := pg_temp.make_card(g,'TRIGGER_ON_TURN_START',
         '[{"code":"TRIGGER_ON_TURN_START","effect":{"code":"DRAW_FROM_DECK","count":1}}]',true);
     b := pg_temp.make_card(g,'TRIGGER_ON_TURN_START',
-        '[{"code":"TRIGGER_ON_TURN_START","effect":{"code":"DRAW_FROM_DECK","count":1}}]',true);
+        '[{"code":"TRIGGER_ON_TURN_START","effect":{"code":"DRAW_FROM_DECK","count":2}}]',true);
     PERFORM sp_move_card(h,a,'stable'); PERFORM sp_move_card(h,b,'stable');
     PERFORM api_game_event(u1,g,'end',1,NULL,NULL);
     PERFORM api_game_event(u2,g,'end',2,NULL,NULL);
     SELECT count(*) INTO before_hand FROM player_cards WHERE id_player=h AND NOT is_public;
-    result := api_game_event(u3,g,'end',3,NULL,NULL);
-    IF result ? 'error' THEN RAISE EXCEPTION 'turn start failed: %',result; END IF;
-    view := api_get_game_state(u1,g)->'choice';
-    IF view->>'kind' <> 'order' OR jsonb_array_length(view->'options') <> 2 THEN
-        RAISE EXCEPTION 'expected two ordered triggers: %',view;
+    -- Turn-start effects resolve automatically in stable entry order.
+    IF (_game_turn_jobs(g,h)->0->>'source')::bigint IS DISTINCT FROM a OR
+       (_game_turn_jobs(g,h)->1->>'source')::bigint IS DISTINCT FROM b THEN
+        RAISE EXCEPTION 'Incorrect stable entry order';
     END IF;
-    IF api_get_game_state(u2,g)->'choice' ? 'options' THEN RAISE EXCEPTION 'private choices leaked'; END IF;
-    result := api_game_event(u2,g,'choose',4,NULL,1);
-    IF result->>'error' <> 'no_pending_choice' THEN RAISE EXCEPTION 'wrong chooser accepted: %',result; END IF;
-    result := api_game_event_v2(u1,g,'choose',4,NULL,2,'order-1');
-    IF result ? 'error' THEN RAISE EXCEPTION 'order rejected: %',result; END IF;
-    result := api_game_event_v2(u1,g,'choose',4,NULL,2,'order-1');
+    result := api_game_event_v2(u3,g,'end',3,NULL,NULL,'end-3');
+    IF result ? 'error' THEN RAISE EXCEPTION 'turn start failed: %',result; END IF;
+    IF api_get_game_state(u1,g)->'choice' IS DISTINCT FROM 'null'::jsonb THEN
+        RAISE EXCEPTION 'Turn start unexpectedly requires a choice';
+    END IF;
+    result := api_game_event_v2(u3,g,'end',3,NULL,NULL,'end-3');
     IF result ? 'error' THEN RAISE EXCEPTION 'retry rejected: %',result; END IF;
-    result := api_game_event_v2(u1,g,'choose',4,NULL,1,'order-1');
+    result := api_game_event_v2(u3,g,'end',3,NULL,1,'end-3');
     IF result->>'error' <> 'request_conflict' THEN RAISE EXCEPTION 'request conflict accepted: %',result; END IF;
     SELECT count(*) INTO after_hand FROM player_cards WHERE id_player=h AND NOT is_public;
-    IF after_hand <> before_hand+3 THEN RAISE EXCEPTION 'start triggers and normal draw: % -> %',before_hand,after_hand; END IF;
+    IF after_hand <> before_hand+4 THEN RAISE EXCEPTION 'start triggers and normal draw: % -> %',before_hand,after_hand; END IF;
     IF EXISTS (SELECT 1 FROM game_effect_resolution WHERE id_game=g) THEN RAISE EXCEPTION 'resolution not cleared'; END IF;
 
     -- Reduce the hand to the normal limit before the next play.
