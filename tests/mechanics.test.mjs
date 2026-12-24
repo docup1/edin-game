@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mechanics, getMechanic } from '../frontend/src/core/mechanics/catalog.mjs';
 
-const schema = readFileSync(new URL('../init.sql', import.meta.url), 'utf8');
-const seed = readFileSync(new URL('../db/10_mechanic_seed.sql', import.meta.url), 'utf8');
-const enumBody = schema.match(/CREATE TYPE mechanic_name_enum AS ENUM\s*\(([^)]+)\)/)[1];
+const schema = readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8');
+const seed = readFileSync(new URL('../db/data/00_mechanics.sql', import.meta.url), 'utf8');
+const enumBody = schema.match(/CREATE TYPE (?:public\.)?mechanic_name_enum AS ENUM\s*\(([^)]+)\)/)[1];
 const enumCodes = [...enumBody.matchAll(/'([A-Z_]+)'/g)].map((match) => match[1]);
 const seedCodes = [...seed.matchAll(/\('([A-Z_]+)'\s*,\s*'(?:active|passive)'\)/g)].map((match) => match[1]);
 

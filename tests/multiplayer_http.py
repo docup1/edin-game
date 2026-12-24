@@ -117,9 +117,19 @@ def play_game(count, seed):
         else:
             trace.append((turn, actor, "end"))
             event(game, users[actor], "end", turn)
-    raise AssertionError(f"Game {game} did not finish. Last events: {trace[-15:]}")
+    summary = {
+        "state_keys": list(snapshots[0]),
+        "deck": snapshots[0].get("deck_count", snapshots[0].get("deck")),
+        "discard": len(snapshots[0].get("discard") or []),
+        "players": [
+            {"id": ids[i], "hand": len(next(p["hand"] for p in s["players"] if p["id_player"] == ids[i])),
+             "stable": [c["name"] for p in s["players"] if p["id_player"] == ids[i] for c in p["stable"]]}
+            for i, s in enumerate(snapshots)
+        ],
+    }
+    raise AssertionError(f"Game {game} did not finish. State: {summary}. Last events: {trace[-15:]}")
 
 
 if __name__ == "__main__":
-    for player_count in (3, 4, 5, 6):
+    for player_count in map(int, os.environ.get("MULTIPLAYER_COUNTS", "3,4,5,6").split(",")):
         play_game(player_count, 7200 + player_count)

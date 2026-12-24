@@ -85,10 +85,11 @@ BEGIN
             FROM jsonb_array_elements(st->'moves') m WHERE (m->>'id_player')::bigint = p1) = ARRAY[1, 2],
         'нумерация ходов игрока сбита';
 
-    -- пустая колода -> NULL, а не ошибка
+    -- После последней карты сброс перемешивается в новую колоду.
     PERFORM sp_draw(v_game, p1);
     ASSERT (fn_get_game_state(v_game)->>'deck_count')::int = 0, 'колода не пуста';
-    ASSERT sp_draw(v_game, p1) IS NULL, 'пустая колода не вернула NULL';
+    ASSERT sp_draw(v_game, p1) = c2, 'сброс не вернулся в колоду';
+    ASSERT sp_draw(v_game, p1) IS NULL, 'без колоды и сброса ожидался NULL';
 
     -- в игре выход сохраняет место, рука уходит в сброс
     PERFORM sp_add_cards_to_game(v_game, t_uni, 2);
@@ -96,7 +97,7 @@ BEGIN
     PERFORM sp_leave_game(p2);
     st := fn_get_game_state(v_game);
     ASSERT jsonb_array_length(st->'players') = 2, 'в игре место не сохранилось';
-    ASSERT jsonb_array_length(st->'discard') = 2, 'рука выходящего не в сбросе';
+    ASSERT jsonb_array_length(st->'discard') = 1, 'рука выходящего не в сбросе';
 
     PERFORM sp_cancel_game(v_game);
     RAISE NOTICE 'gameplay OK';

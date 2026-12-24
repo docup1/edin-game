@@ -3,7 +3,7 @@ name: CI and deploy
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,9 @@ jobs:
       - name: Install Atlas
         run: bash ops/install-atlas.sh amd64
       - name: Validate migrations
-        run: .build/tools/atlas-amd64 migrate validate --dir file://migrations
+        run: .build/tools/atlas-amd64 migrate validate --dir file://db/migrations
+      - name: Check database sources
+        run: python3 ops/db-migrate-diff.py --check verify_sources
       - name: Check application
         run: make init check
       - name: Test migrations on PostgreSQL
@@ -48,7 +50,7 @@ jobs:
       - name: Package release
         run: |
           release=$(readlink .build/linux-amd64/current)
-          tar -czf edin-release.tar.gz backend ops migrations db init.sql docker-compose.yml compose.production.yml \
+          tar -czf edin-release.tar.gz backend ops db docker-compose.yml compose.production.yml \
             .build/linux-amd64/current ".build/linux-amd64/$release" .build/tools/atlas-amd64
       - uses: actions/upload-artifact@v4
         with:

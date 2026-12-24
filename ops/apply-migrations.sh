@@ -23,14 +23,14 @@ DATABASE_URL=$("${compose[@]}" exec -T db sh -ec \
   'printf "%s\0%s\0%s" "$GAME_DB_USER" "$GAME_DB_PASSWORD" "${1:-$GAME_DB_NAME}"' sh "${1:-}" |
   python3 -c 'import sys, urllib.parse as u; a,b,c=sys.stdin.buffer.read().decode().split("\0"); print("postgres://%s:%s@127.0.0.1:5432/%s?sslmode=disable" % tuple(u.quote(x,safe="") for x in (a,b,c)))')
 export DATABASE_URL
-if [[ -n "${EDIN_ATLAS_BASELINE:-}" && "$EDIN_ATLAS_BASELINE" != 20261223000000 ]]; then
+if [[ -n "${EDIN_ATLAS_BASELINE:-}" && "$EDIN_ATLAS_BASELINE" != 20261223007500 ]]; then
   echo 'Only the initial baseline may be adopted explicitly' >&2
   exit 1
 fi
 export ATLAS_BASELINE="${EDIN_ATLAS_BASELINE:-}"
 # Atlas shares the database network namespace. No database port is published.
 docker run --rm --network "container:$db_id" --env DATABASE_URL --env ATLAS_BASELINE \
-  --volume "$atlas:/usr/local/bin/atlas:ro,z" --volume "$PWD/migrations:/migrations:ro,z" \
+  --volume "$atlas:/usr/local/bin/atlas:ro,z" --volume "$PWD/db/migrations:/migrations:ro,z" \
   --entrypoint /bin/sh "$db_image" -ec \
   'if [ -n "$ATLAS_BASELINE" ]; then
      exec /usr/local/bin/atlas migrate apply --dir file:///migrations --url "$DATABASE_URL" --skip-report --baseline "$ATLAS_BASELINE"

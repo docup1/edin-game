@@ -34,7 +34,7 @@ bash ops/apply-migrations.sh "$probe_db"
 
 if [ "${RUN_SQL_TESTS:-0}" = 1 ]; then
   # The legacy smoke tests also require the demo templates.
-  docker compose exec -T db sh -ec 'psql -X -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USER" -d "$1" -f /opt/edin/db/90_demo_seed.sql' sh "$probe_db"
+  docker compose exec -T db sh -ec 'psql -X -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USER" -d "$1"' sh "$probe_db" < tests/fixtures/demo_seed.sql
   for file in tests/*.sql; do
     echo "SQL $file"
     docker compose exec -T db sh -ec 'psql -X -v ON_ERROR_STOP=1 -q -U "$GAME_DB_USER" -d "$1"' sh "$probe_db" < "$file"

@@ -3,7 +3,7 @@ import { AssetIcon, Icon } from '../../../core/ui/Icon';
 import { cardTypeLabels, type Card } from '../model';
 import { getMechanic } from '../../../core/mechanics/catalog.mjs';
 
-// The two axes follow the names in db/11_starter_catalog.sql.
+// The two axes follow the names in db/data/10_card_templates.sql.
 const scenes = [
   'dawn',
   'cloud',

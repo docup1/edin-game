@@ -16,7 +16,7 @@ docker exec "$name" psql -U postgres -v ON_ERROR_STOP=1 \
   -c "CREATE ROLE edin LOGIN PASSWORD 'atlas_test'" -c 'CREATE DATABASE edin OWNER edin' >/dev/null
 apply() {
   docker run --rm --network "container:$name" \
-    -v "$atlas:/usr/local/bin/atlas:ro,z" -v "$PWD/migrations:/migrations:ro,z" \
+    -v "$atlas:/usr/local/bin/atlas:ro,z" -v "$PWD/db/migrations:/migrations:ro,z" \
     --entrypoint /usr/local/bin/atlas postgres:17-alpine migrate apply \
     --dir file:///migrations --url 'postgres://edin:atlas_test@127.0.0.1:5432/edin?sslmode=disable' --skip-report
 }

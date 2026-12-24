@@ -301,13 +301,12 @@ SQL-файлы применяются по порядку; функции `CREAT
 
 | Файл | Содержимое |
 |---|---|
-| `db/10_mechanic_seed.sql`, `db/11_starter_catalog.sql` | Справочник механик и 100 стартовых шаблонов |
-| `db/20_functions_game.sql` | Чтение снимка, хелперы зон и примитивы записи |
-| `db/21_functions_lobby.sql` | `fn_list_open_games`, `fn_get_player`, `fn_get_game_password` |
-| `db/22_functions_admin.sql` | Каталог, механики, upsert шаблона, наполнение колоды |
-| `db/23_gateway_lobby.sql` | `api_identity_uuid`, создание, настройка, вход, старт, выход, отмена |
-| `db/24_gateway_game.sql` | События хода, снимок игры, победитель |
-| `db/25_gateway_admin.sql` | Админские `api_admin_*` с проверкой полей и механик |
+| `db/data/00_mechanics.sql`, `db/data/10_card_templates.sql`, `db/data/20_template_mechanics.sql` | Справочник механик, карты и их механики |
+| `db/functions/10_primitives.sql` | Примитивы записи |
+| `db/functions/10_game.sql` | Снимок партии, игровые эффекты и правила |
+| `db/functions/10_api.sql` | API игры, лобби и каталога |
+
+Изменения исходников переносятся в БД через миграции по инструкции в [db/README.md](db/README.md).
 
 Ключевые функции:
 

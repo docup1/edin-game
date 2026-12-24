@@ -109,7 +109,6 @@ services:
     volumes:
       - ./ops/init-shared-postgres.sh:/docker-entrypoint-initdb.d/10-game.sh:ro
       - ./ops/create-game-database.sh:/opt/edin/create-game-database.sh:ro
-      - ./init.sql:/opt/edin/init.sql:ro
       - ./db:/opt/edin/db:ro
       - zitadel_pgdata:/var/lib/postgresql/data
     healthcheck:

@@ -37,5 +37,4 @@ services:
     volumes:
       - ./ops/init-shared-postgres.sh:/docker-entrypoint-initdb.d/10-game.sh:ro,z
       - ./ops/create-game-database.sh:/opt/edin/create-game-database.sh:ro,z
-      - ./init.sql:/opt/edin/init.sql:ro,z
       - ./db:/opt/edin/db:ro,z

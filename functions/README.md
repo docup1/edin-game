@@ -1,16 +1,6 @@
 # Функции БД
 
-24 функции разложены по трём файлам-доменам (совпадают с потоками в [`diagrams/`](../diagrams)) и грузятся по порядку номеров:
-
-| Домен | Файл | Что внутри |
-|---|---|---|
-| Игра | [`db/20_functions_game.sql`](../db/20_functions_game.sql) | Хелперы чтения `_*`, снимок партии и примитивы записи |
-| Лобби | [`db/21_functions_lobby.sql`](../db/21_functions_lobby.sql) | Список партий, создание/вход/выход, настройки |
-| Админка и каталог | [`db/22_functions_admin.sql`](../db/22_functions_admin.sql) | Справочник механик, каталог шаблонов, наполнение колод |
-
-Порядок загрузки важен: `20_functions_game.sql` идёт первым (на его хелперы опираются лобби и админка), затем `21_functions_lobby.sql`, затем `22_functions_admin.sql`.
-
-База - тупое хранилище: кодов ошибок и проверок правил в SQL нет. Все `fn_*` только читают, все `sp_*` только пишут, а осмысленные HTTP-коды расставляет сервер (см. [`API.md`](../API.md)).
+Исходники находятся в [db/functions](../db/functions). Игровая логика и примитивы записи лежат в `10_game.sql` и `10_primitives.sql`. Функции API, лобби и каталога находятся в `10_api.sql`. Миграции создаются по инструкции в [db/README.md](../db/README.md).
 
 ## Полный индекс
 
@@ -20,26 +10,26 @@
 
 | № | Функция | № | Функция |
 |---|---|---|---|
-| 1 | [`_template_mechanics`](../db/20_functions_game.sql#L40) | 6 | [`sp_move_card`](../db/20_functions_game.sql#L172) |
-| 2 | [`_cards_in_zone`](../db/20_functions_game.sql#L51) | 7 | [`sp_draw`](../db/20_functions_game.sql#L189) |
-| 3 | [`_hand`](../db/20_functions_game.sql#L78) | 8 | [`sp_record_move`](../db/20_functions_game.sql#L209) |
-| 4 | [`_game_summary`](../db/20_functions_game.sql#L92) | 9 | [`sp_set_game_started`](../db/20_functions_game.sql#L220) |
-| 5 | [`fn_get_game_state`](../db/20_functions_game.sql#L113) | | |
+| 1 | [`_template_mechanics`](../db/functions/10_game.sql#L1223) | 6 | [`sp_move_card`](../db/functions/10_primitives.sql#L113) |
+| 2 | [`_cards_in_zone`](../db/functions/10_game.sql#L368) | 7 | [`sp_draw`](../db/functions/10_primitives.sql#L41) |
+| 3 | [`_hand`](../db/functions/10_game.sql#L1184) | 8 | [`sp_record_move`](../db/functions/10_primitives.sql#L137) |
+| 4 | [`_game_summary`](../db/functions/10_game.sql#L1117) | 9 | [`sp_set_game_started`](../db/functions/10_primitives.sql#L173) |
+| 5 | [`fn_get_game_state`](../db/functions/10_api.sql#L473) | | |
 
 ### Лобби — [`lobby.md`](lobby.md)
 
 | № | Функция | № | Функция |
 |---|---|---|---|
-| 1 | [`fn_get_player`](../db/21_functions_lobby.sql#L17) | 6 | [`sp_leave_game`](../db/21_functions_lobby.sql#L103) |
-| 2 | [`fn_list_open_games`](../db/21_functions_lobby.sql#L31) | 7 | [`sp_set_game_seats`](../db/21_functions_lobby.sql#L128) |
-| 3 | [`fn_get_game_password`](../db/21_functions_lobby.sql#L51) | 8 | [`sp_set_game_password`](../db/21_functions_lobby.sql#L135) |
-| 4 | [`sp_create_game`](../db/21_functions_lobby.sql#L58) | 9 | [`sp_cancel_game`](../db/21_functions_lobby.sql#L145) |
-| 5 | [`sp_join_game`](../db/21_functions_lobby.sql#L81) | | |
+| 1 | [`fn_get_player`](../db/functions/10_api.sql#L524) | 6 | [`sp_leave_game`](../db/functions/10_primitives.sql#L89) |
+| 2 | [`fn_list_open_games`](../db/functions/10_api.sql#L652) | 7 | [`sp_set_game_seats`](../db/functions/10_primitives.sql#L167) |
+| 3 | [`fn_get_game_password`](../db/functions/10_api.sql#L467) | 8 | [`sp_set_game_password`](../db/functions/10_primitives.sql#L159) |
+| 4 | [`sp_create_game`](../db/functions/10_primitives.sql#L22) | 9 | [`sp_cancel_game`](../db/functions/10_primitives.sql#L12) |
+| 5 | [`sp_join_game`](../db/functions/10_primitives.sql#L71) | | |
 
 ### Админка и каталог — [`admin.md`](admin.md)
 
 | № | Функция | № | Функция |
 |---|---|---|---|
-| 1 | [`fn_list_mechanics`](../db/22_functions_admin.sql#L15) | 4 | [`sp_upsert_card_template`](../db/22_functions_admin.sql#L87) |
-| 2 | [`fn_list_card_templates`](../db/22_functions_admin.sql#L50) | 5 | [`sp_set_card_mechanics`](../db/22_functions_admin.sql#L115) |
-| 3 | [`fn_get_card_template`](../db/22_functions_admin.sql#L72) | 6 | [`sp_add_cards_to_game`](../db/22_functions_admin.sql#L129) |
+| 1 | [`fn_list_mechanics`](../db/functions/10_api.sql#L616) | 4 | [`sp_upsert_card_template`](../db/functions/10_primitives.sql#L179) |
+| 2 | [`fn_list_card_templates`](../db/functions/10_api.sql#L593) | 5 | [`sp_set_card_mechanics`](../db/functions/10_primitives.sql#L146) |
+| 3 | [`fn_get_card_template`](../db/functions/10_api.sql#L453) | 6 | [`sp_add_cards_to_game`](../db/functions/10_primitives.sql#L1) |
