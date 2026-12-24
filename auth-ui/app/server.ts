@@ -2,7 +2,7 @@ import { legacyRedirects } from './server/middleware/legacy-redirects';
 import { legacyRootSessionsClearMiddleware } from '@/modules/auth/session/cookie';
 import { env } from '@/server/infra/env.server';
 import { publicOrigin } from '@/server/middleware/public-origin';
-import { loginPasswordRateLimit, signupRateLimit, passwordResetRateLimit, completionRateLimit } from '@/server/middleware/rate-limit';
+import { loginPasswordRateLimit, signupRateLimit, passwordResetRateLimit, completionRateLimit, nicknameRateLimit } from '@/server/middleware/rate-limit';
 import { requestContext, type RequestContextEnv } from '@/server/middleware/request-context';
 import { appSecureHeaders, resolveFrameAncestors } from '@/server/middleware/secure-headers';
 import { registry, httpMetrics } from '@/server/observability';
@@ -47,6 +47,9 @@ function drainOnSignal(server: Server): void {
 // (root.tsx, entry.server.tsx) don't have to import this server entry.
 
 export default await createHonoServer<RequestContextEnv>({
+  // Verification and reset links contain credentials in their query strings.
+  // The adapter's default logger prints those strings verbatim.
+  defaultLogger: false,
   onServe(server) {
     if (env.NODE_ENV !== 'production') return;
     const http = server as Server;
@@ -126,6 +129,7 @@ export default await createHonoServer<RequestContextEnv>({
     app.use('*', signupRateLimit);
     app.use('*', passwordResetRateLimit);
     app.use('*', completionRateLimit);
+    app.use('*', nicknameRateLimit);
     app.get('/healthz', (c) => c.json({ status: 'ok' }));
     app.get('/readyz', (c) => c.json({ status: 'ready' }));
     app.get('/id/version', (c) => {

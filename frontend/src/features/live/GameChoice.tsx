@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { asCard, type RawCard, type Template } from '../../core/api/gameCard';
 import type { Card, Player } from '../../core/api/types';
 import { CardBrowser } from '../game/components/CardBrowser';
 import { CardFace } from '../game/components/CardFace';
 import { gameLandscape } from '../game/landscape.mjs';
-import { formatTurnCountdown, secondsUntil } from '../game/turn-clock.mjs';
 import { usePreferences } from '../../core/settings/preferences';
 import { PlayerAvatar, playerName, type PlayerProfiles } from '../../core/api/playerProfiles';
 
@@ -41,7 +40,6 @@ export function GameChoicePrompt({ choice, gameId, profiles, players, selfId, te
   busy: boolean;
   onChoose: (targetId: number | null, playerId?: number) => void;
 }) {
-  const [seconds, setSeconds] = useState(() => secondsUntil(choice.deadline));
   const [selectedPlayer, setSelectedPlayer] = useState<number | null>(null);
   const { settings } = usePreferences();
   const backdrop = settings.backgrounds && (
@@ -49,16 +47,9 @@ export function GameChoicePrompt({ choice, gameId, profiles, players, selfId, te
       <img src={`/landscapes/${gameLandscape(gameId)}.webp`} alt="" />
     </div>
   );
-  useEffect(() => {
-    const update = () => setSeconds(secondsUntil(choice.deadline));
-    update();
-    const timer = window.setInterval(update, 1000);
-    return () => window.clearInterval(timer);
-  }, [choice.deadline]);
-
   if (choice.waiting_for !== selfId) {
     return <div className="game-choice-wait" role="status">
-      {playerName(choice.waiting_for, profiles)} выбирает · {formatTurnCountdown(seconds)}
+      {playerName(choice.waiting_for, profiles)} выбирает
     </div>;
   }
 
@@ -70,7 +61,6 @@ export function GameChoicePrompt({ choice, gameId, profiles, players, selfId, te
           <div>
             <small>Выбор игрока{choice.kind === 'player_card' ? ' · Шаг 1 из 2' : ''}</small>
             <h2>{choice.code === 'PLACE_DOWNGRADE' ? 'Кому отправить штраф?' : 'Выберите соперника'}</h2>
-            <p className="card-browser-status">Осталось {formatTurnCountdown(seconds)}</p>
           </div>
         </header>
         <div className="game-opponent-options">
@@ -119,7 +109,7 @@ export function GameChoicePrompt({ choice, gameId, profiles, players, selfId, te
       title={choice.kind === 'order' ? 'Выберите следующий эффект' : prompts[choice.code ?? ''] ?? 'Выберите карту'}
       cards={cards}
       mode="select"
-      status={`${choice.kind === 'player_card' && selectedPlayer !== null ? `${playerName(selectedPlayer, profiles)} · ` : ''}Осталось ${formatTurnCountdown(seconds)}`}
+      status={choice.kind === 'player_card' && selectedPlayer !== null ? playerName(selectedPlayer, profiles) : undefined}
       searchable
       busy={busy}
       onClose={choice.kind === 'player_card' ? () => setSelectedPlayer(null) : undefined}

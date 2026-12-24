@@ -1942,6 +1942,36 @@ html[data-pref-dark] .card-details-preview {
   border-color: var(--chart-2);
   color: var(--chart-2);
 }
+.game-clock-fixed {
+  position: fixed;
+  z-index: 85;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+body:has(.game-clock-fixed) .game-toolbar {
+  padding-right: 145px;
+}
+body:has(.game-clock-fixed) .game-page .card-browser,
+body:has(.game-clock-fixed) .card-browser-select {
+  padding-top: max(60px, calc(env(safe-area-inset-top) + 48px));
+}
+@media (max-width: 600px) {
+  .game-clock-fixed {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+  body:has(.game-clock-fixed) .game-toolbar {
+    top: 50px;
+    padding-right: 0;
+  }
+  body:has(.game-clock-fixed) .game-page .card-browser,
+  body:has(.game-clock-fixed) .card-browser-select {
+    padding-top: max(52px, calc(env(safe-area-inset-top) + 42px));
+  }
+}
 .game-disqualified-banner {
   position: absolute;
   z-index: 14;

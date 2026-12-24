@@ -11,6 +11,7 @@
   --ui-radius-md: 8px;
   --bg: #fff; --surface: #fff; --text: #000; --line: #000; --accent: #2eb8e5;
   --muted: #414141; --error: #ae1717;
+  display: flex; flex-direction: column;
   min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--text);
   font-family: Onest, system-ui, sans-serif;
 }
@@ -18,21 +19,17 @@
   --bg: #151b2a; --surface: #263044; --text: #fff; --line: #fff; --accent: #83dcf4;
   --muted: #d1d8e6; --error: #ff9a9a;
 }
-.edin-header {
-  min-height: 72px; display: flex; justify-content: space-between; align-items: center;
-  padding: 12px clamp(20px, 5vw, 72px); border-bottom: 2px solid var(--line);
-}
-.edin-brand, .edin-mark {
+.edin-mark {
   font-family: 'AA Logotyper', system-ui, sans-serif; font-weight: 400;
 }
-.edin-brand { color: var(--text); font-size: 24px; text-decoration: none; }
-.edin-main { display: grid; place-items: center; padding: 36px 20px 56px; min-height: calc(100dvh - 72px); }
+.edin-main { display: grid; flex: 1; min-width: 0; place-items: center; padding: 32px 20px; }
 .edin-card {
   width: min(100%, 440px); border: 2px solid var(--line); border-radius: var(--ui-radius-md);
   box-shadow: 4px 4px 0 var(--line); background: var(--surface);
   padding: clamp(24px, 5vw, 38px);
 }
-.edin-mark { color: var(--accent); font-size: 35px; line-height: 1; margin-bottom: 14px; }
+.edin-card-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 14px; }
+.edin-mark { color: var(--accent); font-size: 35px; line-height: 1; }
 .edin-card h1 { margin: 0 0 12px; font-size: clamp(26px, 5vw, 34px); line-height: 1.15; font-weight: 750; }
 .edin-description { color: var(--muted); line-height: 1.5; margin: 0 0 24px; }
 .edin-card form { display: grid; gap: 16px; }
@@ -49,8 +46,6 @@
 .edin-theme { width: 40px; height: 40px; font-size: 22px; background: var(--surface); color: var(--text); box-shadow: 2px 2px 0 var(--line); }
 .edin-theme img { display: block; width: 28px; height: 28px; margin: auto; }
 .dark .edin-theme img { filter: drop-shadow(0 0 1px #fff); }
-.edin-icon-credits { padding: 8px 20px; font-size: 12px; color: var(--muted); text-align: center; }
-.edin-icon-credits a { text-decoration: underline; }
 .edin-card button:disabled { opacity: .65; cursor: wait; }
 .edin-loading-mark, .edin-loading-notice {
   visibility: hidden;
@@ -73,18 +68,34 @@ html[data-pref-motion] .edin-loading-art .edin-loading-still { display: block; }
   .edin-loading-art .edin-loading-still { display: block; }
 }
 @keyframes edin-loading-reveal { to { visibility: visible; } }
-.edin-card :focus-visible, .edin-header :focus-visible { outline: 3px solid #2eb8e5; outline-offset: 3px; }
+.edin-card :focus-visible { outline: 3px solid #2eb8e5; outline-offset: 3px; }
 .edin-links { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 22px; }
 .edin-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .edin-error { color: var(--error); margin: 0; font-weight: 600; }
 .edin-help { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0; }
-@media (max-width: 480px) { .edin-main { align-items: start; padding-top: 24px; } }
-
-.edin-brand {
-  display:inline-flex; align-items:center; gap:9px; max-width:75%;
-  font:800 clamp(14px,3.4vw,22px)/1.05 Onest,sans-serif; letter-spacing:-.04em;
+.edin-validation-list { display: grid; gap: 7px; }
+.edin-validation {
+  display: flex; align-items: center; gap: 8px; color: var(--muted);
+  font-size: 14px; line-height: 1.4;
 }
-.edin-brand img { flex:none }
+.edin-validation-icon {
+  display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px;
+  border: 1.5px solid currentColor; border-radius: 50%;
+}
+.edin-validation-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.edin-validation-valid { color: #167241; }
+.dark .edin-validation-valid { color: #80e5ad; }
+.edin-validation-invalid { color: var(--error); }
+.edin-validation-valid svg { stroke-dasharray: 24; animation: edin-check-draw .25s ease-out both; }
+.edin-validation-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; }
+.edin-validation-spinner { width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: edin-check-spin .7s linear infinite; }
+@keyframes edin-check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes edin-check-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .edin-validation-icon svg, .edin-validation-spinner { animation: none; }
+}
+html[data-pref-motion] .edin-validation-icon svg, html[data-pref-motion] .edin-validation-spinner { animation: none; }
+@media (max-width: 480px) { .edin-main { padding: 20px 16px; } }
 .edin-main {
   background-color:#8ae5ff;
   background-image:radial-gradient(#fff8 1.5px,transparent 1.6px);

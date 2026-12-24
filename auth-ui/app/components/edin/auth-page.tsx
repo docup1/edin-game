@@ -42,24 +42,19 @@ export function AuthPage({ title, description, children }: {
     } catch { /* The theme still works for this page. */ }
   }
   return <div className="edin-auth">
-    <header className="edin-header">
-      <a className="edin-brand" href="/"><img src="/id/images/edin.webp" alt="" width="42" height="42" />Единорожий переполох</a>
-      <button className="edin-theme" type="button" onClick={toggleTheme} aria-label="Сменить тему">
-        <img src={`/id/icons/openmoji/${dark ? '2600' : '1F319'}.svg`} alt="" aria-hidden="true" />
-      </button>
-    </header>
     <main className="edin-main">
       <section className="edin-card">
-        <div className="edin-mark" aria-hidden="true"><img src="/id/images/edin.webp" alt="" width="90" height="90" /></div>
+        <div className="edin-card-top">
+          <div className="edin-mark" aria-hidden="true"><img src="/id/images/edin.webp" alt="" width="90" height="90" /></div>
+          <button className="edin-theme" type="button" onClick={toggleTheme} aria-label="Сменить тему">
+            <img src={`/id/icons/openmoji/${dark ? '2600' : '1F319'}.svg`} alt="" aria-hidden="true" />
+          </button>
+        </div>
         <h1>{title}</h1>
         {description && <p className="edin-description">{description}</p>}
         {children}
       </section>
     </main>
-    <footer className="edin-icon-credits">
-      <a href="https://openmoji.org/">OpenMoji</a> ·{' '}
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-    </footer>
   </div>;
 }
 

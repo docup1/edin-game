@@ -1,4 +1,6 @@
 import { GameChoicePrompt, type GameChoice } from './GameChoice';
+import { GameClock } from './GameClock';
+import { getGameClock } from '../game/turn-clock.mjs';
 import { Icon } from '../../core/ui/Icon';
 import { LoadingIndicator, LoadingMark } from '../../core/ui/Loading';
 import { AvatarImage, ProfileAvatar, playerName, usePlayerProfiles } from '../../core/api/playerProfiles';
@@ -354,8 +356,10 @@ export function LiveTable() {
       : (players.find((player) => player.id === String(snapshot.winner_id))?.name ??
         `Игрок #${snapshot.winner_id}`);
   const selfWon = snapshot.winner_id === snapshot.self_player_id;
+  const clock = getGameClock(snapshot.turn_deadline_at, snapshot.choice?.deadline, winnerName !== null);
   return (
     <>
+      {clock && <GameClock key={clock.deadline} kind={clock.kind} deadline={clock.deadline} />}
       <GameView
         gameId={snapshot.game_id}
         profiles={profiles}
@@ -371,7 +375,6 @@ export function LiveTable() {
         myTurn={snapshot.your_turn && !error}
         actionsRemaining={snapshot.actions_remaining}
         gameFinished={winnerName !== null}
-        turnDeadlineAt={snapshot.turn_deadline_at}
         selfDisqualified={snapshot.self_disqualified}
         busy={busy}
         selected={selectedCard?.id ?? null}

@@ -52,3 +52,4 @@ export const loginPasswordRateLimit = limiter(10, 300_000, ['/id/login']);
 export const signupRateLimit = limiter(10, 600_000, ['/id/signup']);
 export const passwordResetRateLimit = limiter(5, 600_000, ['/id/password/reset']);
 export const completionRateLimit = limiter(10, 300_000, ['/id/signup/complete', '/id/password/new']);
+export const nicknameRateLimit = limiter(90, 300_000, ['/id/signup/check']);

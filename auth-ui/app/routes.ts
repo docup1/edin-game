@@ -9,6 +9,7 @@ export default [
   route('auth-recovery', 'routes/edin-auth-recovery.tsx'),
   route('signup', 'routes/edin-signup.tsx'),
   route('signup/complete', 'routes/edin-signup-complete.tsx'),
+  route('signup/check', 'routes/edin-signup-check.tsx'),
   route('password/reset', 'routes/edin-reset.tsx'),
   route('password/new', 'routes/edin-password.tsx'),
   route('logout', 'routes/logout/index.tsx'),
