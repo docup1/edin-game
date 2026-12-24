@@ -1,5 +1,4 @@
 import { GameChoicePrompt, type GameChoice } from './GameChoice';
-import { GameClock } from './GameClock';
 import { getGameClock } from '../game/turn-clock.mjs';
 import { Icon } from '../../core/ui/Icon';
 import { LoadingIndicator, LoadingMark } from '../../core/ui/Loading';
@@ -359,8 +358,8 @@ export function LiveTable() {
   const clock = getGameClock(snapshot.turn_deadline_at, snapshot.choice?.deadline, winnerName !== null);
   return (
     <>
-      {clock && <GameClock key={clock.deadline} kind={clock.kind} deadline={clock.deadline} />}
       <GameView
+        clock={clock}
         gameId={snapshot.game_id}
         profiles={profiles}
         activity={activity}

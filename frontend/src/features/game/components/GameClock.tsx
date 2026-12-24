@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { formatTurnCountdown, secondsUntil } from '../game/turn-clock.mjs';
+import { formatTurnCountdown, secondsUntil } from '../turn-clock.mjs';
 
 export function GameClock({ kind, deadline }: { kind: 'turn' | 'choice'; deadline: string }) {
   const [seconds, setSeconds] = useState(() => secondsUntil(deadline));
@@ -15,7 +15,7 @@ export function GameClock({ kind, deadline }: { kind: 'turn' | 'choice'; deadlin
   const label = kind === 'choice' ? 'Выбор' : 'Ход';
   return (
     <time
-      className={`game-turn-clock game-clock-fixed${seconds !== null && seconds <= 60 ? ' is-warning' : ''}`}
+      className={`game-turn-clock${seconds !== null && seconds <= 60 ? ' is-warning' : ''}`}
       dateTime={deadline}
       aria-label={`${label}: осталось ${countdown}`}
       data-clock-kind={kind}

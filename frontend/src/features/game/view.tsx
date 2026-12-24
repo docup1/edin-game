@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import { useQuietMotion } from '../../core/motion';
 import { useCardEffects } from '../../core/motion/useCardEffects';
 import { GameMenu } from './components/GameMenu';
+import { GameClock } from './components/GameClock';
 import { CardFace } from './components/CardFace';
 import { CardBrowser } from './components/CardBrowser';
 import { cardTypeLabels } from './model';
@@ -18,6 +19,7 @@ import type { TableActivity } from './table-activity';
 import { getHandActionState } from './hand-action-policy.mjs';
 type GameViewer = { title: string; cards: Card[]; mode: 'view' | 'attack' | 'return' };
 export interface GameViewController {
+  clock: { kind: 'turn' | 'choice'; deadline: string } | null;
   gameId: number;
   profiles: PlayerProfiles;
   activity?: TableActivity[];
@@ -116,23 +118,13 @@ export function GameView(c: GameViewController) {
   const selectedCard = c.hand.find((card) => card.id === c.selected);
   const browserOpen = Boolean(c.viewer || detailsSource);
   return (
-    <div
-      className="game-page"
-      ref={table}
-      inert={c.gameFinished || c.choiceActive}
-      aria-hidden={c.gameFinished || c.choiceActive || undefined}
-    >
-      <div className="game-toolbar" inert={browserOpen}>
-        <GameMenu onLeave={c.leaveGame} effectLog={c.effectLog} profiles={c.profiles} />
-        <div className="game-toolbar-actions">
+    <div className="game-page" ref={table}>
+      <div className={`game-toolbar${browserOpen || c.choiceActive ? ' is-overlay' : ''}`} inert={c.gameFinished}>
+        {!browserOpen && !c.choiceActive && <GameMenu onLeave={c.leaveGame} effectLog={c.effectLog} profiles={c.profiles} />}
+        {!browserOpen && !c.choiceActive && <div className="game-toolbar-actions">
           {c.myTurn && c.actionsRemaining > 0 && (
             <span className="game-action-count" role="status">
               Действий осталось: {c.actionsRemaining}
-            </span>
-          )}
-          {handActions.overLimit && c.myTurn && (
-            <span id="game-hand-limit-notice" className="game-hand-limit" role="status">
-              Сбросьте карты до 7, чтобы завершить ход.
             </span>
           )}
           {c.myTurn && (
@@ -145,6 +137,9 @@ export function GameView(c: GameViewController) {
               Завершить ход
             </button>
           )}
+        </div>}
+        <div className="game-toolbar-account">
+          {c.clock && <GameClock key={c.clock.deadline} kind={c.clock.kind} deadline={c.clock.deadline} />}
           <AccountButton />
         </div>
       </div>
@@ -153,7 +148,8 @@ export function GameView(c: GameViewController) {
           Вы выбыли из партии. Вы можете наблюдать до её завершения.
         </div>
       )}
-      <main className={`game-layout ${dragging ? 'is-drop-target' : ''}`} inert={browserOpen}>
+      <main className={`game-layout ${dragging ? 'is-drop-target' : ''}`} inert={browserOpen || c.choiceActive || c.gameFinished}
+        aria-hidden={browserOpen || c.choiceActive || c.gameFinished || undefined}>
         {settings.backgrounds && (
           <div className="game-landscape" data-world={landscape} aria-hidden="true">
             <img src={`/landscapes/${landscape}.webp`} alt="" draggable={false} />
@@ -197,7 +193,7 @@ export function GameView(c: GameViewController) {
               data-current={p.id === c.currentPlayerId || undefined}
               data-seat-player={p.id}
               data-disqualified={p.disqualified || undefined}
-              style={{ left: `${positions[i][0]}%`, top: `${positions[i][1]}%` }}
+              style={{ left: `clamp(min(15%, 72px), ${positions[i][0]}%, calc(100% - min(15%, 72px)))`, top: `${positions[i][1]}%` }}
             >
               <span className="seat-name">
                 <ProfileAvatar name={p.name} avatar={p.avatar} playerId={p.profileId} />
@@ -229,7 +225,13 @@ export function GameView(c: GameViewController) {
           ))}
         </motion.div>
       </main>
-      <section className={`hand-drawer ${c.handOpen ? 'is-open' : ''}`} inert={browserOpen}>
+      <section className={`hand-drawer ${c.handOpen ? 'is-open' : ''}`} inert={browserOpen || c.choiceActive || c.gameFinished}
+        aria-hidden={browserOpen || c.choiceActive || c.gameFinished || undefined}>
+        {handActions.overLimit && c.myTurn && (
+          <span id="game-hand-limit-notice" className="game-hand-limit" role="status">
+            Сбросьте карты до 7, чтобы завершить ход.
+          </span>
+        )}
         <p className="table-activity" role="status">
           {selectedCard
             ? [selectedCard.name, selectedCard.description, c.targetHint,
