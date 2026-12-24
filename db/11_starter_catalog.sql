@@ -57,7 +57,7 @@ WITH starter AS (
            WHEN s.n <= 85 THEN '[{"code":"EXTRA_ACTION"}]'::jsonb
            WHEN s.n <= 90 THEN '[{"code":"TRIGGER_ON_TURN_START","effect":{"code":"DRAW_FROM_DECK","count":1}}]'::jsonb
            WHEN s.n <= 95 THEN '[{"code":"TRIGGER_ON_TURN_START","effect":{"code":"DISCARD_FROM_HAND","side":"self"}}]'::jsonb
-           WHEN s.n <= 99 THEN '[{"code":"TRIGGER_ON_TURN_START","effect":{"code":"SACRIFICE_FROM_STABLE","zone":"stable","side":"self","filter":"unicorn"}}]'::jsonb
+           WHEN s.n <= 99 THEN '[{"code":"TRIGGER_ON_ENTER_STABLE","effect":{"code":"SACRIFICE_FROM_STABLE","zone":"stable","side":"self","filter":"unicorn"}}]'::jsonb
            ELSE '[{"code":"RESTRICT_CARD_PLAY","blocked_code":"STEAL_FROM_STABLE"}]'::jsonb
       END AS program,
       CASE WHEN s.n <= 18 THEN 'Считается единорогом.'
@@ -77,8 +77,8 @@ WITH starter AS (
            WHEN s.n <= 80 THEN 'Пока карта в стойле, его карты защищены от выбора соперниками.'
            WHEN s.n <= 85 THEN 'Пока карта в стойле, у вас на одно действие за ход больше.'
            WHEN s.n <= 90 THEN 'В начале своего хода возьмите карту из колоды.'
-           WHEN s.n <= 95 THEN 'В начале своего хода выберите карту из руки и сбросьте её.'
-           WHEN s.n <= 99 THEN 'В начале своего хода отправьте единорога из своего стойла в сброс.'
+           WHEN s.n <= 95 THEN 'В начале своего хода выберите карту из руки и сбросьте её. Все такие штрафы вместе срабатывают не более одного раза за ход.'
+           WHEN s.n <= 99 THEN 'При входе в стойло отправьте единорога из своего стойла в сброс.'
            ELSE 'Владелец этого штрафа не может разыгрывать карты с кражей.' END AS description
     FROM starter s CROSS JOIN names
     LEFT JOIN variants v ON s.n BETWEEN 41 AND 75 AND v.slot = (s.n-41)%14
