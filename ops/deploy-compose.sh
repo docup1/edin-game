@@ -18,4 +18,5 @@ fi
 "${compose[@]}" up -d --wait --wait-timeout 240 db zitadel
 bash ops/apply-migrations.sh
 "${compose[@]}" up -d --no-deps --force-recreate --wait --wait-timeout 240 caddy
+"${compose[@]}" exec -T caddy node /opt/edin/ops/check-game-api.mjs
 bash ops/check-production.sh
