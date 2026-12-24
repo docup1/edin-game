@@ -1,4 +1,6 @@
 import { AuthLoadingMark, AuthPage, AuthError, AuthLink, ContextFields } from '@/components/edin/auth-page';
+import { AuthPasswordFields } from '@/components/edin/auth-validation';
+import { useEffect, useState } from 'react';
 import { ceremonyParams } from '@/resources/edin-password-login.server';
 import { submitNewPassword } from '@/resources/password';
 import { resolveOrg } from '@/resources/shared/resolve-org';
@@ -31,6 +33,9 @@ export default function NewPassword() {
   const { csrfToken, code, userId, requestId, organization } = useLoaderData<typeof loader>();
   const result = useActionData<typeof action>();
   const busy = useNavigation().state !== 'idle';
+  const [valid, setValid] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   if (!code || !userId || result?.error === 'INVALID_CREDENTIALS') return <AuthPage title="Ссылка недействительна" description="Запросите новое письмо для восстановления пароля.">
     <AuthLink to="/password/reset">Восстановить пароль</AuthLink>
   </AuthPage>;
@@ -38,10 +43,9 @@ export default function NewPassword() {
     <Form method="post">
       <ContextFields csrf={csrfToken} requestId={requestId} organization={organization} />
       <input type="hidden" name="code" value={code} /><input type="hidden" name="userId" value={userId} />
-      <label>Новый пароль<input type="password" name="password" autoComplete="new-password" required maxLength={1024} /></label>
-      <label>Повторите пароль<input type="password" name="confirm" autoComplete="new-password" required maxLength={1024} /></label>
+      <AuthPasswordFields onValidityChange={setValid} />
       {result && <AuthError>Проверьте совпадение паролей и требования к паролю.</AuthError>}
-      <button type="submit" disabled={busy}>{busy && <AuthLoadingMark />}Сохранить пароль</button>
+      <button type="submit" disabled={busy || (hydrated && !valid)}>{busy && <AuthLoadingMark />}Сохранить пароль</button>
     </Form>
   </AuthPage>;
 }

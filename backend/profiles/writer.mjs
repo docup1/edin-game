@@ -104,6 +104,19 @@ http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? '/', 'http://profile-writer');
     if (url.pathname === '/health' && req.method === 'GET') return respond(res, 200, {});
+    if (url.pathname === '/internal/signup/check' && req.method === 'POST') {
+      if (!keyMatches(req.headers['x-profile-signup-key'])) return respond(res, 403, { message: 'Нет доступа.' });
+      const input = await body(req);
+      if (!validNickname(input.nickname) || typeof input.userId !== 'string')
+        return respond(res, 422, { message: 'Проверьте ник.' });
+      const user = await getHuman(input.userId);
+      if (!user.human.email?.isVerified) return respond(res, 403, { message: 'Email не подтверждён.' });
+      const matches = await zitadel('POST', '/management/v1/users/_search', {
+        queries: [{ userNameQuery: { userName: input.nickname, method: 'TEXT_QUERY_METHOD_EQUALS_IGNORE_CASE' } }],
+      });
+      const available = !(matches.result ?? []).some((match) => (match.id ?? match.userId) !== input.userId);
+      return respond(res, 200, { available });
+    }
     if (url.pathname === '/internal/signup' && req.method === 'POST') {
       if (!keyMatches(req.headers['x-profile-signup-key'])) return respond(res, 403, { message: 'Нет доступа.' });
       const input = await body(req);

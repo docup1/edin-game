@@ -2,7 +2,7 @@ import { usePreferences } from '../../core/settings/preferences';
 import { gameLandscape } from './landscape.mjs';
 import { Icon } from '../../core/ui/Icon';
 import { AccountButton } from '../../app/Account';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { useQuietMotion } from '../../core/motion';
@@ -16,7 +16,6 @@ import type { Player } from '../../core/api/types';
 import { ProfileAvatar, type PlayerProfiles } from '../../core/api/playerProfiles';
 import type { TableActivity } from './table-activity';
 import { getHandActionState } from './hand-action-policy.mjs';
-import { formatTurnCountdown, secondsUntil } from './turn-clock.mjs';
 type GameViewer = { title: string; cards: Card[]; mode: 'view' | 'attack' | 'return' };
 export interface GameViewController {
   gameId: number;
@@ -34,7 +33,6 @@ export interface GameViewController {
   myTurn: boolean;
   actionsRemaining: number;
   gameFinished: boolean;
-  turnDeadlineAt: string | null;
   selfDisqualified: boolean;
   busy: boolean;
   selected: string | null;
@@ -59,7 +57,6 @@ export function GameView(c: GameViewController) {
   useCardEffects(table, c.activity, c.selfPlayerId, quiet);
   const [dragging, setDragging] = useState(false);
   const [detailsSource, setDetailsSource] = useState<'hand' | null>(null);
-  const [turnSeconds, setTurnSeconds] = useState(() => secondsUntil(c.turnDeadlineAt));
   const [dragCard, setDragCard] = useState<{
     card: Card;
     left: number;
@@ -71,13 +68,6 @@ export function GameView(c: GameViewController) {
   const dragY = useMotionValue(0);
   const dragged = useRef(false);
   const origin = useRef<DOMRect | null>(null);
-  useEffect(() => {
-    const update = () => setTurnSeconds(secondsUntil(c.turnDeadlineAt));
-    update();
-    if (!c.turnDeadlineAt || c.gameFinished) return;
-    const timer = window.setInterval(update, 1000);
-    return () => window.clearInterval(timer);
-  }, [c.turnDeadlineAt, c.gameFinished]);
   const count = c.players.length;
   const selfIndex = c.players.findIndex((player) => player.id === c.selfPlayerId);
   const playersInView =
@@ -135,15 +125,6 @@ export function GameView(c: GameViewController) {
       <div className="game-toolbar" inert={browserOpen}>
         <GameMenu onLeave={c.leaveGame} effectLog={c.effectLog} profiles={c.profiles} />
         <div className="game-toolbar-actions">
-          {c.turnDeadlineAt && !c.gameFinished && (
-            <time
-              className={`game-turn-clock${turnSeconds !== null && turnSeconds <= 60 ? ' is-warning' : ''}`}
-              dateTime={c.turnDeadlineAt}
-              aria-label={`До автоматического исключения осталось ${formatTurnCountdown(turnSeconds)}`}
-            >
-              Ход: {formatTurnCountdown(turnSeconds)}
-            </time>
-          )}
           {c.myTurn && c.actionsRemaining > 0 && (
             <span className="game-action-count" role="status">
               Действий осталось: {c.actionsRemaining}

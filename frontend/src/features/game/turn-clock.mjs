@@ -12,3 +12,10 @@ export function formatTurnCountdown(seconds) {
   const secondsPart = remaining % 60;
   return `${String(minutes).padStart(2, '0')}:${String(secondsPart).padStart(2, '0')}`;
 }
+
+export function getGameClock(turnDeadline, choiceDeadline, finished = false) {
+  if (finished) return null;
+  if (secondsUntil(choiceDeadline) !== null) return { kind: 'choice', deadline: choiceDeadline };
+  if (secondsUntil(turnDeadline) !== null) return { kind: 'turn', deadline: turnDeadline };
+  return null;
+}

@@ -111,7 +111,9 @@ export function appSecureHeaders(
     xFrameOptions: framingLockedDown(frameAncestors) ? 'DENY' : false,
     // Tightened from origin-when-cross-origin (P0 review work item) —
     // never leak path/query to other origins; same-origin keeps the full URL.
-    referrerPolicy: 'no-referrer',
+    // Send only the origin. A no-referrer policy can make native form POSTs
+    // send Origin: null, which React Router correctly rejects as a CSRF risk.
+    referrerPolicy: 'strict-origin',
     // P0 carry-over: deny powerful features the auth UI never uses.
     permissionsPolicy: {
       camera: [],

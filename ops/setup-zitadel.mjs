@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { isNoChangesResponse } from './zitadel-setup-http.mjs';
+import { setupZitadelMail } from './setup-zitadel-mail.mjs';
 
 const publicOrigin = process.env.OIDC_ISSUER ?? 'https://localhost:8443';
 const publicHost = new URL(publicOrigin).host;
@@ -54,7 +55,7 @@ const smtpPassword = process.env.SMTP_PASSWORD_B64
 if (smtpUser && !smtpPassword) throw new Error('SMTP password is required');
 const smtpConfig = {
   senderAddress: process.env.SMTP_FROM ?? 'edin@localhost',
-  senderName: 'Edin Game',
+  senderName: 'Единорожий переполох',
   host: smtpHost,
   tls: process.env.SMTP_TLS === 'true',
   ...(smtpUser ? { user: smtpUser, plain: { password: smtpPassword } } : { none: {} }),
@@ -65,13 +66,15 @@ let provider = emailProviders.find((item) => item.smtp?.host === smtpHost);
 if (!provider) {
   const created = await request('POST', '/admin/v1/email/smtp', smtpConfig);
   provider = { id: created.id };
-} else if (smtpUser) {
+} else if (smtpUser || provider.smtp?.senderName !== smtpConfig.senderName) {
   await request('PUT', `/admin/v1/email/smtp/${provider.id}`, smtpConfig);
 }
 if (!provider.id) throw new Error('Zitadel did not return the SMTP provider ID');
 if (provider.state !== 'EMAIL_PROVIDER_ACTIVE') {
   await request('POST', `/admin/v1/email/${provider.id}/_activate`, {});
 }
+
+await setupZitadelMail({ request, endpoint, token, publicHost });
 
 // Keep the instance password policy aligned with the game form.
 const passwordPolicy = {

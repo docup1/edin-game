@@ -132,10 +132,6 @@ export class ZitadelAuthProvider implements AuthProvider {
   resendEmailCodeWithUrl(userId: string, urlTemplate: string): Promise<void> {
     return emailVerify.resendEmailCodeWithUrl(this.ctx, userId, urlTemplate);
   }
-  // returnCode delivery — the provider returns the code instead of emailing it.
-  resendEmailCode(userId: string): Promise<string> {
-    return emailVerify.resendEmailCode(this.ctx, userId);
-  }
   markEmailVerified(userId: string): Promise<void> {
     return emailVerify.markEmailVerified(this.ctx, userId);
   }
